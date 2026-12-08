@@ -1,0 +1,444 @@
+<!-- UNIFIED SETTINGS POPUP MODAL (PRISMA v168) -->
+<div id="settingsModalOverlay" class="sm-overlay" onclick="if(event.target===this) closeSettingsModal()">
+  <div class="sm-dialog" role="dialog" aria-modal="true" aria-label="ตั้งค่าระบบ Prisma">
+    <div class="sm-header">
+      <button type="button" id="smMobileRootBackBtn" class="icon-btn-xs prisma-icon-back-btn" onclick="if(window.PrismaBackNav) window.PrismaBackNav.goBack(); else closeSettingsModal();" aria-label="ย้อนกลับ"><i class="ri-arrow-left-s-line"></i></button>
+      <div class="sm-title"><i class="ri-settings-3-line"></i><span data-i18n="settings.title">ตั้งค่าระบบ Prisma</span></div>
+      <div class="sm-search-wrap">
+        <i class="ri-search-line"></i>
+        <input id="smSearchInput" type="search" name="prisma_sm_search_nofill" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-i18n-placeholder="settings.search_placeholder" placeholder="ค้นหาการตั้งค่า (พิมพ์ผิดได้)..." oninput="onSettingsFuzzySearch(this.value)" onfocus="onSettingsSearchFocus()" onkeydown="if(event.key==='Enter' && this.value.trim() && typeof saveSettingsSearchHistory==='function'){saveSettingsSearchHistory(this.value.trim());}" />
+        <div id="smSearchResults" class="sm-search-results"></div>
+      </div>
+      <div class="row" style="gap:8px;align-items:center">
+        <button id="btnSmQuickLang" type="button" class="btn btn-ghost btn-xs" onclick="togglePrismaQuickLangMenu(event)" title="เปลี่ยนภาษา (Language)" style="gap:4px;padding:0 8px;height:30px">
+          <i class="ri-global-line"></i><span id="smLangCode" style="font-size:11px;font-weight:700">TH</span>
+        </button>
+        <button class="icon-btn-xs" onclick="closeSettingsModal()" title="ปิดหน้าต่างตั้งค่า (Esc)">
+          <i class="ri-close-line" style="font-size:18px"></i>
+        </button>
+      </div>
+    </div>
+    <div class="sm-body">
+      <nav class="sm-sidebar" id="smSidebarNav">
+        <div class="sm-nav-label" data-i18n="settings.group_profile">ตั้งค่าโปรไฟล์</div>
+        <button class="sm-nav-btn active" data-sm-pane="models" onclick="switchSettingsPane('models', this)"><i class="ri-sparkling-2-line"></i><span data-i18n="settings.tab_models">โมเดล AI &amp; API</span></button>
+        <button class="sm-nav-btn" data-sm-pane="profiles" onclick="switchSettingsPane('profiles', this)"><i class="ri-user-settings-line"></i><span data-i18n="settings.tab_profiles">โปรไฟล์ &amp; เสียง</span></button>
+        <button class="sm-nav-btn" data-sm-pane="notifications" onclick="switchSettingsPane('notifications', this)"><i class="ri-notification-3-line"></i><span>การแจ้งเตือน &amp; เสียง</span></button>
+        <button class="sm-nav-btn" data-sm-pane="bots" data-sm-advanced="1" onclick="switchSettingsPane('bots', this)"><i class="ri-robot-2-line"></i><span data-i18n="settings.tab_bots">บอท &amp; ช่องทางแชท</span></button>
+        <button class="sm-nav-btn" data-sm-pane="mcp" data-sm-advanced="1" onclick="switchSettingsPane('mcp', this)"><i class="ri-plug-line"></i><span data-i18n="settings.tab_mcp">MCP Servers</span></button>
+
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:2px" id="smBackendGroup">
+          <div class="sm-nav-label" data-i18n="settings.group_core" style="margin-top:0">ระบบหลังบ้าน</div>
+          <button class="sm-nav-btn" data-sm-pane="security" onclick="switchSettingsPane('security', this)"><i class="ri-shield-check-line"></i><span data-i18n="settings.tab_security">โควตา &amp; ความปลอดภัย</span></button>
+          <button class="sm-nav-btn" data-sm-pane="update" onclick="switchSettingsPane('update', this)"><i class="ri-upload-cloud-2-line"></i><span data-i18n="settings.tab_update">อัปเดต &amp; นักพัฒนา</span></button>
+          <button class="sm-nav-btn" data-sm-pane="tunnel" data-sm-advanced="1" onclick="switchSettingsPane('tunnel', this)"><i class="ri-global-line"></i><span data-i18n="settings.tab_tunnel">Tunnel &amp; Proxy</span></button>
+          <button class="sm-nav-btn" data-sm-pane="autostart" data-sm-advanced="1" onclick="switchSettingsPane('autostart', this)"><i class="ri-flashlight-line"></i><span data-i18n="settings.tab_autostart">การทำงานอัตโนมัติ</span></button>
+          <button class="sm-nav-btn" data-sm-pane="about" onclick="switchSettingsPane('about', this)"><i class="ri-information-line"></i><span data-i18n="settings.tab_about">เกี่ยวกับ &amp; เอกสาร</span></button>
+        </div>
+
+        <div class="sm-adv-toggle-wrap">
+          <label for="smAdvModeToggle" style="cursor:pointer;display:flex;align-items:center;gap:6px"><i class="ri-tools-line"></i> โหมดขั้นสูง (Dev)</label>
+          <input type="checkbox" id="smAdvModeToggle" aria-label="เปิดโหมดตั้งค่าขั้นสูง" onchange="window.PrismaUX && window.PrismaUX.toggleSettingsAdvancedMode(this.checked)" />
+        </div>
+      </nav>
+      <div class="sm-content" id="smContentArea">
+        <div id="sm-pane-models" class="sm-pane active">
+          <div class="sm-pane-head" style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div style="min-width:0;flex:1">
+              <h3><i class="ri-sparkling-2-line"></i> เริ่มเชื่อมต่อ AI (ใส่ API Key แล้วคุยได้เลย)</h3>
+              <p>สำหรับผู้เริ่มต้น: แค่เลือกค่าย AI → วาง API Key → กดบันทึกก็เริ่มใช้งานได้ทันที</p>
+            </div>
+            <div id="smScopeMount" class="sm-scope-bar-mount" style="display:flex;align-items:center;gap:6px;flex-shrink:0"></div>
+          </div>
+          <div id="smMountModelsPrimary"></div>
+          <details class="st-acc" open>
+            <summary><span class="st-acc-left"><i class="ri-bookmark-line"></i> คลังโมเดลที่บันทึกไว้ของโปรไฟล์นี้</span><i class="ri-arrow-down-s-line st-acc-chev"></i></summary>
+            <div class="st-acc-body" id="smMountSavedModels"></div>
+          </details>
+          <div id="smMountKeyRouting" style="display:flex;flex-direction:column;gap:0"></div>
+          <details class="st-acc">
+            <summary><span class="st-acc-left"><i class="ri-file-copy-2-line"></i> ดูดการตั้งค่าจากโปรไฟล์อื่น (Selective Clone)</span><i class="ri-arrow-down-s-line st-acc-chev"></i></summary>
+            <div class="st-acc-body" id="smMountCloneBar"></div>
+          </details>
+        </div>
+
+        <div id="sm-pane-profiles" class="sm-pane">
+          <div class="sm-pane-head">
+            <h3><i class="ri-user-settings-line"></i> โปรไฟล์ AI, รูปประจำตัว &amp; โหมดคุยเสียง</h3>
+            <p>จัดการโปรไฟล์แยกอิสระ ปรับอวตาร/สี และตั้งค่าระบบเสียงของแต่ละโปรไฟล์</p>
+          </div>
+          <div id="smMountProfiles"></div>
+          <details class="st-acc" open>
+            <summary><span class="st-acc-left"><i class="ri-palette-line"></i> รูปโปรไฟล์ &amp; สีประจำตัวของบอท</span><i class="ri-arrow-down-s-line st-acc-chev"></i></summary>
+            <div class="st-acc-body" id="smMountAvatar"></div>
+          </details>
+          <details class="st-acc">
+            <summary><span class="st-acc-left"><i class="ri-mic-line"></i> ตั้งค่าโหมดคุยเสียง (Voice Settings)</span><i class="ri-arrow-down-s-line st-acc-chev"></i></summary>
+            <div class="st-acc-body" id="smMountVoice"></div>
+          </details>
+        </div>
+
+        <div id="sm-pane-bots" class="sm-pane">
+          <div class="sm-pane-head">
+            <h3><i class="ri-robot-2-line"></i> บอทภายนอก &amp; ช่องทางแชท</h3>
+            <p>เชื่อมต่อ Telegram / LINE / Facebook แยกตามโปรไฟล์ พร้อมวินิจฉัยสถานะแบบเรียลไทม์</p>
+          </div>
+          <div id="smMountBots"></div>
+        </div>
+
+        <div id="sm-pane-mcp" class="sm-pane">
+          <div class="sm-pane-head">
+            <h3><i class="ri-plug-line"></i> MCP Servers</h3>
+            <p>เชื่อมต่อเครื่องมือภายนอกผ่าน Model Context Protocol</p>
+          </div>
+          <div id="smMountMcp"></div>
+        </div>
+
+        <div id="sm-pane-tunnel" class="sm-pane">
+          <div class="sm-pane-head">
+            <h3><i class="ri-global-line"></i> Tunnel &amp; Reverse Proxy Hub</h3>
+            <p>แชร์ 1 โดเมน (ngrok / Cloudflare) ให้ทั้ง Prisma และเว็บ/แอปอื่นในเครื่องโดยไม่ต้องรีสตาร์ต</p>
+          </div>
+          <div id="smMountTunnel"></div>
+        </div>
+
+        <div id="sm-pane-notifications" class="sm-pane">
+          <div class="sm-pane-head">
+            <h3><i class="ri-notification-3-line"></i> การแจ้งเตือนระบบ &amp; เสียงแจ้งเตือน</h3>
+            <p>ตั้งค่าการแจ้งเตือน Chrome/Android, เสียงกระดิ่ง, เสียงพูด AI และข้อความแจ้งเตือน</p>
+          </div>
+          <div id="settingsNotificationCard" class="card" style="margin-bottom:14px">
+            <div class="card-head">
+              <h3 class="card-title"><i class="ri-notification-3-line" style="color:var(--accent)"></i> การแจ้งเตือนระบบ (Notifications)</h3>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:13px">
+              <div class="field" style="margin-bottom:2px">
+                <label for="selPrismaNotiMode">รูปแบบเสียงแจ้งเตือน (Notification Audio Mode)</label>
+                <select id="selPrismaNotiMode" onchange="setPrismaNotiMode(this.value)">
+                  <option value="ai">เสียงพูดแจ้งเตือนแบบ AI (อ่านข้อความครบถ้วน)</option>
+                  <option value="chime">เสียงกระดิ่งธรรมดา (นุ่มๆ สั้นๆ)</option>
+                  <option value="off">ปิดเสียงแจ้งเตือนทั้งหมด (เงียบ)</option>
+                </select>
+              </div>
+              <label class="row" style="justify-content:space-between;cursor:pointer">
+                <span>แจ้งเตือนระบบ Chrome/Android (แสดงหัวข้อและรายละเอียดจริง)</span>
+                <input type="checkbox" id="chkPrismaOsNoti" onchange="togglePrismaOsNoti(this.checked)" />
+              </label>
+              <label class="row" style="justify-content:space-between;cursor:pointer">
+                <span>เสียงกระดิ่งนุ่มๆ เมื่อ AI ทำงานเสร็จ</span>
+                <input type="checkbox" id="chkPrismaNotiSound" onchange="togglePrismaNotiSound(this.checked)" />
+              </label>
+              <label class="row" style="justify-content:space-between;cursor:pointer">
+                <span>พูดแจ้งเตือนด้วยเสียง AI (อ่านประโยคแจ้งเตือนออกเสียง)</span>
+                <input type="checkbox" id="chkPrismaNotiVoice" onchange="togglePrismaNotiVoice(this.checked)" />
+              </label>
+              <div style="display:flex;flex-direction:column;gap:5px">
+                <label for="inpPrismaNotiVoiceTpl" style="font-size:12px;color:var(--text-2)">รูปแบบประโยคเสียงแจ้งเตือน (ใช้ <code>{title}</code> และ <code>{body}</code> ได้)</label>
+                <input type="text" id="inpPrismaNotiVoiceTpl" placeholder="เช่น บอสครับ {title} {body} (เว้นว่าง = อ่านหัวข้อและรายละเอียด)" oninput="localStorage.setItem('prisma_noti_voice_tpl', this.value)" style="width:100%;font-size:12.5px" />
+              </div>
+              <div class="row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                <div id="prismaNotiPermHint" style="font-size:11.8px;color:var(--text-3);flex:1;min-width:180px"></div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="testPrismaNotification()"><i class="ri-notification-badge-line"></i> ทดสอบแจ้งเตือน &amp; เสียง AI</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="sm-pane-autostart" class="sm-pane">
+          <div class="sm-pane-head">
+            <h3><i class="ri-flashlight-line"></i> การทำงานอัตโนมัติ, แจ้งเตือน &amp; รีสตาร์ต</h3>
+            <p>ตั้งค่าการแจ้งเตือนระบบ, Auto-Start, OS Boot Service, โหมดพัฒนาตัวเอง และรีสตาร์ตเซิร์ฟเวอร์</p>
+          </div>
+          <div id="allCronJobsCard" class="card" style="margin-bottom:14px">
+            <div class="card-head" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+              <div>
+                <h3 class="card-title" style="display:inline-flex;align-items:center;gap:6px"><i class="ri-timer-line" style="color:var(--accent)"></i> รายการ AI Cron Jobs ทั้งหมด</h3>
+                <div style="font-size:12px;color:var(--text-3);margin-top:2px">ดูและควบคุมตารางเวลาปลุกสมอง AI ของทุกโปรไฟล์ได้จากที่เดียว</div>
+              </div>
+              <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+                <select id="allCronProfileFilter" onchange="loadAllCronJobsList()" style="min-width:140px">
+                  <option value="">ทุกโปรไฟล์</option>
+                </select>
+                <button type="button" class="btn btn-secondary btn-xs" onclick="loadAllCronJobsList()"><i class="ri-refresh-line"></i> รีเฟรช</button>
+                <button type="button" class="btn btn-primary btn-xs" onclick="openCronCreatorInProfiles()"><i class="ri-add-line"></i> สร้างงาน Cron</button>
+              </div>
+            </div>
+            <div id="allCronJobsList" style="margin-top:10px"></div>
+          </div>
+          <div id="smMountAutostart"></div>
+        </div>
+
+        <div id="sm-pane-security" class="sm-pane">
+          <div class="sm-pane-head">
+            <h3><i class="ri-shield-check-line"></i> โควตา Token, Timeout &amp; ความปลอดภัย</h3>
+            <p>กำหนดเพดาน Token, การบีบอัดอัตโนมัติ และสิทธิ์การเข้าถึงไฟล์/Shell</p>
+          </div>
+          <div id="smMountTokens"></div>
+          <div id="smMountSecurity"></div>
+        </div>
+
+        <div id="sm-pane-update" class="sm-pane">
+          <div class="sm-pane-head">
+            <h3><i class="ri-upload-cloud-2-line"></i> อัปเดตเวอร์ชัน &amp; เครื่องมือนักพัฒนา</h3>
+            <p>อัปเดตแกนกลาง Prisma อย่างปลอดภัยโดยไม่ทับตั้งค่า/ความจำ พร้อมดู Log และ YAML ดิบ</p>
+          </div>
+          <div id="settingsDevModeCard" class="card" style="margin-bottom:14px">
+            <div class="row" style="justify-content:space-between;align-items:center;gap:10px">
+              <div>
+                <h3 class="card-title" style="margin-bottom:2px"><i class="ri-tools-line" style="color:var(--accent)"></i> โหมดนักพัฒนา (Developer Mode)</h3>
+                <div style="font-size:12px;color:var(--text-3)">เปิดใช้งานเมนูขั้นสูง (โควตา, Tunnel, Automation, Log ระบบ และเครื่องมือนักพัฒนา)</div>
+              </div>
+              <input type="checkbox" id="chkUpdateDevMode" aria-label="เปิดโหมดนักพัฒนา" onchange="window.PrismaUX && window.PrismaUX.toggleSettingsAdvancedMode(this.checked)" />
+            </div>
+          </div>
+          <div class="card" id="settingsTimezoneCard" style="margin-bottom:14px">
+            <div class="card-head">
+              <h3 class="card-title"><i class="ri-time-line" style="color:var(--accent)"></i> โซนเวลา (Timezone)</h3>
+              <button type="button" class="btn btn-primary btn-sm" onclick="saveTimezoneSetting()">บันทึกโซนเวลา</button>
+            </div>
+            <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+              <select id="cfgTimezone" style="min-width:240px;flex:1" aria-label="เลือกโซนเวลา">
+                <option value="Asia/Bangkok">Asia/Bangkok (GMT+7 · ประเทศไทย)</option>
+                <option value="Asia/Tokyo">Asia/Tokyo (GMT+9 · ญี่ปุ่น)</option>
+                <option value="Asia/Singapore">Asia/Singapore (GMT+8 · สิงคโปร์)</option>
+                <option value="UTC">UTC (GMT+0 · เวลาสากล)</option>
+                <option value="America/New_York">America/New_York (EST/EDT)</option>
+                <option value="America/Los_Angeles">America/Los_Angeles (PST/PDT)</option>
+                <option value="Europe/London">Europe/London (GMT/BST)</option>
+              </select>
+            </div>
+          </div>
+          <div id="smMountGlobalBar"></div>
+          <div id="prismaI18nBackupCard" class="card" style="margin-bottom:14px">
+            <div class="card-head" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <h3 class="card-title" style="display:inline-flex;align-items:center;gap:6px"><i class="ri-database-2-line" style="color:var(--accent)"></i> ระบบสำรองข้อมูลออนไลน์ (Online Hot Backup)</h3>
+              <button type="button" class="btn btn-primary btn-xs" onclick="window.PrismaUI && window.PrismaUI.BackupPanel.createNow()"><i class="ri-save-3-line"></i> <span data-i18n="backup.create_now">สร้าง Backup ทันที</span></button>
+            </div>
+            <div class="field" style="display:none">
+              <label data-i18n="settings.language">ภาษาส่วนติดต่อผู้ใช้ (UI Language)</label>
+              <div id="prismaLocaleMount"></div>
+            </div>
+            <div class="field">
+              <label>ชุดสำรองข้อมูลล่าสุด (SQLite Hot Snapshot + SHA-256)</label>
+              <div id="prismaBackupList" style="margin-top:6px"></div>
+            </div>
+          </div>
+          <div id="cloudAutoUpdateCard" class="card" style="margin-bottom:14px">
+            <div class="card-head" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <h3 class="card-title" style="display:inline-flex;align-items:center;gap:6px"><i class="ri-cloud-line" style="color:var(--accent)"></i> อัปเดตอัตโนมัติจาก Cloud (Google Drive / GitHub)</h3>
+              <span id="cloudUpdStatusBadge" class="badge">กำลังโหลด...</span>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>แหล่งอัปเดตหลัก (Update Source)</label>
+                <select id="cuSource" onchange="onCloudUpdSourceChange()">
+                  <option value="gdrive">Google Drive Folder (แนะนำ · ใช้งานง่าย)</option>
+                  <option value="github">GitHub Releases (เตรียมไว้สำหรับ Git)</option>
+                  <option value="off">ปิดการเช็กอัปเดตอัตโนมัติ</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>รอบการเช็กอัตโนมัติ (นาที)</label>
+                <input id="cuInterval" type="number" min="5" max="1440" value="30" />
+              </div>
+            </div>
+            <div id="cuGdriveFields" class="grid-2" style="margin-top:4px">
+              <div class="field">
+                <label>Google Drive Folder ID หรือลิงก์โฟลเดอร์</label>
+                <input id="cuGdriveFolder" type="text" placeholder="1so45BF_3DovBf_hiXDW6E2IHZePbotlQ" />
+              </div>
+              <div class="field">
+                <label>Google Drive API Key (ไม่บังคับ ถ้าโฟลเดอร์เปิดแชร์สาธารณะ)</label>
+                <input id="cuGdriveKey" type="password" placeholder="เว้นว่างได้หากแชร์ลิงก์โฟลเดอร์..." />
+              </div>
+            </div>
+            <div id="cuGithubFields" class="grid-2" style="display:none;margin-top:4px">
+              <div class="field">
+                <label>GitHub Repository (owner/repo หรือ URL)</label>
+                <input id="cuGithubRepo" type="text" placeholder="เช่น username/prisma-my-coding-agent-opensource" />
+              </div>
+              <div class="field">
+                <label>GitHub Token / PAT (ไม่บังคับ ใช้เมื่อเป็น Private Repo)</label>
+                <input id="cuGithubToken" type="password" placeholder="ghp_... (เว้นว่างได้ถ้าเป็น Public)" />
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;font-size:12.8px">
+              <label class="row" style="justify-content:space-between;cursor:pointer">
+                <span>เช็กเวอร์ชันใหม่เบื้องหลังอัตโนมัติ</span>
+                <input type="checkbox" id="cuAutoCheck" checked />
+              </label>
+              <label class="row" style="justify-content:space-between;cursor:pointer">
+                <span>ดาวน์โหลด ติดตั้ง และรีสตาร์ทอัตโนมัติเมื่อพบเวอร์ชันใหม่</span>
+                <input type="checkbox" id="cuAutoApply" />
+              </label>
+            </div>
+            <div id="cuLatestInfo" style="margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--surface-2);font-size:12px;color:var(--text-2);display:none"></div>
+            <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="saveCloudAutoUpdateConfig()"><i class="ri-save-3-line"></i> บันทึกตั้งค่า</button>
+              <button type="button" class="btn btn-info btn-sm" id="btnCheckCloudUpd" onclick="checkCloudAutoUpdate(true)"><i class="ri-refresh-line"></i> เช็กอัปเดตตอนนี้</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnApplyCloudUpd" style="display:none" onclick="applyCloudAutoUpdate()"><i class="ri-download-cloud-2-line"></i> ดาวน์โหลด &amp; อัปเดตทันที</button>
+            </div>
+            <div id="cloudUpdateProgressWrap" class="prisma-upd-progress">
+              <div class="prisma-upd-progress-head"><span id="cloudUpdateProgressLbl">กำลังเตรียมอัปเดต...</span><span id="cloudUpdateProgressPct">0%</span></div>
+              <div class="prisma-upd-progress-track"><div id="cloudUpdateProgressFill" class="prisma-upd-progress-fill"></div></div>
+            </div>
+          </div>
+          <div id="smMountUpdate"></div>
+          <details class="st-acc">
+            <summary><span class="st-acc-left"><i class="ri-code-s-slash-line"></i> แก้ไข config.yaml โดยตรง &amp; 14 Translators</span><i class="ri-arrow-down-s-line st-acc-chev"></i></summary>
+            <div class="st-acc-body" id="smMountYaml"></div>
+          </details>
+          <details class="st-acc" ontoggle="if(this.open && typeof loadSystemLogs==='function') loadSystemLogs()">
+            <summary><span class="st-acc-left"><i class="ri-terminal-box-line"></i> บันทึก Log ระบบ (System Logs)</span><i class="ri-arrow-down-s-line st-acc-chev"></i></summary>
+            <div class="st-acc-body" id="smMountLogs"></div>
+          </details>
+        </div>
+
+        <div id="sm-pane-about" class="sm-pane">
+          <div class="sm-pane-head">
+            <h3><i class="ri-information-line"></i> เกี่ยวกับ Prisma &amp; เอกสารประกอบ</h3>
+            <p>ข้อมูลผู้พัฒนา, ลิขสิทธิ์ MIT, คำชี้แจงเวอร์ชัน Alpha และคู่มือ/Blueprint ฉบับเต็มในตัว</p>
+          </div>
+          <div id="smAboutBrandCard" class="card" style="margin-bottom:14px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+              <div>
+                <div style="font-size:16px;font-weight:800;color:var(--text)">Prisma — My Coding Agent Open Source</div>
+                <div style="font-size:12.5px;color:var(--text-3);margin-top:2px">Local-First, Zero Black-Box Multi-Agent AI Coding &amp; Voice Platform · MIT License</div>
+              </div>
+              <span class="badge in_review" style="font-size:11.5px;font-weight:700">v1.0.0-alpha</span>
+            </div>
+            <div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:12.5px;color:var(--text-2);line-height:1.55">
+              <div><strong>Author:</strong> Siripongs Suksumran (Independent Solo Developer)</div>
+              <div style="margin-top:4px"><strong>Alpha Scope:</strong> Live-tested primarily on Debian Linux with <code>gemini-3.5-flash-lite</code> (chat) and <code>gemini-3.8-live</code> (voice). Other OSes, models, and the 14 LLM Translators are untested and open for community feedback &amp; PRs. Provided <strong>"AS IS"</strong> with zero liability.</div>
+            </div>
+            <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+              <a class="btn btn-secondary btn-xs" href="https://github.com/oaonlinegame" target="_blank" rel="noopener noreferrer"><i class="ri-github-fill"></i> GitHub (@oaonlinegame)</a>
+              <a class="btn btn-secondary btn-xs" href="https://www.facebook.com/oa.zazajung" target="_blank" rel="noopener noreferrer"><i class="ri-facebook-circle-fill"></i> Facebook</a>
+            </div>
+          </div>
+          <div id="smAboutDocsCard" class="card">
+            <div class="card-head">
+              <h3 class="card-title"><i class="ri-book-open-line" style="color:var(--accent)"></i> <span>เอกสารประกอบและ Blueprint ในตัว</span></h3>
+            </div>
+            <div id="smAboutDocTabs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px"></div>
+            <div id="smAboutDocViewer" class="msg-body" style="max-height:58vh;overflow-y:auto;padding:12px 14px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);font-size:13px;line-height:1.65">กำลังโหลดเอกสาร...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FIRST-RUN STEP-BY-STEP ONBOARDING WIZARD (PRISMA v1.0.0-alpha) -->
+<div id="prismaOnboardingOverlay" class="prisma-ob-overlay" role="dialog" aria-modal="true" aria-label="เริ่มต้นใช้งาน Prisma">
+  <div class="prisma-ob-card" style="max-width:680px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="width:36px;height:36px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-size:20px"><i class="ri-sparkling-2-line"></i></span>
+        <div>
+          <div style="font-size:16px;font-weight:700;color:var(--text)">ยินดีต้อนรับสู่ Prisma</div>
+          <div id="obStepSubtitle" style="font-size:12px;color:var(--text-3)">ตั้งค่าง่ายๆ 3 ขั้นตอน ให้พร้อมเริ่มคุยทันที</div>
+        </div>
+      </div>
+      <span id="obStepCounter" class="badge in_review" style="font-size:11.5px">ขั้นตอน 1 / 3</span>
+    </div>
+    <div class="prisma-ob-steps">
+      <div class="prisma-ob-dot active" id="obDot1"></div>
+      <div class="prisma-ob-dot" id="obDot2"></div>
+      <div class="prisma-ob-dot" id="obDot3"></div>
+    </div>
+
+    <div id="obStep1" style="display:flex;flex-direction:column;gap:10px">
+      <div style="font-size:13.5px;font-weight:600;color:var(--text)">1. เลือกค่าย AI ที่คุณมี API Key (รองรับค่ายดังระดับโลก &amp; ค่ายจีนครบ)</div>
+      <div class="prisma-ob-grid prisma-ob-grid-3" id="obProviderGrid">
+        <button type="button" class="prisma-ob-prov selected" data-ob-prov="gemini" onclick="obSelectProvider('gemini', this)">
+          <strong style="font-size:13px"><i class="ri-sparkling-2-line" style="color:var(--accent)"></i> Google Gemini</strong>
+          <span style="font-size:11px;color:var(--text-3)">เร็ว ฉลาด มีโควตาฟรี</span>
+        </button>
+        <button type="button" class="prisma-ob-prov" data-ob-prov="anthropic" onclick="obSelectProvider('anthropic', this)">
+          <strong style="font-size:13px"><i class="ri-bard-line" style="color:var(--accent)"></i> Anthropic Claude</strong>
+          <span style="font-size:11px;color:var(--text-3)">เขียนโค้ดและวิเคราะห์เก่งมาก</span>
+        </button>
+        <button type="button" class="prisma-ob-prov" data-ob-prov="openai" onclick="obSelectProvider('openai', this)">
+          <strong style="font-size:13px"><i class="ri-openai-line" style="color:var(--accent)"></i> OpenAI GPT</strong>
+          <span style="font-size:11px;color:var(--text-3)">มาตรฐานสากล ครบทุกงาน</span>
+        </button>
+        <button type="button" class="prisma-ob-prov" data-ob-prov="deepseek" onclick="obSelectProvider('deepseek', this)">
+          <strong style="font-size:13px"><i class="ri-compass-3-line" style="color:var(--accent)"></i> DeepSeek</strong>
+          <span style="font-size:11px;color:var(--text-3)">ค่ายจีนยอดนิยม ประหยัดมาก</span>
+        </button>
+        <button type="button" class="prisma-ob-prov" data-ob-prov="qwen" onclick="obSelectProvider('qwen', this)">
+          <strong style="font-size:13px"><i class="ri-cloud-line" style="color:var(--accent)"></i> Alibaba Qwen</strong>
+          <span style="font-size:11px;color:var(--text-3)">เก่งภาษาไทย-จีนและโค้ด</span>
+        </button>
+        <button type="button" class="prisma-ob-prov" data-ob-prov="kimi" onclick="obSelectProvider('kimi', this)">
+          <strong style="font-size:13px"><i class="ri-moon-clear-line" style="color:var(--accent)"></i> Moonshot Kimi</strong>
+          <span style="font-size:11px;color:var(--text-3)">บริบทยาว อ่านเอกสารเก่ง</span>
+        </button>
+        <button type="button" class="prisma-ob-prov" data-ob-prov="glm" onclick="obSelectProvider('glm', this)">
+          <strong style="font-size:13px"><i class="ri-brain-line" style="color:var(--accent)"></i> Zhipu GLM</strong>
+          <span style="font-size:11px;color:var(--text-3)">โมเดลจีนตระกูล GLM-4/5</span>
+        </button>
+        <button type="button" class="prisma-ob-prov" data-ob-prov="minimax" onclick="obSelectProvider('minimax', this)">
+          <strong style="font-size:13px"><i class="ri-magic-line" style="color:var(--accent)"></i> MiniMax</strong>
+          <span style="font-size:11px;color:var(--text-3)">ตอบไว ต้นทุนต่ำ รองรับโค้ด</span>
+        </button>
+        <button type="button" class="prisma-ob-prov" data-ob-prov="xai" onclick="obSelectProvider('xai', this)">
+          <strong style="font-size:13px"><i class="ri-rocket-2-line" style="color:var(--accent)"></i> xAI Grok</strong>
+          <span style="font-size:11px;color:var(--text-3)">วิเคราะห์ไว ข้อมูลทันสมัย</span>
+        </button>
+        <button type="button" class="prisma-ob-prov" data-ob-prov="openrouter" onclick="obSelectProvider('openrouter', this)">
+          <strong style="font-size:13px"><i class="ri-route-line" style="color:var(--accent)"></i> OpenRouter</strong>
+          <span style="font-size:11px;color:var(--text-3)">1 คีย์ใช้ได้ทุกค่ายทั่วโลก</span>
+        </button>
+        <button type="button" class="prisma-ob-prov" data-ob-prov="ollama" onclick="obSelectProvider('ollama', this)">
+          <strong style="font-size:13px"><i class="ri-cpu-line" style="color:var(--accent)"></i> Ollama ในเครื่อง</strong>
+          <span style="font-size:11px;color:var(--text-3)">รันฟรีบนเครื่อง ไม่ง้อคีย์</span>
+        </button>
+        <button type="button" class="prisma-ob-prov" data-ob-prov="local_proxy" onclick="obSelectProvider('local_proxy', this)">
+          <strong style="font-size:13px"><i class="ri-flashlight-line" style="color:var(--accent)"></i> Local Proxy / อื่นๆ</strong>
+          <span style="font-size:11px;color:var(--text-3)">เชื่อมต่อผ่าน Proxy ของคุณเอง</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="obStep2" style="display:none;flex-direction:column;gap:12px">
+      <div style="font-size:13.5px;font-weight:600;color:var(--text)">2. วาง API Key และเลือกรุ่นโมเดล</div>
+      <div class="field" id="obApiKeyField" style="margin:0">
+        <label>API Key ของคุณ</label>
+        <input id="obApiKeyInput" type="password" placeholder="วาง API Key ที่นี่ (เช่น AIza..., sk-...)..." />
+      </div>
+      <div class="field" id="obBaseUrlField" style="margin:0;display:none">
+        <label>Base URL (สำหรับ Proxy / Ollama)</label>
+        <input id="obBaseUrlInput" type="text" placeholder="http://127.0.0.1:8080/v1" />
+      </div>
+      <div class="field" style="margin:0">
+        <label>เลือกรุ่นโมเดลจากรายการ (เลือกได้หลายรุ่น)</label>
+        <select id="obModelSelect" onchange="obOnModelSelectChange(this.value)" style="width:100%"></select>
+      </div>
+      <div class="field" style="margin:0">
+        <label>หรือพิมพ์ชื่อรุ่นโมเดลเอง</label>
+        <input id="obModelInput" type="text" value="gemini-3.5-flash-lite" placeholder="ชื่อรุ่นโมเดล..." />
+      </div>
+    </div>
+
+    <div id="obStep3" style="display:none;flex-direction:column;gap:12px">
+      <div style="font-size:13.5px;font-weight:600;color:var(--text)">3. พร้อมเริ่มใช้งานแล้ว!</div>
+      <div style="padding:14px;border-radius:13px;background:var(--surface-2);border:1px solid var(--border);display:flex;flex-direction:column;gap:6px;font-size:13px">
+        <div><span style="color:var(--text-3)">โปรไฟล์เริ่มต้น:</span> <strong>@prisma</strong></div>
+        <div><span style="color:var(--text-3)">ค่าย AI:</span> <strong id="obSummaryProvider">Google Gemini</strong></div>
+        <div><span style="color:var(--text-3)">รุ่นโมเดล:</span> <code id="obSummaryModel">gemini-3.5-flash-lite</code></div>
+      </div>
+      <div style="font-size:12px;color:var(--text-3)">คุณสามารถเพิ่มคีย์หลายตัว, ตั้ง Fallback หรือเปลี่ยนโหมดเสียงได้ภายหลังในเมนูตั้งค่า</div>
+    </div>
+
+    <div class="prisma-ob-foot">
+      <button type="button" class="btn btn-ghost btn-xs" onclick="closePrismaOnboardingWizard(true)">ข้ามไปก่อน (เข้าหน้าแชทเลย)</button>
+      <div class="row" style="gap:8px">
+        <button type="button" id="obBtnBack" class="btn btn-secondary btn-sm" style="display:none" onclick="obGoStep(-1)">ย้อนกลับ</button>
+        <button type="button" id="obBtnNext" class="btn btn-primary btn-sm" onclick="obGoStep(1)">ถัดไป</button>
+        <button type="button" id="obBtnFinish" class="btn btn-primary btn-sm" style="display:none" onclick="obFinishSetup()">เริ่มใช้งาน Prisma ทันที</button>
+      </div>
+    </div>
+  </div>
+</div>

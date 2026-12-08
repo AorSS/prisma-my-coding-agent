@@ -1,0 +1,214 @@
+<!-- PRISMA v55 VOICE MODE STAGE (3D WAVEFORM + OVERLAID GLASS CHAT) -->
+<div id="prismaVoiceModal" class="prisma-voice-modal">
+  <div class="voice-top">
+    <div id="voiceStageSwitcher" class="voice-stage-switcher" style="margin:0">
+      <button type="button" id="vTabVoice" class="voice-stage-tab active" onclick="setVoiceStageView('voice')"><i class="ri-mic-2-line"></i> โหมดเสียง</button>
+      <button type="button" id="vTabPresent" class="voice-stage-tab" onclick="setVoiceStageView('present')"><i class="ri-slideshow-3-line"></i> พรีเซนต์ <span id="vPresentBadge" style="opacity:0.85;flex-shrink:0">(0)</span></button>
+    </div>
+    <div class="row" style="gap:4px;flex-shrink:0">
+      <button type="button" id="voiceNewMenuBtn" class="btn btn-ghost btn-sm" onclick="toggleVoiceNewMenu()" title="สร้างห้องใหม่ / คุยแบบไม่จำ"><i class="ri-add-line"></i></button>
+      <button type="button" id="voiceQuickSettingsBtn" class="btn btn-ghost btn-sm" onclick="toggleVoiceQuickSettings()" title="ตั้งค่าเสียงและรูปแบบการโทร"><i class="ri-settings-3-line"></i></button>
+      <button id="voiceMinBtn" class="btn btn-ghost btn-sm voice-min-btn" onclick="toggleVoiceMinimize()" title="ย่อเป็นแถบลอย"><i class="ri-subtract-line"></i><span class="voice-min-lbl">ย่อ</span></button>
+    </div>
+  </div>
+
+  <div id="voiceNewMenuPop" class="voice-new-menu-pop">
+    <button type="button" id="vnmNewRoomBtn" class="vnm-item" onclick="startFreshVoiceSession(false)">
+      <i class="ri-chat-new-line"></i><span>สร้างห้องใหม่ (บันทึกประวัติ)</span>
+    </button>
+    <button type="button" id="vnmIncognitoBtn" class="vnm-item" onclick="startFreshVoiceSession(true)">
+      <i class="ri-spy-line"></i><span>คุยแบบไม่จำ (Incognito)</span>
+    </button>
+  </div>
+
+  <div id="voiceQuickSettings" class="voice-quick-settings">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <strong style="font-size:13px"><i class="ri-settings-3-line"></i> ตั้งค่าโหมดเสียง</strong>
+      <button type="button" class="icon-btn-xs" onclick="toggleVoiceQuickSettings(false)"><i class="ri-close-line"></i></button>
+    </div>
+
+    <!-- Everyday Essentials (Clean & Beginner-Friendly) -->
+    <div class="vqs-section-basic">
+      <div class="vqs-row">
+        <span>รูปแบบเสียง</span>
+        <select id="vqsVoiceName" onchange="applyQuickVoiceSettings()">
+          <option value="Aoede">Aoede (หญิง · นุ่มนวล)</option>
+          <option value="Kore">Kore (หญิง · ชัดเจน)</option>
+          <option value="Zephyr">Zephyr (หญิง · โปร่งสบาย)</option>
+          <option value="Leda">Leda (หญิง · ละมุน)</option>
+          <option value="Puck">Puck (ชาย · สดใส)</option>
+          <option value="Charon">Charon (ชาย · ทุ้มสุขุม)</option>
+          <option value="Fenrir">Fenrir (ชาย · หนักแน่น)</option>
+          <option value="Orus">Orus (ชาย · นุ่มลึก)</option>
+        </select>
+      </div>
+      <div class="vqs-row">
+        <span>ภาษาหลัก</span>
+        <select id="vqsVoiceLang" onchange="applyQuickVoiceSettings()">
+          <option value="en-US" selected>English Only</option>
+          <option value="th-TH">ไทย + อังกฤษ</option>
+        </select>
+      </div>
+      <div class="vqs-row">
+        <span>รูปแบบภาพเสียง</span>
+        <select id="vqsVizStyle" onchange="setPrismaVoiceVizStyle(this.value)">
+          <option value="liquid_orb">ลูกแก้วพลาสมา 3D</option>
+          <option value="prism_beam">ปริซึมแก้ว 3D หักเหแสง</option>
+          <option value="crystal_core">ผลึกโฮโลแกรม 2 ชั้น</option>
+          <option value="hybrid_prism_wave">ผ้าไหมแสง 3D + EQ</option>
+          <option value="cosmic_halo">วงแหวนคลื่น 360°</option>
+          <option value="classic_wave">คลื่นแบบเดิม</option>
+        </select>
+      </div>
+      <div class="vqs-row">
+        <span>ลำโพงดังชัดเจน</span>
+        <input type="checkbox" id="vqsSpeakerBoost" checked onchange="if(prismaLiveEngine.speakerBoost!==this.checked) toggleVoiceSpeakerBoost();" />
+      </div>
+    </div>
+
+    <!-- Collapsible Advanced Audio & Echo Controls (Collapsed by Default) -->
+    <details id="vqsAdvancedDetails" class="vqs-advanced">
+      <summary class="vqs-advanced-summary">
+        <span><i class="ri-equalizer-line"></i> ตั้งค่าเสียงและกันสะท้อนขั้นสูง</span>
+        <i class="ri-arrow-down-s-line vqs-adv-chevron"></i>
+      </summary>
+      <div class="vqs-advanced-body">
+        <div class="vqs-row" style="font-size:11.5px;color:var(--text-2);background:var(--bg-soft,rgba(128,128,128,0.08));padding:7px 10px;border-radius:8px;line-height:1.4">
+          <span><i class="ri-links-line"></i> โมเดลเสียงสด &amp; ถอดเสียง (ASR) เชื่อมต่ออัตโนมัติกับ <b>คลังโมเดล &amp; ลูป</b> (ตั้งค่า → โมเดล AI &amp; API)</span>
+        </div>
+        <div class="vqs-row" style="display:none">
+          <span>โหมดโทรเสียง</span>
+          <select id="vqsVoiceMode" onchange="applyQuickVoiceSettings()">
+            <option value="native_realtime">โทรเสียงสด (Gemini Live)</option>
+            <option value="hybrid">แชท + เสียง (Hybrid)</option>
+          </select>
+        </div>
+        <div class="vqs-row" title="ถอดเสียงพูดภาษาไทยเบื้องหลังด้วยโมเดลในลูป ASR เพื่อแก้คำเพี้ยนให้ความจำห้องแม่น 99%">
+          <span>ถอดเสียงไทยแม่นยำ</span>
+          <select id="vqsShadowAsr" onchange="localStorage.setItem('prisma_voice_shadow_asr', this.value); toast('อัปเดตโหมดถอดเสียงไทยแล้ว', 'ok');">
+            <option value="always">ทุกครั้ง (แนะนำ)</option>
+            <option value="auto">เฉพาะตอนเพี้ยน</option>
+            <option value="off">ปิด (ใช้ของ Live)</option>
+          </select>
+        </div>
+        <div class="vqs-row" style="display:none" title="เลือกโมเดลสำหรับถอดเสียงภาษาไทยปนอังกฤษ (Shadow ASR)">
+          <span>โมเดลถอดเสียง (ASR)</span>
+          <select id="vqsShadowModelPreset" onchange="onShadowAsrModelChange(this.value)">
+            <option value="from_library" selected>ดึงจากคลังโมเดลป้าย ASR (วนคีย์แยกสายงาน)</option>
+            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (ค่าเดิม · แนะนำ)</option>
+            <option value="gemini-3.5-flash">gemini-3.5-flash (แม่นยำสูง)</option>
+            <option value="follow_main">ตามโมเดลหลัก (Main Chat Model)</option>
+            <option value="follow_voice">ตามโมเดลเสียง Live (Live API)</option>
+            <option value="custom">กำหนดชื่อโมเดลเอง...</option>
+          </select>
+        </div>
+        <div class="vqs-row" id="vqsShadowModelCustomRow" style="display:none">
+          <span>ชื่อโมเดล ASR</span>
+          <input type="text" id="vqsShadowModelCustom" placeholder="เช่น gemini-3.5-flash-lite" onchange="localStorage.setItem('prisma_voice_shadow_model_custom', this.value.trim()); toast('บันทึกชื่อโมเดล ASR แล้ว', 'ok');" />
+        </div>
+        <div class="vqs-row" style="display:none" title="เลือกช่องทางส่งไฟล์เสียงของ Shadow ASR (ค่าเริ่มต้นยิงตรงเข้า Google Cloud ไม่ผ่าน proxy)">
+          <span>Endpoint ถอดเสียง</span>
+          <select id="vqsShadowEndpointMode" onchange="onShadowAsrEndpointChange(this.value)">
+            <option value="google_direct">Google Cloud โดยตรง (แนะนำ)</option>
+            <option value="follow_main">ตาม Endpoint โมเดลหลัก (Proxy/ฯลฯ)</option>
+            <option value="custom">กำหนด Endpoint URL เอง...</option>
+          </select>
+        </div>
+        <div class="vqs-row" id="vqsShadowEndpointCustomRow" style="display:none">
+          <span>URL Endpoint</span>
+          <input type="text" id="vqsShadowEndpointCustom" placeholder="https://generativelanguage.googleapis.com/v1beta" onchange="localStorage.setItem('prisma_voice_shadow_endpoint_custom', this.value.trim()); toast('บันทึก Endpoint ASR แล้ว', 'ok');" />
+        </div>
+        <div class="vqs-row">
+          <span>เปิดพรีเซนต์อัตโนมัติ</span>
+          <input type="checkbox" id="vqsAutoPresent" checked onchange="localStorage.setItem('prisma_voice_auto_present', this.checked?'1':'0')" />
+        </div>
+        <div class="vqs-row" title="ส่งคลื่นเสียงดิบจากไมค์ตรงๆ โดยปิดตัวกรอง NS/AGC ของเบราว์เซอร์ (เหมาะกับไมค์ดี/ห้องเงียบ)">
+          <span>ไมค์เสียงดิบ (ปิด NS/AGC เบราว์เซอร์)</span>
+          <input type="checkbox" id="vqsRawMic" onchange="localStorage.setItem('prisma_voice_raw_mic', this.checked?'1':'0'); toast(this.checked ? 'เปิดโหมดไมค์เสียงดิบแล้ว (กำลังเชื่อมสายใหม่)...' : 'เปิดตัวกรองเสียงเบราว์เซอร์แล้ว', 'info'); if (typeof prismaVoice !== 'undefined' && prismaVoice.open && typeof startNativeGeminiLive === 'function') { startNativeGeminiLive((lastStateCache && lastStateCache.active_profile) || 'prisma'); }" />
+        </div>
+        <div class="vqs-row" title="ปิดไว้เพื่อทดสอบความจำบทสนทนาของ Gemini 4 Live แบบไม่บีบอัด slidingWindow">
+          <span>บีบอัดบริบทเสียง (Context Compression)</span>
+          <input type="checkbox" id="vqsCtxCompress" checked onchange="localStorage.setItem('prisma_voice_ctx_compress', this.checked?'1':'0'); toast(this.checked ? 'เปิด Context Compression แล้ว' : 'ปิด Context Compression แล้ว (กำลังเชื่อมสายใหม่)...', 'info'); if (typeof prismaVoice !== 'undefined' && prismaVoice.open && typeof startNativeGeminiLive === 'function') { startNativeGeminiLive((lastStateCache && lastStateCache.active_profile) || 'prisma'); }" />
+        </div>
+        <div class="vqs-row" title="เปิดเฉพาะตอนใส่หูฟังเพื่อพูดแทรกด้วยเสียงอัตโนมัติ (ถ้าใช้ลำโพงให้ปิดไว้เพื่อกันเสียงสะท้อนกระตุก)">
+          <span>โหมดหูฟัง (พูดแทรกอัตโนมัติ)</span>
+          <input type="checkbox" id="vqsHeadphoneBarge" onchange="localStorage.setItem('prisma_voice_headphone_barge', this.checked?'1':'0'); toast(this.checked ? 'เปิดโหมดหูฟัง Full-Duplex 100%: พูดแทรกเบาๆ ได้ทันทีตลอดเวลา' : 'โหมดลำโพง Smart Barge-In: พูดแทรก AI ด้วยเสียงได้เลยโดยไม่ต้องกดปุ่ม', 'info');" />
+        </div>
+        <div class="vqs-aec-group">
+          <div class="vqs-row" title="ใช้เอนจิน C++ WebRTC AEC3 ของ Chrome ผ่าน Local Loopback เพื่อหักล้างเสียง AI 95-99% และพูดแทรกได้ทันทีเหมือน ChatGPT">
+            <span>โหมด Chrome C++ AEC3 (พูดแทรกเหมือน ChatGPT)</span>
+            <input type="checkbox" id="vqsWebRtcAec3" checked onchange="toggleWebRtcAec3Mode(this.checked)" />
+          </div>
+          <div class="vqs-row" title="หักล้างคลื่นเสียง AI ออกจากไมค์อัตโนมัติ (Software AEC) เพื่อเปิดลำโพงดังและพูดแทรกได้ไม่วนลูป">
+            <span>หักล้างเสียง AI เข้าไมค์ (AEC)</span>
+            <input type="checkbox" id="vqsAecEnabled" checked onchange="onPrismaAecSliderChange()" />
+          </div>
+          <div class="vqs-row" title="จับจังหวะเสียงพูดจริงของ AI แบบเรียลไทม์แล้วปรับดีเลย์ให้อัตโนมัติโดยไม่ต้องกดปุ่มทดสอบ">
+            <span>ปรับดีเลย์สดจากเสียง AI (Real-Time)</span>
+            <input type="checkbox" id="vqsAecAutoTrack" checked onchange="onPrismaAecSliderChange()" />
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+            <button type="button" id="vqsAecAutoBtn" class="btn btn-primary btn-xs" style="flex:1" onclick="runPrismaAecAutoAdjust()">ปรับจูนอัตโนมัติ (3 ขั้น · 6 วิ)</button>
+          </div>
+          <div id="vqsAecStatus" style="font-size:11px;color:var(--text-3);line-height:1.35">ดีเลย์ 95 ms · พร้อมใช้งาน</div>
+          <div class="vqs-row" style="gap:6px">
+            <span style="font-size:11px">ดีเลย์ลำโพง AI</span>
+            <input type="range" id="vqsAecAiDelay" min="0" max="1000" step="5" value="95" style="flex:1" oninput="onPrismaAecSliderChange()" />
+            <span id="vqsAecAiDelayVal" style="font-size:11px;min-width:40px;text-align:right">95 ms</span>
+          </div>
+          <div class="vqs-row" style="gap:6px">
+            <span style="font-size:11px">ดีเลย์ไมโครโฟน</span>
+            <input type="range" id="vqsAecMicDelay" min="0" max="1000" step="5" value="0" style="flex:1" oninput="onPrismaAecSliderChange()" />
+            <span id="vqsAecMicDelayVal" style="font-size:11px;min-width:40px;text-align:right">0 ms</span>
+          </div>
+          <div class="vqs-row" style="gap:6px">
+            <span style="font-size:11px">แรงหักล้างเสียง</span>
+            <input type="range" id="vqsAecStrength" min="0" max="100" step="5" value="85" style="flex:1" oninput="onPrismaAecSliderChange()" />
+            <span id="vqsAecStrengthVal" style="font-size:11px;min-width:40px;text-align:right">85%</span>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <button type="button" class="btn btn-secondary btn-xs" onclick="toggleVoiceQuickSettings(false);toggleVoiceMinimize();openSettingsModal('voice');">เปิดตั้งค่าเสียงขั้นสูงทั้งหมด ↗</button>
+  </div>
+
+  <div id="voiceStageCenter" class="voice-stage-center">
+    <canvas id="prismaVoiceCanvas" width="320" height="210" onclick="if(prismaLiveEngine && (prismaLiveEngine.isSpeaking || prismaLiveEngine.activeSources.length)) interruptVoiceBot();" style="cursor:pointer"></canvas>
+    <div id="voiceStatusLbl" class="voice-status-lbl">พร้อมคุยด้วยเสียง — กดปุ่มไมค์ด้านล่าง หรือพิมพ์แทรกในกล่องแชท</div>
+    <span id="voiceEnginePill" class="pill-subtle" style="font-size:11px;display:none">Voice Ready · รองรับ Gemini 3.8 Live &amp; Hybrid</span>
+
+    <div id="voiceJobsBar" class="voice-jobs-bar"></div>
+    <div id="voiceVisualPanel" class="voice-visual-panel">
+      <div class="voice-present-topbar">
+        <div id="voicePresentPills" class="voice-present-pills"></div>
+        <button type="button" id="voicePresentSizeBtn" class="btn btn-ghost btn-xs" onclick="cycleVoicePresentSize()" title="ปรับขนาดกรอบพรีเซนต์ (กะทัดรัด / ปกติ / กว้างเต็มจอ)" style="font-size:11px;padding:0 7px;height:26px"><i class="ri-expand-left-right-line"></i> ปกติ</button>
+        <button type="button" class="icon-btn-xs" onclick="openCurrentVoiceVisualFullscreen()" title="เปิดเต็มหน้าจอ / แคปเจอร์"><i class="ri-fullscreen-line"></i></button>
+        <button type="button" class="icon-btn-xs" onclick="removeCurrentVoiceVisualCard()" title="ลบการ์ดนี้"><i class="ri-delete-bin-6-line"></i></button>
+      </div>
+      <div id="voiceVisualBody" class="voice-visual-body"></div>
+      <div class="voice-visual-nav" style="justify-content:center;padding:6px 10px">
+        <div id="voiceGalleryDots" class="voice-gallery-dots"></div>
+      </div>
+    </div>
+
+    <div id="voiceChatOverlay" class="voice-chat-overlay">
+      <div id="voiceChatMsgs" class="voice-chat-msgs"></div>
+      <div id="voiceAttBar" class="voice-att-bar" style="display:none"></div>
+      <div class="voice-chat-input-row">
+        <input id="voiceImgFileInp" type="file" accept="image/*" multiple style="display:none" onchange="handleVoiceImageFiles(this.files); this.value='';" />
+        <button id="voiceAttachBtn" type="button" class="voice-chat-attach-btn" onclick="document.getElementById('voiceImgFileInp').click()" title="เพิ่มภาพในโหมดเสียง (พูดถามหรือพิมพ์ถามได้เลย)"><i class="ri-add-line"></i></button>
+        <input id="voiceChatInput" type="text" data-i18n-placeholder="voice.overlay_placeholder" placeholder="พิมพ์ข้อความแทรกในโหมดเสียง..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendVoiceOverlayChat();}" />
+        <button id="voiceSendBtn" type="button" class="voice-chat-send-btn" onclick="sendVoiceOverlayChat()" title="ส่งข้อความ"><i class="ri-send-plane-2-fill"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="voice-controls">
+    <button id="voiceMicBtn" class="voice-ctrl-btn mic-on" onclick="toggleVoiceMicDemo()" title="เปิด/พักไมโครโฟน"><i class="ri-mic-line"></i></button>
+    <button id="voiceInterruptBtn" class="voice-ctrl-btn" onclick="interruptVoiceBot()" title="พูดแทรก / หยุดบอทพูดทันที"><i class="ri-hand"></i></button>
+    <button id="voiceSpeakerBtn" class="voice-ctrl-btn mic-on" onclick="toggleVoiceSpeakerBoost()" title="โหมดลำโพงดังชัดเจน (Speaker Boost)"><i class="ri-volume-up-line"></i></button>
+    <button id="voiceChatToggleBtn" class="voice-ctrl-btn" onclick="toggleVoiceChatOverlay()" title="ซ่อน/แสดงกล่องแชทซ้อน"><i class="ri-chat-3-line"></i></button>
+    <button class="voice-ctrl-btn end-call" onclick="closePrismaVoiceMode()" title="วางสาย / ออกจากโหมดเสียง"><i class="ri-close-line"></i></button>
+  </div>
+</div>

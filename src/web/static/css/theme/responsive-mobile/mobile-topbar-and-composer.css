@@ -1,0 +1,252 @@
+/* Modular CSS part 03 of responsive-mobile.css */
+@media (max-width: 900px) {
+  .sm-header {
+    flex-wrap: nowrap !important;
+    min-height: 48px !important;
+    max-height: 54px !important;
+  }
+}
+
+/* v190: Flat Borderless Pure-Icon Composer Actions (#btnPolishPrompt & #sendBtn) */
+#btnPolishPrompt,
+#sendBtn {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  transition: background .15s ease, transform .12s ease, color .15s ease !important;
+}
+#btnPolishPrompt {
+  color: var(--text-2) !important;
+  font-size: 19px !important;
+}
+#btnPolishPrompt:hover {
+  background: var(--surface-2) !important;
+  color: var(--accent) !important;
+}
+#sendBtn {
+  color: var(--accent) !important;
+  font-size: 21px !important;
+}
+#sendBtn.btn-amber {
+  color: #f59e0b !important;
+}
+#sendBtn:hover {
+  background: rgba(99, 102, 241, 0.12) !important;
+  transform: scale(1.06);
+}
+#sendBtn:active, #btnPolishPrompt:active {
+  transform: scale(0.94);
+}
+
+/* ============================================================================
+   v191: PIXEL-ALIGNED MESSAGE FOOTER + UNIFIED GLOBAL MOTION SYSTEM
+   ============================================================================ */
+.msg-foot {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  margin-top: 8px !important;
+}
+.msg-foot .btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  line-height: 1 !important;
+  padding: 0 9px !important;
+  margin: 0 !important;
+  font-size: 12px !important;
+  border-radius: 8px !important;
+  vertical-align: middle !important;
+}
+.msg-foot .btn i {
+  font-size: 14px !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+/* Unified Smooth Keyframes (No conflicting transitions, crisp & visible) */
+@keyframes prismaModalPop {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes prismaPopDown {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes prismaFadeSlide {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes prismaBackdropFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Modals & Dialogs */
+.sm-overlay.open,
+.prisma-modal-backdrop.open,
+.prisma-dlg-overlay.open,
+.cmd-palette-overlay.open {
+  animation: prismaBackdropFade 180ms ease-out forwards !important;
+}
+.sm-overlay.open .sm-dialog,
+.prisma-modal-backdrop.open .prisma-modal-card,
+.prisma-dlg-overlay.open .prisma-dlg-card,
+.cmd-palette-overlay.open .cmd-palette-box {
+  animation: prismaModalPop 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+/* Dropdowns & Popovers */
+.top-prof-dd-pop.open,
+.prisma-noti-pop.open,
+.sess-kebab-pop.open,
+.more-menu-pop.open,
+.sm-search-results.open,
+.ps-menu[data-dir="up"].open { transform-origin: bottom center !important; }
+.ps-menu.open,
+.psel-menu.open {
+  transform-origin: top center;
+  animation: prismaPopDown 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+/* Tab & Settings Pane Switching */
+.sm-pane.active,
+.tab.active {
+  animation: prismaFadeSlide 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Clean Tactile Interactive Controls */
+.btn, .icon-btn, .icon-btn-xs, .session-item, .sm-nav-item, .mob-nav-btn, .card {
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 180ms ease, transform 130ms ease !important;
+}
+.btn:active:not(:disabled),
+.icon-btn:active:not(:disabled),
+.icon-btn-xs:active:not(:disabled),
+.mob-nav-btn:active {
+  transform: scale(0.96);
+}
+.sidebar {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), width 220ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================================
+   v192: FULL-HEIGHT CHAT (NO BOTTOM NAV BAR) + SINGLE ROOM MENU ON MOBILE
+   ============================================================================ */
+@media (max-width: 900px) {
+  /* Remove bottom nav bar completely — ChatGPT / Gemini style full-height chat */
+  #mobileBottomNav,
+  .mobile-bottom-nav {
+    display: none !important;
+  }
+  /* Remove duplicate center session pill — keep ONLY ☰ Sidebar for chat rooms */
+  .tb-center,
+  .center-session-pill {
+    display: none !important;
+  }
+  /* Show compact 34x34 icon-only Stage Board & Voice buttons right on Topbar */
+  #btnToggle3DMap,
+  #btnOpenVoiceMode {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+  }
+  #btnToggle3DMap span,
+  #btnOpenVoiceMode span {
+    display: none !important;
+  }
+  #btnToggle3DMap svg,
+  #btnOpenVoiceMode svg,
+  #btnToggle3DMap i,
+  #btnOpenVoiceMode i {
+    width: 17px !important;
+    height: 17px !important;
+    margin: 0 !important;
+  }
+  /* Reclaim full bottom space cleanly with safe-area padding */
+  .composer-wrap {
+    padding: 4px 8px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .toast-wrap {
+    top: calc(10px + env(safe-area-inset-top, 0px)) !important;
+    bottom: auto !important;
+  }
+  .chat-scroll-down-btn {
+    bottom: calc(114px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* ============================================================================
+   v194: INLINE BUBBLE-HEADER PROFILE AVATARS (ZERO HORIZONTAL WIDTH LOSS)
+   ============================================================================ */
+.msg-row .msg-av {
+  display: none !important;
+}
+.msg-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  margin-bottom: 6px !important;
+}
+.msg-head.msg-head-user {
+  justify-content: flex-end !important;
+}
+.msg-head.msg-head-user .msg-time {
+  margin-right: auto !important;
+}
+.msg-sender-wrap {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  min-width: 0 !important;
+}
+.msg-head-av {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--prism-grad, linear-gradient(135deg, #4f46e5, #06b6d4));
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+  flex-shrink: 0;
+}
+.msg-head-av img,
+.msg-head-av .av-img-fit {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

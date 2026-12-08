@@ -1,0 +1,9 @@
+# Prisma Optional Enhancements
+# Not required for normal operation — built-in pure-Python fallbacks cover all features automatically.
+tiktoken>=0.7.0
+tree-sitter>=0.22.0
+pytest>=8.0.0
+# Phase 1 Desktop Control (desktop_control)
+mss>=9.0.0
+pyautogui>=0.9.54
+pillow>=10.0.0

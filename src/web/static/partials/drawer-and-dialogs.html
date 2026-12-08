@@ -1,0 +1,208 @@
+      <!-- RIGHT INSPECTOR DRAWER (Slide-in on demand) -->
+      <aside id="rightDrawer" class="right-drawer">
+        <div class="drawer-head">
+          <strong style="font-size:13px">Inspector</strong>
+          <button class="icon-btn-xs" onclick="toggleDrawer()" title="ปิด">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="drawer-tabs">
+          <button id="dtab-memory" class="drawer-tab" onclick="switchDrawer('memory')">ความจำ</button>
+          <button id="dtab-queue" class="drawer-tab active" onclick="switchDrawer('queue')">คิวคำสั่ง</button>
+          <button id="dtab-ckpt" class="drawer-tab" onclick="switchDrawer('ckpt')">Checkpoints</button>
+          <button id="dtab-logs" class="drawer-tab" onclick="switchDrawer('logs')">Diff & Events</button>
+        </div>
+
+        <div id="drawer-memory" class="drawer-body">
+          <div class="row" style="justify-content:space-between;gap:6px;margin-bottom:10px">
+            <button class="btn btn-primary btn-xs" onclick="compactPyramidNow()"><i class="ri-compress-line"></i> บีบอัดตอนนี้</button>
+            <button class="btn btn-secondary btn-xs" onclick="loadMemoryPyramid()"><i class="ri-refresh-line"></i> รีเฟรช</button>
+          </div>
+          <div id="memPyramidStats" class="mem-pyramid-grid"></div>
+          <div class="mem-sec-title"><i class="ri-pushpin-2-line"></i> หมุดเหตุการณ์สำคัญ (Pinned Anchors)</div>
+          <div class="mem-pin-form">
+            <input id="memAnchorInput" type="text" placeholder="พิมพ์ข้อตกลงหรือกฎสำคัญที่อยากปักหมุด..." />
+            <div class="row" style="gap:6px;margin-top:6px">
+              <input id="memAnchorKw" type="text" placeholder="คีย์เวิร์ด (เช่น dns, 8765)" style="flex:1;min-width:0" />
+              <button class="btn btn-success btn-xs" onclick="pinNewMemoryAnchor()"><i class="ri-add-line"></i> ปักหมุด</button>
+            </div>
+          </div>
+          <div id="memAnchorsList" style="margin-bottom:12px"></div>
+          <div class="mem-sec-title"><i class="ri-stack-line"></i> การ์ดความจำ (L3 ภาพรวม → L2 บท → L1 รายตอน)</div>
+          <div id="memNodesList"></div>
+        </div>
+
+        <div id="drawer-queue" class="drawer-body active">
+          <div class="row" style="margin-bottom:10px">
+            <button class="btn btn-primary btn-xs" onclick="runQueue()">รันคิว</button>
+            <button id="pauseBtn" class="btn btn-secondary btn-xs" onclick="togglePause()">พักคิว</button>
+          </div>
+          <div id="queueList"></div>
+        </div>
+
+        <div id="drawer-ckpt" class="drawer-body">
+          <div class="row" style="margin-bottom:10px">
+            <button class="btn btn-secondary btn-xs" onclick="createManualCheckpoint()">+ สร้างจุดเซฟ</button>
+          </div>
+          <div id="checkpointsFeed"></div>
+          <div style="margin-top:14px;font-size:11.5px;font-weight:600;color:var(--text-3);margin-bottom:6px">KNOWLEDGE GRAPH (L3)</div>
+          <div id="kgFeed"></div>
+        </div>
+
+        <div id="drawer-logs" class="drawer-body">
+          <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px">
+            <span style="font-size:11.5px;font-weight:700;color:var(--text-2)">LOG ดิบของระบบ (EXECUTION / AUDIT)</span>
+            <div class="row" style="gap:4px">
+              <button class="btn btn-secondary btn-xs" onclick="loadDrawerRawLogs()" title="รีเฟรช Log ดิบ"><i class="ri-refresh-line"></i> รีเฟรช</button>
+              <button class="btn btn-primary btn-xs" onclick="openFullSystemLogs()" title="เปิดหน้า Log เต็มในตั้งค่า">เปิดหน้าเต็ม</button>
+            </div>
+          </div>
+          <pre id="drawerRawLogPre" class="log-box" style="max-height:220px;overflow:auto;font-size:11px;margin-bottom:12px;white-space:pre-wrap">(กดรีเฟรชเพื่อโหลด Log ดิบ...)</pre>
+          <div style="font-size:11.5px;font-weight:600;color:var(--text-3);margin-bottom:6px">CODE DIFFS (RED / GREEN)</div>
+          <div id="diffsFeed"></div>
+          <div style="margin-top:14px;font-size:11.5px;font-weight:600;color:var(--text-3);margin-bottom:6px">LIVE EVENTS</div>
+          <div id="eventsFeed"></div>
+        </div>
+      </aside>
+    </div>
+    <!-- MOBILE BOTTOM NAVIGATION BAR (<= 900px) -->
+    <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="เมนูหลักมือถือ">
+      <button type="button" id="mNavChat" class="mnav-btn active" onclick="mobileNavAction('chat')">
+        <i class="ri-chat-3-line"></i><span>แชท</span>
+      </button>
+      <button type="button" id="mNavStage" class="mnav-btn" onclick="mobileNavAction('stage')">
+        <i class="ri-stack-line"></i><span>บอร์ดงาน</span>
+      </button>
+      <button type="button" id="mNavSessions" class="mnav-btn" onclick="mobileNavAction('sessions')">
+        <i class="ri-history-line"></i><span>ห้องแชท</span>
+      </button>
+      <button type="button" id="mNavVoice" class="mnav-btn" onclick="mobileNavAction('voice')">
+        <i class="ri-mic-line"></i><span>เสียง</span>
+      </button>
+      <button type="button" id="mNavSettings" class="mnav-btn" onclick="mobileNavAction('settings')">
+        <i class="ri-settings-3-line"></i><span>ตั้งค่า</span>
+      </button>
+    </nav>
+  </div>
+</div>
+
+<!-- LIGHTBOX PREVIEW MODAL -->
+<div id="previewModal" class="modal">
+  <div class="modal-bar">
+    <div class="row">
+      <strong id="previewTitle" style="font-size:13.2px">Preview</strong>
+      <span id="previewCounter" class="badge" style="display:none">1 / 1</span>
+    </div>
+    <div class="row">
+      <div id="lbZoomControls" class="row" style="display:none">
+        <button class="btn btn-secondary btn-xs" onclick="lbZoom(-0.25)">-</button>
+        <span id="lbZoomLbl" style="font-size:12px;min-width:42px;text-align:center">100%</span>
+        <button class="btn btn-secondary btn-xs" onclick="lbZoom(0.25)">+</button>
+        <button class="btn btn-secondary btn-xs" onclick="lbResetZoom()">รีเซ็ต</button>
+        <button id="lbRemoveBtn" class="btn btn-danger btn-xs" style="display:none" onclick="lbRemoveCurrent()">ลบรูปนี้</button>
+      </div>
+      <a id="previewDownload" class="btn btn-secondary btn-xs" download>ดาวน์โหลด</a>
+      <button class="btn btn-ghost btn-xs" onclick="closePreview()">ปิด (Esc)</button>
+    </div>
+  </div>
+  <div id="previewBody" class="modal-body"></div>
+</div>
+
+<!-- 3-WAY INTERACTIVE APPROVAL MODAL -->
+<div id="approvalModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.74);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:18px">
+  <div style="width:100%;max-width:580px;background:var(--bg-elev);border:1.5px solid var(--amber);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <div class="row" style="gap:9px">
+        <span style="width:32px;height:32px;border-radius:9px;background:var(--amber-soft);color:var(--amber);display:inline-flex;align-items:center;justify-content:center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <strong id="apprModalTitle" style="font-size:15px;color:var(--text)">AI ขออนุมัติสิทธิ์การทำงาน</strong>
+      </div>
+      <span id="apprModalKind" class="badge paused">SHELL</span>
+    </div>
+    <pre id="apprModalCmd" style="margin:0;padding:12px 14px;border-radius:10px;background:#0a0c12;border:1px solid var(--border-strong);color:#f4f4f5;font-family:var(--font-mono);font-size:12.6px;white-space:pre-wrap;word-break:break-all;max-height:220px;overflow:auto"></pre>
+    <div style="font-size:11.8px;color:var(--text-3)">คีย์ลัด: กด <b>Y / Enter</b> = อนุญาตครั้งเดียว · <b>A</b> = อนุญาตตลอด Session · <b>N / Esc</b> = ปฏิเสธ</div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-danger" onclick="resolveShellApproval(false, false)">ปฏิเสธ (N)</button>
+      <button class="btn btn-secondary" onclick="resolveShellApproval(true, true)">อนุญาตตลอด Session (A)</button>
+      <button class="btn btn-success" onclick="resolveShellApproval(true, false)">อนุญาตครั้งเดียว (Y)</button>
+    </div>
+  </div>
+</div>
+
+
+<div id="sessHoverCard" class="sess-hover-card">
+  <div id="shcTitle" class="shc-title"></div>
+  <div id="shcSummary" class="shc-summary"></div>
+  <div id="shcMeta" class="shc-meta"></div>
+</div>
+<div id="toastWrap" class="toast-wrap"></div>
+
+
+
+<div id="chatWallpaperModal" class="wp-modal-overlay" onclick="if(event.target===this) closeChatWallpaperModal()">
+  <div class="wp-modal-card">
+    <div class="wp-modal-head">
+      <h3 style="display:flex;align-items:center;gap:8px;margin:0;font-size:15px"><i class="ri-image-2-line" style="color:var(--accent)"></i> พื้นหลังห้องแชท <span id="wpProfileNameLbl" class="badge enabled">@prisma</span></h3>
+      <button type="button" class="icon-btn-xs" onclick="closeChatWallpaperModal()"><i class="ri-close-line"></i></button>
+    </div>
+    <div class="wp-modal-body">
+      <div style="font-size:12px;color:var(--text-3);margin-bottom:6px">เลือกธีมพื้นหลังสำเร็จรูป</div>
+      <div class="wp-presets-grid">
+        <button type="button" class="wp-preset-tile" style="background:linear-gradient(135deg,#e2e8f0,#f8fafc);color:#334155;text-shadow:none" onclick="selectChatWallpaperPreset('none')">ค่าเริ่มต้น</button>
+        <button type="button" class="wp-preset-tile" style="background:linear-gradient(135deg,#1e1b4b,#0c4a6e)" onclick="selectChatWallpaperPreset('aurora')">Prism Aurora</button>
+        <button type="button" class="wp-preset-tile" style="background:linear-gradient(135deg,#1f1135,#4c1d95)" onclick="selectChatWallpaperPreset('nebula')">Nebula</button>
+        <button type="button" class="wp-preset-tile" style="background:linear-gradient(135deg,#fbcfe8,#c7d2fe);color:#334155;text-shadow:none" onclick="selectChatWallpaperPreset('sakura')">Sakura</button>
+        <button type="button" class="wp-preset-tile" style="background:linear-gradient(135deg,#082f49,#134e4a)" onclick="selectChatWallpaperPreset('ocean')">Ocean</button>
+        <button type="button" class="wp-preset-tile" style="background:linear-gradient(135deg,#fde68a,#fed7aa);color:#451a03;text-shadow:none" onclick="selectChatWallpaperPreset('warm')">Warm Sand</button>
+      </div>
+      <div style="display:flex;gap:8px;margin:10px 0">
+        <label class="btn btn-secondary btn-sm" style="flex:1;justify-content:center;cursor:pointer">
+          <i class="ri-upload-2-line"></i> เลือกรูปจากเครื่อง
+          <input type="file" accept="image/*" style="display:none" onchange="handleChatWallpaperUpload(this.files); this.value=''" />
+        </label>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="selectChatWallpaperPreset('none')"><i class="ri-refresh-line"></i> ล้างพื้นหลัง</button>
+      </div>
+      <div style="margin-top:10px">
+        <div style="font-size:12px;color:var(--text-3);margin-bottom:5px">สร้างพื้นหลังด้วย AI ตามโทนสี/อารมณ์</div>
+        <div class="wp-ai-row">
+          <input id="wpAiPromptInput" type="text" placeholder="เช่น ท้องฟ้ากลางคืน ไซเบอร์พังก์ สีพาสเทล..." style="flex:1" />
+          <button type="button" class="btn btn-primary btn-sm" onclick="generateAiChatWallpaper()"><i class="ri-sparkling-2-line"></i> สร้าง</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+        <label style="font-size:11.5px;color:var(--text-3)">ความเข้มพื้นหลัง
+          <input id="wpOpacityRange" type="range" min="15" max="100" value="90" oninput="updateChatWallpaperStyle()" style="width:100%" />
+        </label>
+        <label style="font-size:11.5px;color:var(--text-3)">ความเบลอพื้นหลัง
+          <input id="wpBlurRange" type="range" min="0" max="16" value="0" oninput="updateChatWallpaperStyle()" style="width:100%" />
+        </label>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <button type="button" class="btn btn-secondary btn-sm" style="flex:1;justify-content:center" onclick="closeChatWallpaperModal()">ปิด</button>
+        <button type="button" class="btn btn-primary btn-sm" style="flex:2;justify-content:center" onclick="confirmSaveChatWallpaper()"><i class="ri-save-3-line"></i> บันทึกพื้นหลัง</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- v305: Spotlight Global Scoped Search Modal (MS Teams-Style) -->
+  <div id="topGlobalSearchModal" class="tb-gs-modal-backdrop" role="dialog" aria-modal="true" aria-label="Global Search" onclick="if(event.target===this)closeTopGlobalSearch()">
+    <div class="tb-gs-modal-dialog">
+      <div class="tb-gs-modal-head">
+        <i class="ri-search-line tb-gs-modal-ic"></i>
+        <input id="topGlobalSearchInput" type="search" name="prisma_gs_search_nofill" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="ค้นหา (เลือกหมวดได้)..."
+          oninput="renderTopGlobalSearch()" onkeydown="if(event.key==='Escape'){closeTopGlobalSearch();}else if(event.key==='Enter'&&this.value.trim()&&typeof saveTopGlobalSearchHistory==='function'){saveTopGlobalSearchHistory(this.value.trim());}" />
+        <button type="button" class="tb-gs-close" onclick="closeTopGlobalSearch()" title="ปิดการค้นหา" aria-label="Close search"><i class="ri-close-line"></i></button>
+      </div>
+      <div class="tb-gs-scopes" id="topGlobalSearchScopes">
+        <button type="button" class="tb-gs-scope active" data-scope="all" onclick="setTopGlobalSearchScope('all')">ทั้งหมด</button>
+        <button type="button" class="tb-gs-scope" data-scope="rooms" onclick="setTopGlobalSearchScope('rooms')">ห้องแชท</button>
+        <button type="button" class="tb-gs-scope" data-scope="messages" onclick="setTopGlobalSearchScope('messages')">ข้อความ</button>
+        <button type="button" class="tb-gs-scope" data-scope="settings" onclick="setTopGlobalSearchScope('settings')">ตั้งค่า</button>
+        <button type="button" class="tb-gs-scope" data-scope="profiles" onclick="setTopGlobalSearchScope('profiles')">โปรไฟล์</button>
+      </div>
+      <div id="topGlobalSearchHistory" class="tb-gs-history"></div>
+      <div id="topGlobalSearchResults" class="tb-gs-results"></div>
+    </div>
+  </div>

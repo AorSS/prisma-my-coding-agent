@@ -1,0 +1,444 @@
+/* Modular CSS part 02 of palette-and-controls.css */
+@media (max-width: 720px) {
+  .sm-content .grid-2,
+  .sm-content .form-grid,
+  .card .form-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.2px;
+  font-weight: 500;
+  color: var(--text-2);
+  margin: 0;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="url"],
+input[type="email"],
+select {
+  height: 40px;
+  min-height: 40px;
+  padding: 0 12px !important;
+  border-radius: 9px !important;
+  border: 1px solid var(--border-strong) !important;
+  background-color: var(--surface-2) !important;
+  color: var(--text) !important;
+  font-family: var(--font-sans);
+  font-size: 13px !important;
+  line-height: 1.4;
+  transition: border-color 140ms var(--ease-snappy), background-color 140ms var(--ease-snappy), box-shadow 140ms var(--ease-snappy);
+  box-sizing: border-box;
+}
+textarea {
+  padding: 10px 12px !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--border-strong) !important;
+  background-color: var(--surface-2) !important;
+  color: var(--text) !important;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  transition: border-color 140ms var(--ease-snappy), box-shadow 140ms var(--ease-snappy);
+}
+.sb-search-row input,
+.sb-new-wrap input,
+.sm-header select,
+.sm-header .ps-trigger,
+.more-popover select,
+.more-popover .ps-trigger {
+  height: 32px !important;
+  min-height: 32px !important;
+  font-size: 12.2px !important;
+  padding: 0 10px !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.ps-trigger:focus-visible,
+.ps-trigger.open {
+  border-color: rgba(129, 140, 248, 0.65) !important;
+  box-shadow: 0 0 0 2px rgba(88, 101, 242, 0.14) !important;
+  outline: none !important;
+}
+
+/* ============================================================================
+   5. SMART HOVER INFO TOOLTIP (Compact 1-Line Labels + Hover Guidance)
+   ============================================================================ */
+.pt-info-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  color: var(--text-3);
+  font-size: 13.5px;
+  cursor: default;
+  flex-shrink: 0;
+  transition: color 130ms ease, background-color 130ms ease;
+}
+.pt-info-icon:hover {
+  color: var(--accent-2);
+  background: var(--accent-soft);
+}
+.pt-tooltip {
+  position: fixed;
+  z-index: 10500;
+  max-width: 320px; white-space: normal; word-break: break-word;
+  padding: 6px 11px;
+  border-radius: 9px;
+  background: rgba(15, 23, 42, 0.94);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.42;
+  font-weight: 500;
+  pointer-events: none;
+  animation: psMenuIn 110ms var(--ease-snappy) both;
+}
+[data-theme="light"] .pt-tooltip {
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+}
+
+/* ============================================================================
+   6. CUSTOM MODERN DROPDOWN (PrismaSelect)
+   ============================================================================ */
+.ps-wrap { position: relative; display: inline-flex; width: 100%; min-width: 0; }
+.sm-header .ps-wrap, .topbar .ps-wrap, .composer-bar .ps-wrap { width: auto; min-width: 130px; }
+.ps-trigger {
+  width: 100%;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 450;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 140ms var(--ease-snappy), background-color 140ms var(--ease-snappy), box-shadow 140ms var(--ease-snappy);
+  box-sizing: border-box;
+}
+.ps-trigger:hover { border-color: rgba(255, 255, 255, 0.22); background: var(--surface-hover); }
+[data-theme="light"] .ps-trigger:hover { border-color: rgba(15, 23, 42, 0.24); }
+.ps-trigger-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+.ps-trigger-chev { font-size: 16px; color: var(--text-3); transition: transform 150ms var(--ease-snappy), color 130ms; flex-shrink: 0; }
+.ps-trigger.open .ps-trigger-chev { transform: rotate(180deg); color: var(--accent-2); }
+
+.ps-trigger.is-disabled { opacity: 0.52; cursor: not-allowed; pointer-events: none; }
+.ps-trigger.ps-trigger-compact {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 8px !important;
+  font-size: 11.8px !important;
+  border-radius: 7px !important;
+}
+.ps-trigger.ps-trigger-mcs {
+  min-height: 46px !important;
+  height: 46px !important;
+  border-radius: 12px !important;
+  padding: 0 14px !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  border: 1.5px solid var(--border-strong, var(--border)) !important;
+  background: var(--bg-elev, var(--surface)) !important;
+}
+
+.ps-menu {
+  position: fixed;
+  z-index: 10200 !important;
+  min-width: 188px;
+  max-width: calc(100vw - 16px);
+  max-height: 320px;
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+  border-radius: 12px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.44), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transform-origin: top center;
+  animation: psMenuIn 125ms var(--ease-snappy) both;
+  overflow: hidden;
+}
+[data-theme="light"] .ps-menu {
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+.ps-menu-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 4px 4px 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+  flex-shrink: 0;
+}
+.ps-menu-search-wrap > i {
+  position: absolute;
+  left: 14px;
+  top: calc(50% - 2px);
+  transform: translateY(-50%);
+  font-size: 14px;
+  line-height: 1;
+  color: var(--text-3);
+  pointer-events: none;
+  z-index: 2;
+}
+.ps-menu-search-wrap input.ps-menu-search,
+.ps-menu-search-wrap input.ps-menu-search[type="text"],
+.ps-menu-search {
+  width: 100% !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 12px 0 34px !important;
+  border-radius: 9px !important;
+  font-size: 12.6px !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text) !important;
+  box-sizing: border-box !important;
+}
+.ps-menu-search-wrap input.ps-menu-search:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft) !important;
+  outline: none !important;
+}
+.ps-menu-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.ps-group-lbl {
+  padding: 6px 10px 3px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  user-select: none;
+}
+.ps-menu-empty {
+  padding: 14px 10px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-3);
+}
+.ps-opt-label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ps-opt-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  width: 100%;
+  white-space: nowrap;
+}
+.ps-opt-inline .room-voice-ico {
+  margin-right: 0;
+  flex-shrink: 0;
+}
+.ps-opt-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.ps-opt-main {
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ps-opt-sub {
+  font-size: 11px;
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ps-opt.ps-kbd-focus {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+/* Custom Combobox (replaces native browser <datalist> popups) */
+.ps-combo-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+.ps-combo-wrap > input {
+  width: 100% !important;
+  padding-right: 36px !important;
+}
+.ps-combo-chev {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--text-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  cursor: pointer;
+  transition: color 130ms ease, background-color 130ms ease, transform 150ms var(--ease-snappy);
+}
+.ps-combo-chev:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+.ps-combo-chev.open {
+  color: var(--accent-2);
+  transform: translateY(-50%) rotate(180deg);
+}
+@keyframes psMenuIn {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.ps-opt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-size: 12.8px;
+  font-weight: 450;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 100ms ease, color 100ms ease;
+}
+.ps-opt:hover { background: var(--surface-hover); color: var(--text); }
+.ps-opt.selected { background: rgba(255, 255, 255, 0.08); color: var(--text); font-weight: 600; }
+[data-theme="light"] .ps-opt.selected { background: rgba(15, 23, 42, 0.06); }
+.ps-opt .ps-check { color: var(--accent-2); font-size: 14px; opacity: 0; flex-shrink: 0; }
+.ps-opt.selected .ps-check { opacity: 1; }
+
+/* ============================================================================
+   7. REFINED, CALM SEMANTIC BUTTONS (No flashy rainbow/neon gradients!)
+   ============================================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 9px !important;
+  font-weight: 550 !important;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  transition: background-color 130ms var(--ease-snappy), border-color 130ms var(--ease-snappy), color 130ms var(--ease-snappy), transform 100ms ease, box-shadow 130ms ease;
+  user-select: none;
+}
+.btn:active { transform: scale(0.976); }
+
+/* Primary: Calm solid Indigo (clean, executive, zero neon halo!) */
+.btn-primary {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 2px rgba(0, 0, 0, 0.18) !important;
+}
+.btn-primary:hover {
+  background: var(--accent-hover) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 8px rgba(88, 101, 242, 0.22) !important;
+}
+
+/* Soft tonal semantic buttons (low-contrast calm fill, crisp hover) */
+.btn-success {
+  background: var(--emerald-soft) !important;
+  color: #34d399 !important;
+  border: 1px solid rgba(16, 185, 129, 0.22) !important;
+}
+.btn-success:hover { background: rgba(16, 185, 129, 0.20) !important; border-color: rgba(16, 185, 129, 0.45) !important; }
+[data-theme="light"] .btn-success { color: #059669 !important; }
+
+.btn-warning {
+  background: var(--amber-soft) !important;
+  color: #f5b942 !important;
+  border: 1px solid rgba(229, 160, 13, 0.22) !important;
+}
+.btn-warning:hover { background: rgba(229, 160, 13, 0.20) !important; border-color: rgba(229, 160, 13, 0.45) !important; }
+[data-theme="light"] .btn-warning { color: #b45309 !important; }
+
+.btn-info {
+  background: var(--sky-soft) !important;
+  color: #60c5fa !important;
+  border: 1px solid rgba(56, 189, 248, 0.22) !important;
+}
+
+.prisma-file-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+}
+.prisma-file-name {
+  font-size: 12.5px;
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}

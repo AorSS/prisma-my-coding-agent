@@ -1,0 +1,34 @@
+<div id="sessItemMenuPop" class="sess-kebab-pop"></div>
+<div id="prismaCustomDialogOverlay" class="prisma-dlg-overlay" onclick="if(event.target===this)_resolvePrismaDialog(null)">
+  <div class="prisma-dlg-card">
+    <div id="prismaDlgTitle" class="prisma-dlg-title"></div>
+    <div id="prismaDlgMsg" class="prisma-dlg-msg"></div>
+    <input id="prismaDlgInput" type="text" class="prisma-dlg-input" style="display:none" />
+    <div class="prisma-dlg-actions">
+      <button type="button" id="prismaDlgCancel" class="btn btn-secondary btn-sm" onclick="_resolvePrismaDialog(false)">ยกเลิก</button>
+      <button type="button" id="prismaDlgOk" class="btn btn-primary btn-sm" onclick="_resolvePrismaDialog(true)">ตกลง</button>
+    </div>
+  </div>
+</div>
+<div id="prismaPolishModal" class="prisma-dlg-overlay" onclick="if(event.target===this)closePrismaPolishModal()">
+  <div class="prisma-dlg-card" style="width:min(520px,95vw);max-height:86vh;overflow-y:auto">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <div class="prisma-dlg-title"><i class="ri-sparkling-2-line" style="color:var(--accent)"></i> ปรับไวยากรณ์ &amp; เรียบเรียงด้วย AI</div>
+      <button type="button" class="icon-btn-xs" onclick="closePrismaPolishModal()"><i class="ri-close-line"></i></button>
+    </div>
+    <div id="polishOrigPreview" style="font-size:11.5px;color:var(--text-3);padding:7px 10px;border-radius:8px;background:var(--surface-2);white-space:pre-wrap;max-height:72px;overflow-y:auto"></div>
+    <div id="polishOptionsWrap" style="display:flex;flex-direction:column;gap:8px"></div>
+    <div class="prisma-dlg-actions">
+      <button type="button" class="btn btn-secondary btn-sm" onclick="closePrismaPolishModal()">ยกเลิก (ใช้ข้อความเดิม)</button>
+    </div>
+  </div>
+</div>
+<div id="prismaNotiBanner" class="prisma-noti-banner" onclick="onClickPrismaNotiBanner()">
+  <div class="row" style="justify-content:space-between;align-items:center;gap:8px">
+    <strong id="prismaNotiBannerTitle" style="font-size:13px;display:inline-flex;align-items:center;gap:6px"><i class="ri-checkbox-circle-line" style="color:var(--accent)"></i> งานเสร็จแล้ว</strong>
+    <button type="button" class="icon-btn-xs" onclick="event.stopPropagation();hidePrismaNotiBanner()"><i class="ri-close-line"></i></button>
+  </div>
+  <div id="prismaNotiBannerBody" style="font-size:12px;color:var(--text-2);line-height:1.45"></div>
+  <div style="font-size:11px;color:var(--accent);font-weight:600">คลิกเพื่อเปิดห้อง Session นี้ทันที →</div>
+</div>
+

@@ -1,0 +1,191 @@
+      <!-- TAB 6: MCP SERVERS -->
+      <section id="tab-mcp" class="tab">
+        <div class="page-scroll">
+          <h2 class="page-title">MCP Servers (Model Context Protocol)</h2>
+          <p class="page-sub">เชื่อมต่อเครื่องมือภายนอกผ่าน HTTP หรือ stdio</p>
+          <div class="card">
+            <div class="card-head" style="margin-bottom:12px">
+              <span style="display:inline-flex;align-items:center;gap:6px"><i class="ri-plug-line"></i> เพิ่ม / เชื่อมต่อ MCP Server</span>
+              <button class="btn btn-primary btn-sm" onclick="syncMcpTools()"><i class="ri-refresh-line"></i> Sync เครื่องมือ MCP</button>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>ชื่อ Server</label><input id="mcpName" type="text" placeholder="เช่น github_mcp" /></div>
+              <div class="field"><label>Transport</label><select id="mcpTransport"><option value="http">HTTP</option><option value="stdio">stdio</option></select></div>
+            </div>
+            <div class="field"><label>URL หรือ Command</label><input id="mcpTarget" type="text" placeholder="http://127.0.0.1:9000/mcp หรือ python3 -m my_mcp" /></div>
+            <button class="btn btn-success btn-sm" onclick="addMcpServer()">เพิ่ม MCP Server</button>
+          </div>
+          <div id="mcpList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 7: BOT CHANNELS -->
+      <section id="tab-bots" class="tab">
+        <div class="page-scroll">
+          <h2 class="page-title">บอทภายนอก (Multi-Bot Channels)</h2>
+          <p class="page-sub">เชื่อมต่อ Telegram, LINE, Facebook Messenger หรือ Custom Webhook</p>
+          <div class="card">
+            <div class="grid-2">
+              <div class="field"><label>ชื่อช่องทาง</label><input id="botChannelName" type="text" placeholder="เช่น telegram" /></div>
+              <div class="field"><label>แพลตฟอร์ม</label><select id="botType"><option value="telegram">Telegram</option><option value="line">LINE</option><option value="facebook">Facebook</option><option value="custom">Custom</option></select></div>
+              <div class="field"><label>Bot Token</label><input id="botToken" type="password" placeholder="วาง Token..." /></div>
+              <div class="field"><label>Channel Secret / Verify Token</label><input id="botSecret" type="password" placeholder="ถ้ามี..." /></div>
+              <div class="field"><label>ผูกกับโปรไฟล์ AI แยกอิสระ (1 บอท = 1 โปรไฟล์/ความจำแยก)</label><select id="botDefaultRole"><option value="orchestrator">@orchestrator</option></select></div>
+              <div class="field"><label>โหมดเชื่อมต่อ Telegram</label>
+                <select id="botMode">
+                  <option value="polling">Long Polling (แนะนำ — ไม่ต้องเปิด ngrok / Tunnel!)</option>
+                  <option value="webhook">Webhook (เกาะ Tunnel / ngrok เดิมผ่าน sub-endpoint)</option>
+                </select>
+              </div>
+              <div class="field"><label>Public Tunnel URL เดิม (ใส่เฉพาะโหมด Webhook)</label><input id="botPublicUrl" type="text" placeholder="เช่น https://your-existing-tunnel.ngrok-free.app" /></div>
+              <div class="field" style="justify-content:flex-end">
+                <label class="row" style="cursor:pointer"><input id="botEnabled" type="checkbox" checked style="accent-color:var(--accent)" /> เปิดใช้งานช่องทางนี้</label>
+              </div>
+            </div>
+            <div class="row" style="gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm" onclick="saveBotChannel()">บันทึกช่องทางบอท</button>
+              <span style="font-size:11.5px;color:var(--text-3)">โหมด Long Polling จะเชื่อมต่อ Telegram อัตโนมัติโดยไม่ชนกับ ngrok หรือ Proxy เดิมบนเครื่อง</span>
+            </div>
+          </div>
+          <div id="botsList"></div>
+
+          <div id="tunnelHubCard" class="card" style="margin-top:16px">
+            <div class="card-head" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+              <span><i class="ri-global-line"></i> Tunnel &amp; Reverse Proxy Hub (แชร์ 1 Tunnel ฟรีให้ Prisma + แอป/Webhook อื่นทั้งเครื่อง)</span>
+              <span id="tunnelLiveBadge" class="badge disabled">กำลังโหลด...</span>
+            </div>
+            <p style="font-size:12px;color:var(--text-3);margin:0 0 12px 0">
+              เลือกใช้ได้ทั้ง <b>Built-in ในตัว Prisma</b>, <b>ตัวเสริมแยก <code>tunnel_hub.py</code></b> (ไม่ดับตอนรีสตาร์ท Prisma), หรือ <b>Tunnel/โดเมนเดิมที่มีอยู่แล้ว</b> — พร้อม Reverse Proxy กระจาย <code>/proxy/&lt;ชื่อแอป&gt;</code> ไปยังบริการอื่นที่ไม่เกี่ยวข้องบนเครื่องได้ไม่จำกัด
+            </p>
+            <div class="form-grid" style="margin-bottom:10px">
+              <div class="field">
+                <label>โหมดการใช้งาน Tunnel</label>
+                <select id="tunnelMode">
+                  <option value="none">ไม่ใช้ Tunnel (ใช้ Telegram Polling อย่างเดียว)</option>
+                  <option value="builtin">Built-in ในตัว Prisma (พอร์ต 8765 — กดเปิดจบในตัวเดียว)</option>
+                  <option value="standalone">Standalone Hub (รัน ./start_tunnel_hub.sh พอร์ต 8000 — แอปอื่นไม่หลุดตอนรีสตาร์ท Prisma)</option>
+                  <option value="external">มีโดเมน / Tunnel / Reverse Proxy เดิมอยู่แล้ว (BYO Domain)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>ผู้ให้บริการ Tunnel (Provider)</label>
+                <select id="tunnelProvider">
+                  <option value="cloudflared_quick">Cloudflare Quick Tunnel (ฟรี ไม่ต้องมีโดเมน)</option>
+                  <option value="cloudflare_named">Cloudflare Named Tunnel (ถาวรด้วย Token)</option>
+                  <option value="ngrok">ngrok (ใส่ Free Static Domain ได้)</option>
+                  <option value="external">External / Custom Domain (ใส่ URL เอง)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Public Base URL (หรือโดเมนถาวร https://...)</label>
+                <input id="tunnelPublicUrl" type="text" placeholder="เช่น https://aor-gateway.duckdns.org หรือ https://prisma.mydomain.com" />
+              </div>
+              <div class="field">
+                <label>ngrok Static Domain (เฉพาะโหมด ngrok)</label>
+                <input id="tunnelNgrokDomain" type="text" placeholder="เช่น my-free-app.ngrok-free.app (ว่างไว้ได้)" />
+              </div>
+              <div class="field">
+                <label>ngrok Authtoken / Access Token (เฉพาะโหมด ngrok)</label>
+                <input id="tunnelNgrokToken" type="password" placeholder="วาง Authtoken จาก dashboard.ngrok.com (ว่างไว้หากไม่เปลี่ยน)" />
+              </div>
+              <div class="field">
+                <label>Cloudflare Tunnel Token (เฉพาะโหมด Named Tunnel)</label>
+                <div style="display:flex;gap:6px;align-items:center">
+                  <input id="tunnelCfToken" type="password" style="flex:1" placeholder="eyJh... (วาง Token จาก Cloudflare Zero Trust — ว่างไว้หากไม่เปลี่ยน)" />
+                  <button type="button" class="btn btn-ghost btn-sm" title="แสดง/ซ่อน Token" onclick="const el=document.getElementById('tunnelCfToken'); if(el){el.type=el.type==='password'?'text':'password';}"><i class="ri-eye-line"></i></button>
+                </div>
+              </div>
+              <div class="field">
+                <label>พอร์ต Standalone Hub (ค่าเริ่มต้น 8000)</label>
+                <input id="tunnelStandalonePort" type="number" value="8000" min="1" max="65535" />
+              </div>
+            </div>
+            <div class="row" style="gap:10px;flex-wrap:wrap;margin-bottom:10px">
+              <label class="row" style="cursor:pointer;font-size:12.5px;color:var(--text-2)">
+                <input id="tunnelHidePrismaWeb" type="checkbox" style="accent-color:var(--accent)" />
+                <span>ซ่อนหน้าเว็บ Prisma บนพอร์ต Tunnel Hub (:8000) — ให้ <code>/</code> คืน 404 (เปิดเฉพาะ <code>/proxy/*</code> และ <code>/api/webhooks/*</code> ส่วนหน้าเว็บเข้าผ่าน <code>:8765</code> ในเครื่องตามปกติ)</span>
+              </label>
+            </div>
+            <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:12px">
+              <button class="btn btn-primary btn-sm" onclick="saveTunnelConfig()">บันทึกตั้งค่า Tunnel</button>
+              <button class="btn btn-success btn-sm" onclick="startManagedTunnel()"><i class="ri-play-fill"></i> เปิด Tunnel</button>
+              <button class="btn btn-danger btn-sm" onclick="stopManagedTunnel()"><i class="ri-stop-fill"></i> หยุด Tunnel</button>
+              <button class="btn btn-warning btn-sm" onclick="restartManagedTunnel()">↻ รีสตาร์ท Tunnel</button>
+              <button class="btn btn-info btn-sm" onclick="bindAllTelegramWebhooks()"><i class="ri-link"></i> ผูก Webhook บอท Telegram ทุกตัวด้วย URL นี้</button>
+              <button class="btn btn-ghost btn-sm" onclick="loadTunnelHub()">↻ รีเฟรชสถานะ</button>
+            </div>
+            <div id="tunnelStatusInfo" style="font-size:12px;color:var(--text-2);margin-bottom:10px"></div>
+            <details id="tunnelLogsWrap" style="margin-bottom:14px;border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--surface)">
+              <summary style="cursor:pointer;font-size:12px;font-weight:600;color:var(--text-2)"><i class="ri-terminal-box-line"></i> Tunnel Live Logs (ล่าสุด)</summary>
+              <pre id="tunnelLogsBox" style="margin:8px 0 0;max-height:160px;overflow:auto;font-size:11px;line-height:1.45;white-space:pre-wrap;color:var(--text-3)">ยังไม่มี Log จาก Tunnel</pre>
+            </details>
+
+            <div style="border-top:1px solid var(--border);padding-top:12px">
+              <div style="font-weight:600;font-size:13px;margin-bottom:8px"><i class="ri-git-branch-line"></i> Reverse Proxy Routes (พ่วงโปรแกรมอื่น / Webhook อื่นที่ไม่เกี่ยวกับ Prisma ผ่าน Tunnel เดียวกัน)</div>
+              <div class="form-grid" style="margin-bottom:8px">
+                <div class="field"><label>ชื่อบริการ (Route Name)</label><input id="proxyRouteName" type="text" placeholder="เช่น n8n, app1, hermes" /></div>
+                <div class="field"><label>Path Prefix</label><input id="proxyRoutePrefix" type="text" placeholder="เช่น /proxy/n8n (ว่างไว้จะตั้งเป็น /proxy/ชื่อ)" /></div>
+                <div class="field"><label>ปลายทางในเครื่อง (Target URL)</label><input id="proxyRouteTarget" type="text" placeholder="เช่น http://127.0.0.1:5678" /></div>
+                <div class="field"><label>คำอธิบาย (ไม่บังคับ)</label><input id="proxyRouteDesc" type="text" placeholder="เช่น Webhook ของ n8n หรือเว็บส่วนตัว" /></div>
+              </div>
+              <div class="row" style="gap:10px;margin-bottom:10px;flex-wrap:wrap">
+                <label class="row" style="cursor:pointer;font-size:12px"><input id="proxyStripPrefix" type="checkbox" checked style="accent-color:var(--accent)" /> ตัด Prefix ออกก่อนส่งต่อ (Strip Prefix)</label>
+                <button class="btn btn-primary btn-sm" onclick="addProxyRoute()">+ เพิ่ม / อัปเดต Route</button>
+              </div>
+              <div id="proxyRoutesList"></div>
+            </div>
+          </div>
+
+          <div id="autostartCard" class="card" style="margin-top:16px">
+            <div class="card-head" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+              <span><i class="ri-flashlight-line"></i> ตั้งค่าการทำงานอัตโนมัติ (Selectable Auto-Start)</span>
+              <span id="autostartOsBadge" class="badge">พร้อมตั้งค่า</span>
+            </div>
+            <p style="font-size:12px;color:var(--text-3);margin:0 0 10px 0">
+              เลือกติ๊กเปิด-ปิดได้ทีละอย่างว่าจะให้ส่วนไหนทำงานอัตโนมัติทันทีที่เปิด Prisma รวมถึงตั้งให้เปิดอัตโนมัติตอนเปิดเครื่องคอม (User Service — ไม่ต้องใช้ <code>sudo</code>)
+            </p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin-bottom:12px;font-size:12.5px">
+              <label class="row" style="cursor:pointer"><input id="asTelegram" type="checkbox" style="accent-color:var(--accent)" /> เปิดรับข้อความบอท Telegram อัตโนมัติ</label>
+              <label class="row" style="cursor:pointer"><input id="asCron" type="checkbox" style="accent-color:var(--accent)" /> เปิด AI Cron Jobs อัตโนมัติ</label>
+              <label class="row" style="cursor:pointer"><input id="asHotReload" type="checkbox" style="accent-color:var(--accent)" /> เปิด Live Hot-Reload (config/skills) อัตโนมัติ</label>
+              <label class="row" style="cursor:pointer"><input id="asTunnel" type="checkbox" style="accent-color:var(--accent)" /> เปิด Tunnel (cloudflared/ngrok) อัตโนมัติเมื่อเปิดโปรแกรม</label>
+              <label class="row" style="cursor:pointer"><input id="asAutoBindWh" type="checkbox" style="accent-color:var(--accent)" /> ผูก Webhook บอท Telegram อัตโนมัติทันทีที่ Tunnel ได้ URL</label>
+              <label class="row" style="cursor:pointer"><input id="asStandaloneHub" type="checkbox" style="accent-color:var(--accent)" /> เปิด Standalone Tunnel Hub (:8000) อัตโนมัติ</label>
+            </div>
+            <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:14px">
+              <button class="btn btn-primary btn-sm" onclick="saveAutostartFlags()"><i class="ri-save-3-line"></i> บันทึกการตั้งค่า Auto-Start</button>
+              <button class="btn btn-danger btn-sm" onclick="restartPrismaServer()"><i class="ri-refresh-line"></i> รีสตาร์ทเซิร์ฟเวอร์ Prisma</button>
+            </div>
+            <div style="border-top:1px solid var(--border);padding-top:14px;margin-bottom:14px">
+              <div style="font-weight:600;font-size:13px;margin-bottom:10px;display:flex;align-items:center;gap:6px"><i class="ri-computer-line" style="color:var(--accent-2)"></i> เปิดอัตโนมัติเมื่อเปิดเครื่องคอม (OS Boot Auto-Start)</div>
+              <div id="osAutostartBox" class="os-boot-grid"></div>
+            </div>
+            <div style="border-top:1px solid var(--border);padding-top:14px">
+              <div style="font-weight:600;font-size:13px;margin-bottom:10px;display:flex;align-items:center;gap:6px"><i class="ri-brain-line" style="color:var(--accent-2)"></i> โหมดพัฒนาตัวเองของโปรไฟล์ปัจจุบัน (3-Mode Self-Evolution)</div>
+              <div class="form-grid" style="margin-bottom:10px">
+                <div class="field">
+                  <label>โหมดเรียนรู้และพัฒนาตัวเอง</label>
+                  <select id="evoModeSelect">
+                    <option value="prompt">2. โหมดแนบ Prompt ให้บอทตัดสินใจเอง (แนะนำ — ฉลาด &amp; ประหยัดโควตา)</option>
+                    <option value="background">3. โหมดบังคับเปิดหลังบ้านของโปรไฟล์นี้ (อัตโนมัติ)</option>
+                    <option value="off">1. ปิดสนิท (ไม่แนบ Prompt / ไม่รันหลังบ้าน)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>ความถี่หลังบ้าน (ทุกกี่รอบในโหมด Background)</label>
+                  <input id="evoIntervalInput" type="number" value="3" min="1" max="20" />
+                </div>
+                <div class="field">
+                  <label>การเรียนรู้ในห้องรวม (Group Room)</label>
+                  <select id="evoGroupSelect">
+                    <option value="speaker_only">เฉพาะบอทที่ตอบรอบนั้น (ไม่ตีกัน/ไม่ยิงซ้ำ)</option>
+                    <option value="off">ปิดการเรียนรู้ในห้องรวม</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="saveSelfEvolutionSettings()"><i class="ri-save-3-line"></i> บันทึกโหมดพัฒนาตัวเอง</button>
+            </div>
+          </div>
+        </div>
+      </section>
+

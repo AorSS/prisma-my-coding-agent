@@ -1,0 +1,43 @@
+/* Modular CSS part 03 of palette-and-controls.css */
+.btn-info:hover { background: rgba(56, 189, 248, 0.18) !important; border-color: rgba(56, 189, 248, 0.42) !important; }
+[data-theme="light"] .btn-info { color: #0284c7 !important; }
+
+.btn-danger {
+  background: var(--rose-soft) !important;
+  color: #f4728a !important;
+  border: 1px solid rgba(229, 72, 101, 0.22) !important;
+}
+.btn-danger:hover { background: rgba(229, 72, 101, 0.20) !important; border-color: rgba(229, 72, 101, 0.45) !important; }
+[data-theme="light"] .btn-danger { color: #e11d48 !important; }
+
+.btn-secondary {
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border-strong) !important;
+}
+.btn-secondary:hover { background: var(--surface-hover) !important; border-color: rgba(255, 255, 255, 0.20) !important; }
+
+.btn-ghost {
+  background: transparent !important;
+  color: var(--text-2) !important;
+  border: 1px solid transparent !important;
+}
+.btn-ghost:hover { background: var(--surface-hover) !important; color: var(--text) !important; }
+
+.sm-content .btn-sm,
+.card .row > .btn-sm {
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 14px !important;
+  font-size: 12.8px !important;
+  white-space: nowrap;
+}
+.sm-content .btn-xs,
+.card .btn-xs {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 10px !important;
+  font-size: 11.8px !important;
+  white-space: nowrap;
+}
+

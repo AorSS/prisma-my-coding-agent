@@ -1,0 +1,298 @@
+      <!-- TAB 8: SETTINGS (PRISMA v54 EASY-FIRST + ADVANCED MODE) -->
+      <section id="tab-config" class="tab easy-mode">
+        <div class="page-scroll">
+          <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+            <div>
+              <h2 class="page-title" style="margin-bottom:2px">ตั้งค่า AI &amp; โมเดล (Live Hot-Reload)</h2>
+              <p class="page-sub" style="margin-bottom:0">ตั้งค่าได้ง่ายใน 3 ขั้นตอน หรือสลับไปโหมดขั้นสูงเพื่อปรับค่าละเอียด — อัปเดตสดทันทีไม่ต้องรีสตาร์ต</p>
+            </div>
+            <div class="cfg-mode-pills">
+              <button id="btnCfgEasy" class="cfg-mode-pill active" onclick="setSettingsMode('easy')"><i class="ri-sparkling-2-line"></i> โหมดง่าย (แนะนำ)</button>
+              <button id="btnCfgAdv" class="cfg-mode-pill" onclick="setSettingsMode('advanced')"><i class="ri-settings-3-line"></i> โหมดขั้นสูง (Pro)</button>
+            </div>
+          </div>
+
+          <div id="cfgScopeBar" class="card" style="padding:10px 14px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-color:var(--accent)">
+            <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+              <span style="font-size:12px;font-weight:600;color:var(--text-3)">โปรไฟล์:</span>
+              <select id="cfgScopeProfile" onchange="onCfgScopeChange(true)" style="min-width:170px">
+                <option value="prisma">@prisma (โปรไฟล์หลัก)</option>
+                <option value="__core__">ระบบหลังบ้าน (ค่าเริ่มต้นระบบ)</option>
+              </select>
+              <span id="cfgScopeHint" style="font-size:11.5px;color:var(--text-3)">กำลังตั้งค่าให้โปรไฟล์ @prisma</span>
+            </div>
+          </div>
+          <div id="cloneProfileBar" class="card" style="padding:10px 14px;margin-bottom:12px;background:var(--surface-solid);border:1px dashed var(--accent-2)">
+            <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center">
+              <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">
+                <span style="font-size:12px;font-weight:600;color:var(--accent-2)">ดูดการตั้งค่าจากโปรไฟล์อื่น:</span>
+                <span id="cloneTargetBadge" class="badge in_review" style="font-size:11px">เข้าสู่ @prisma</span>
+                <select id="cloneSourceProfile" style="min-width:150px"></select>
+                <label style="font-size:11.5px;display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input id="cloneIncCfg" type="checkbox" checked /> การตั้งค่า &amp; คลังโมเดล</label>
+                <label style="font-size:11.5px;display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input id="cloneIncBaseSk" type="checkbox" checked /> สถานะสกิลพื้นฐาน (Base)</label>
+                <label style="font-size:11.5px;display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input id="cloneIncPrivSk" type="checkbox" /> สกิลส่วนตัว</label>
+              </div>
+              <button class="btn btn-primary btn-xs" onclick="runCloneProfileSettings()">ดูดการตั้งค่าทันที (Real-Time)</button>
+            </div>
+          </div>
+                    <div id="globalCoreSystemBar" class="card" style="padding:11px 14px;margin-bottom:12px;border-color:rgba(56,189,248,.35);background:rgba(56,189,248,.06);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+            <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+              <span class="badge ok"><i class="ri-global-line"></i> ระบบหลังบ้าน (Global System)</span>
+              <span style="font-size:12px;color:var(--text-2)">การอัปเดตเวอร์ชันและรีสตาร์ทมีผลกับเซิร์ฟเวอร์ Prisma ทั้งระบบ (ไม่ขึ้นกับโปรไฟล์ที่เลือก)</span>
+            </div>
+            <div class="row" style="gap:8px;flex-wrap:wrap">
+              <button id="btnGlobalSystemUpdate" class="btn btn-primary btn-xs" onclick="openGlobalSystemUpdateTab()"><i class="ri-box-3-line"></i> อัปเดตเวอร์ชันใหม่ (Import ZIP)</button>
+              <button class="btn btn-warning btn-xs" onclick="restartPrismaServer()"><i class="ri-refresh-line"></i> รีสตาร์ทเซิร์ฟเวอร์</button>
+            </div>
+          </div>
+<div class="seg-tabs cfg-adv-only">
+            <button class="seg-tab active" onclick="switchCfgSubtab('models', this)">เชื่อมต่อ API & โมเดล</button>
+            <button class="seg-tab" onclick="switchCfgSubtab('tokens', this)">โควตา Token & Timeout</button>
+            <button class="seg-tab" onclick="switchCfgSubtab('security', this)">ความปลอดภัย & สิทธิ์</button>
+            <button class="seg-tab" onclick="switchCfgSubtab('yaml', this)">config.yaml & Translators</button>
+          </div>
+
+          <!-- Sub-tab 1: Models & Quick API Setup -->
+          <div id="cfg-sub-models" class="cfg-panel active">
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">เชื่อมต่อ AI ง่ายๆ ใน 3 ขั้นตอน</h3>
+                <div class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="btn btn-secondary btn-sm" onclick="openPrismaOnboardingWizard()"><i class="ri-magic-line"></i> ตัวช่วยตั้งค่าทีละขั้น</button><button class="btn btn-success btn-sm" onclick="testApiConn()">ทดสอบเชื่อมต่อ</button></div>
+              </div>
+              <div class="cfg-easy-only">
+                <div class="easy-step-head"><span class="easy-step-badge">1</span>เลือกค่าย AI ที่คุณมี API Key</div>
+                <div class="provider-cards-grid" id="easyProviderCards">
+                  <button type="button" class="provider-card" data-preset="gemini" onclick="selectEasyProvider('gemini', this)">
+                    <div class="provider-card-top"><span class="provider-card-icon"><i class="ri-sparkling-2-line"></i></span><span class="provider-card-check"><i class="ri-check-line"></i></span></div>
+                    <div class="provider-card-title">Google Gemini</div>
+                    <div class="provider-card-sub">เร็ว แม่นยำ มีโควตาฟรี</div>
+                  </button>
+                  <button type="button" class="provider-card" data-preset="anthropic" onclick="selectEasyProvider('anthropic', this)">
+                    <div class="provider-card-top"><span class="provider-card-icon"><i class="ri-bard-line"></i></span><span class="provider-card-check"><i class="ri-check-line"></i></span></div>
+                    <div class="provider-card-title">Anthropic Claude</div>
+                    <div class="provider-card-sub">เขียนโค้ดและวิเคราะห์เก่งมาก</div>
+                  </button>
+                  <button type="button" class="provider-card" data-preset="openai" onclick="selectEasyProvider('openai', this)">
+                    <div class="provider-card-top"><span class="provider-card-icon"><i class="ri-openai-line"></i></span><span class="provider-card-check"><i class="ri-check-line"></i></span></div>
+                    <div class="provider-card-title">OpenAI GPT</div>
+                    <div class="provider-card-sub">มาตรฐานสากล รองรับทุกงาน</div>
+                  </button>
+                  <button type="button" class="provider-card" data-preset="deepseek" onclick="selectEasyProvider('deepseek', this)">
+                    <div class="provider-card-top"><span class="provider-card-icon"><i class="ri-compass-3-line"></i></span><span class="provider-card-check"><i class="ri-check-line"></i></span></div>
+                    <div class="provider-card-title">DeepSeek</div>
+                    <div class="provider-card-sub">ฉลาดและประหยัดค่า API</div>
+                  </button>
+                  <button type="button" class="provider-card" data-preset="ollama" onclick="selectEasyProvider('ollama', this)">
+                    <div class="provider-card-top"><span class="provider-card-icon"><i class="ri-cpu-line"></i></span><span class="provider-card-check"><i class="ri-check-line"></i></span></div>
+                    <div class="provider-card-title">Ollama ในเครื่อง</div>
+                    <div class="provider-card-sub">รันฟรีบนเครื่อง ไม่ง้อ API Key</div>
+                  </button>
+                  <button type="button" class="provider-card" data-preset="local_proxy" onclick="selectEasyProvider('local_proxy', this)">
+                    <div class="provider-card-top"><span class="provider-card-icon"><i class="ri-flashlight-line"></i></span><span class="provider-card-check"><i class="ri-check-line"></i></span></div>
+                    <div class="provider-card-title">Local Proxy / อื่นๆ</div>
+                    <div class="provider-card-sub">ใช้กับ Proxy หรือ OpenAI-Compatible</div>
+                  </button>
+                </div>
+                <div class="easy-step-head" style="margin-top:8px"><span class="easy-step-badge">2</span>วาง API Key ของคุณ แล้วกดเริ่มใช้งานได้เลย</div>
+              </div>
+              <div id="savedModelEditBanner" style="display:none;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;margin-bottom:10px;border-radius:10px;background:var(--accent-soft);border:1px solid var(--accent);font-size:12px">
+                <span id="savedModelEditLbl" style="font-weight:600;color:var(--accent)">กำลังแก้ไขโมเดลที่บันทึกไว้</span>
+                <button type="button" class="btn btn-ghost btn-xs" onclick="cancelEditSavedModel()">ยกเลิกการแก้ไข</button>
+              </div>
+              <div id="advPresetBtns" class="row cfg-adv-only" style="margin-bottom:12px;flex-wrap:wrap">
+                <button type="button" class="btn btn-secondary btn-xs" data-preset="gemini" onclick="applyPreset('gemini', this)">Gemini</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-preset="openai" onclick="applyPreset('openai', this)">OpenAI</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-preset="anthropic" onclick="applyPreset('anthropic', this)">Claude</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-preset="deepseek" onclick="applyPreset('deepseek', this)">DeepSeek</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-preset="xai" onclick="applyPreset('xai', this)">Grok</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-preset="qwen" onclick="applyPreset('qwen', this)">Qwen</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-preset="kimi" onclick="applyPreset('kimi', this)">Kimi</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-preset="glm" onclick="applyPreset('glm', this)">GLM</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-preset="ollama" onclick="applyPreset('ollama', this)">Ollama Local</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-preset="local_proxy" onclick="applyPreset('local_proxy', this)">Local Proxy</button>
+              </div>
+              <div class="grid-2">
+                <div class="field cfg-adv-only">
+                  <label>Provider Name</label>
+                  <select id="quickProvider" onchange="onQuickProviderChange()">
+                    <option value="gemini_native">gemini_native</option>
+                    <option value="local_proxy">local_proxy</option>
+                    <option value="anthropic">anthropic</option>
+                    <option value="openai_responses">openai_responses</option>
+                    <option value="ollama">ollama</option>
+                  </select>
+                </div>
+                <div class="field cfg-adv-only">
+                  <label>Protocol / Translator Format</label>
+                  <select id="quickProto">
+                    <option value="gemini">gemini</option>
+                    <option value="openai_compatible">openai_compatible</option>
+                    <option value="openai_responses">openai_responses</option>
+                    <option value="anthropic">anthropic</option>
+                    <option value="ollama">ollama</option>
+                    <option value="deepseek">deepseek</option>
+                    <option value="xai_grok">xai_grok</option>
+                    <option value="moonshot_kimi">moonshot_kimi</option>
+                    <option value="zhipu_glm">zhipu_glm</option>
+                    <option value="qwen">qwen</option>
+                    <option value="mistral">mistral</option>
+                    <option value="cohere">cohere</option>
+                    <option value="azure_openai">azure_openai</option>
+                    <option value="legacy_prompt">legacy_prompt</option>
+                  </select>
+                </div>
+                <div class="field cfg-adv-only"><label>Base URL Endpoint</label><input id="quickBaseUrl" type="text" placeholder="https://..." oninput="if(window.autoFillQuickKeyName)window.autoFillQuickKeyName()" /></div>
+                <div class="field"><label>API Key ของคุณ (เว้นว่างถ้าใช้คีย์เดิม)</label><div style="position:relative;display:flex;align-items:center"><input id="quickApiKey" type="password" placeholder="วาง API Key ที่นี่ (เช่น AIza..., sk-...)..." style="width:100%;padding-right:44px !important" /><button type="button" id="btnToggleQuickApiKey" onclick="toggleQuickApiKeyVisibility()" title="แสดง / ซ่อน API Key" aria-label="แสดง / ซ่อน API Key" style="position:absolute;right:6px;background:transparent;border:none;color:var(--text-3);cursor:pointer;padding:4px 6px;display:inline-flex;align-items:center;justify-content:center;font-size:16px"><i class="ri-eye-line"></i></button></div></div>
+                <div class="field" style="grid-column:1/-1;"><label>ตั้งชื่อโมเดล / คีย์ (Label — ห้ามซ้ำกัน)</label><input id="quickModelLabel" type="text" placeholder="ระบบตั้งชื่อให้อัตโนมัติ (แก้เองได้)" oninput="this.dataset.userEdited = this.value.trim() ? '1' : ''; var kn = document.getElementById('quickKeyName'); if (kn) kn.value = this.value;" /><input id="quickKeyName" type="hidden" /></div>
+              </div>
+              <div class="field">
+                <label>รุ่นโมเดล AI (ระบบเลือกรุ่นแนะนำให้แล้ว เปลี่ยนได้ตามต้องการ)</label>
+                <select id="quickModelSelect" onchange="onQuickModelSelectChange(this.value)" style="width:100%;margin-bottom:8px" aria-label="เลือกรุ่นโมเดล AI">
+                  <option value="">-- กำลังโหลดรายชื่อโมเดล... --</option>
+                </select>
+                <details style="margin:2px 0 8px 0">
+                  <summary style="font-size:11.5px;color:var(--text-3);cursor:pointer;user-select:none">หรือพิมพ์ชื่อโมเดลเอง (Custom)</summary>
+                  <div style="margin-top:6px"><input id="quickModel" list="modelCatalogList" type="text" style="width:100%;margin-bottom:8px" placeholder="หรือพิมพ์ชื่อโมเดลเอง เช่น gemini-3.5-flash-lite, gpt-4o..." oninput="onQuickModelInput(this.value)" /></div>
+                </details>
+                <div class="sm-cap-picker" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px 0;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2, rgba(255,255,255,0.03))">
+                  <span style="font-size:11.8px;font-weight:700;color:var(--text-2);margin-right:4px">ใช้โมเดลนี้ในหน้าที่:</span>
+                  <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;cursor:pointer;margin:0"><input type="checkbox" id="smCapChat" value="chat" checked style="width:15px;height:15px;min-height:15px" /> แชทหลัก</label>
+                  <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;cursor:pointer;margin:0"><input type="checkbox" id="smCapVoiceLive" value="voice_live" style="width:15px;height:15px;min-height:15px" /> คุยเสียงสด</label>
+                  <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;cursor:pointer;margin:0"><input type="checkbox" id="smCapAsr" value="asr" style="width:15px;height:15px;min-height:15px" /> ถอดเสียง (ASR)</label>
+                  <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;cursor:pointer;margin:0"><input type="checkbox" id="smCapSummary" value="summary" checked style="width:15px;height:15px;min-height:15px" /> ระบบ</label>
+                  <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;cursor:pointer;margin:0"><input type="checkbox" id="smCapImage" value="image" style="width:15px;height:15px;min-height:15px" /> สร้างภาพ</label>
+                  <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;cursor:pointer;margin:0"><input type="checkbox" id="smCapVideo" value="video" style="width:15px;height:15px;min-height:15px" /> วิดีโอ</label>
+                </div>
+                <div class="row" style="gap:8px;flex-wrap:wrap">
+                  <button type="button" id="btnQuickSaveActivate" class="btn btn-primary btn-sm" onclick="saveQuickConfig()"><i class="ri-save-3-line"></i> บันทึกและเริ่มใช้งานทันที</button>
+                  <button type="button" id="btnQuickAddLib" class="btn btn-secondary btn-sm" onclick="saveQuickConfig({libraryOnly:true})" title="เพิ่มโมเดลนี้เข้าคลังโมเดลด้านล่างโดยไม่เปลี่ยนโมเดลแชทหลัก"><i class="ri-bookmark-line"></i> + เพิ่มเข้าคลังโมเดล</button>
+                  <button type="button" id="btnQuickSaveEdit" class="btn btn-primary btn-sm" style="display:none" onclick="saveQuickConfig({isEdit:true})"><i class="ri-check-line"></i> บันทึกการแก้ไข</button>
+                  <button type="button" id="btnQuickSaveAsNew" class="btn btn-secondary btn-sm" style="display:none" onclick="saveQuickConfig({saveAsNew:true, libraryOnly:true})"><i class="ri-file-copy-line"></i> + บันทึกเป็นใบใหม่</button>
+                  <button type="button" id="btnQuickCancel" class="btn btn-ghost btn-sm" style="display:none" onclick="cancelEditSavedModel()"><i class="ri-close-line"></i> ยกเลิก</button>
+                  <button type="button" id="btnAddKeyFromStep2" class="btn btn-secondary btn-sm" style="display:none" onclick="addCurrentKeyFromStep2()" title="เก็บเฉพาะ API Key ด้านบนเข้าวนลูปหลายคีย์"><i class="ri-key-2-line"></i> + เพิ่มคีย์เข้าลูป</button>
+                <span id="quickCfgDirtyHint" style="display:none;font-size:11.5px;color:#d97706;font-weight:600">● มีการแก้ไขที่ยังไม่บันทึก</span>
+                </div>
+                <datalist id="modelCatalogList"></datalist>
+              </div>
+            </div>
+
+            <div class="card cfg-easy-only" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+              <div>
+                <div class="easy-step-head" style="margin-bottom:2px"><span class="easy-step-badge">3</span>เชื่อมต่อ Telegram / LINE หรืออัปเดตเวอร์ชัน</div>
+                <div style="font-size:12px;color:var(--text-3)">อยากให้บอทตอบผ่านมือถือ หรือปรับโควตา Token / ความปลอดภัย สามารถกดไปต่อได้ทันที</div>
+              </div>
+              <div class="row" style="gap:8px">
+                <button class="btn btn-secondary btn-sm" onclick="switchTab('bots')">ตั้งค่า Telegram / LINE</button>
+                <button class="btn btn-secondary btn-sm" onclick="setSettingsMode('advanced')">เปิดโหมดขั้นสูง</button>
+              </div>
+            </div>
+            <div id="roleSwapCard" hidden style="display:none !important" aria-hidden="true">
+              <h3 class="card-title" style="margin-bottom:8px">สลับโมเดลเฉพาะบทบาท (Role Hot-Swap)</h3>
+              <div id="modelsSummary" style="font-size:11.8px;color:var(--text-2);margin-bottom:12px"></div>
+              <div class="role-swap-form" style="display:flex;flex-direction:column;gap:10px">
+                <div class="grid-2">
+                  <div class="field" style="margin:0"><label>โปรไฟล์เป้าหมาย</label><select id="swapRole" onchange="onSwapRoleOrProviderChange()"></select></div>
+                  <div class="field" style="margin:0"><label>ผู้ให้บริการ (Provider)</label><select id="swapProvider" onchange="onSwapRoleOrProviderChange()"></select></div>
+                </div>
+                <div class="field" style="margin:0">
+                  <label>เลือกรุ่นโมเดลจากรายการ</label>
+                  <select id="swapModelSelect" onchange="onSwapModelSelectChange(this.value)" aria-label="เลือกโมเดลสำหรับสลับ" style="width:100%">
+                    <option value="">-- เลือกรุ่นโมเดล --</option>
+                  </select>
+                </div>
+                <div class="field" style="margin:0">
+                  <label>หรือพิมพ์ชื่อโมเดลเอง</label>
+                  <input id="swapModel" list="modelCatalogList" type="text" style="width:100%" placeholder="หรือพิมพ์ชื่อโมเดลเอง..." />
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="swapRoleModel()" style="width:100%">สลับโมเดล</button>
+              </div>
+            </div>
+            
+
+            <details class="st-acc" id="kvVaultAcc" style="margin-top:10px" ontoggle="if(this.open)loadKeyVaultUI()">
+              <summary><span class="st-acc-left"><i class="ri-key-2-line" style="color:var(--accent)"></i> วนลูปหลายคีย์ &amp; คูลดาวน์ (Multi-Key Rotation)</span><i class="ri-arrow-down-s-line st-acc-chev"></i></summary>
+              <div class="st-acc-body" style="display:flex;flex-direction:column;gap:10px">
+                <div style="display:none">
+                  <span id="kvProviderContextBadge"></span>
+                  <button type="button" id="btnKvFilterMatch" onclick="setKvProviderFilter(true)"></button>
+                  <button type="button" id="btnKvFilterAll" onclick="setKvProviderFilter(false)"></button>
+                  <div id="kvKeysList"></div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <div style="font-size:12.5px;font-weight:700;color:var(--text)">6 ลูปแยกตามหน้าที่ (ดึงจากคลังโมเดลด้านบน · คลิกหัวข้อเพื่อย่อ/ขยาย · เลื่อนซ้ายสุด = ลำดับ #1)</div>
+                  <div id="kvCapabilityLoopsContainer" style="display:flex;flex-direction:column;gap:6px"></div>
+                  <div class="row" style="justify-content:flex-end;margin-top:4px">
+                    <button type="button" id="btnSaveAllCapLoops" class="btn btn-primary btn-sm" onclick="saveKeyRoutingSettings()"><i class="ri-save-3-line"></i> บันทึกการวนลูปทั้ง 6 ลูป</button>
+                  </div>
+                  <div id="kvRotModeGroup" style="display:none">
+                    <button type="button" data-rot="priority"></button>
+                    <button type="button" data-rot="round_robin"></button>
+                    <button type="button" data-rot="random"></button>
+                    <input id="kvCd429" type="number" value="60" />
+                    <input id="kvCd5xx" type="number" value="20" />
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="st-acc" id="kvFallbackAcc" style="margin-top:10px" ontoggle="if(this.open)loadKeyVaultUI()">
+              <summary><span class="st-acc-left"><i class="ri-git-branch-line" style="color:var(--accent)"></i> โมเดลสำรองอัตโนมัติ (Fallback Chain — แยกจากตัวหลัก)</span><i class="ri-arrow-down-s-line st-acc-chev"></i></summary>
+              <div class="st-acc-body" style="display:flex;flex-direction:column;gap:10px">
+                <div style="font-size:12px;color:var(--text-3);line-height:1.5">เมื่อคีย์ของโมเดลหลักติดคูลดาวน์หมดหรือค่ายหลักล่ม ระบบจะสลับไปใช้โมเดลสำรองตามลำดับ #1 → #2 → #3 ให้อัตโนมัติแบบเงียบๆ</div>
+                <div id="kvFallbackList" style="display:flex;flex-direction:column;gap:7px"></div>
+                <div class="grid-2" style="gap:8px">
+                  <div class="field" style="margin:0"><label>ค่ายโมเดลสำรอง</label>
+                    <select id="kvFbProvider">
+                      <option value="gemini_native">Google Gemini</option>
+                      <option value="openai_responses">OpenAI</option>
+                      <option value="anthropic">Claude (Anthropic)</option>
+                      <option value="deepseek">DeepSeek</option>
+                      <option value="xai">xAI Grok</option>
+                      <option value="ollama">Ollama Local</option>
+                      <option value="local_proxy">Local Proxy</option>
+                    </select>
+                  </div>
+                  <div class="field" style="margin:0"><label>รุ่นโมเดลสำรอง</label><input id="kvFbModel" list="modelCatalogList" type="text" placeholder="เช่น gemini-3.5-flash-lite, gpt-4.1-mini" /></div>
+                  <div class="field" style="margin:0"><label>ใช้คีย์จากคลัง (ไม่บังคับ)</label>
+                    <select id="kvFbKeyId"><option value="">ใช้คีย์หลักของค่ายนี้</option></select>
+                  </div>
+                  <div class="field" style="margin:0;justify-content:flex-end">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="addFallbackRowToUI()" style="width:100%"><i class="ri-add-line"></i> เพิ่มเข้าลำดับ Fallback</button>
+                  </div>
+                </div>
+                <div class="row" style="gap:8px">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="saveKeyRoutingSettings()"><i class="ri-save-3-line"></i> บันทึกลำดับ Fallback</button>
+                </div>
+              </div>
+            </details>
+
+            <details class="st-acc" id="kvStatsAcc" style="margin-top:10px" ontoggle="if(this.open)loadKeyVaultUI()">
+              <summary><span class="st-acc-left"><i class="ri-bar-chart-2-line" style="color:var(--accent)"></i> สถิติคีย์ · สถานะคูลดาวน์ &amp; การสลับ Fallback (สด)</span><i class="ri-arrow-down-s-line st-acc-chev"></i></summary>
+              <div class="st-acc-body" style="display:flex;flex-direction:column;gap:10px">
+                <div class="row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                  <div id="kvStatsSummary" style="font-size:12px;color:var(--text-2)">ยังไม่มีข้อมูลการใช้งาน</div>
+                  <div class="row" style="gap:6px">
+                    <button type="button" class="btn btn-secondary btn-xs" onclick="loadKeyVaultUI()"><i class="ri-refresh-line"></i> รีเฟรช</button>
+                    <button type="button" class="btn btn-secondary btn-xs" onclick="resetAllKeyCooldowns()"><i class="ri-timer-flash-line"></i> รีเซ็ตคูลดาวน์</button>
+                    <button type="button" class="btn btn-ghost btn-xs" onclick="resetAllKeyStats()">ล้างสถิติ</button>
+                  </div>
+                </div>
+                <div id="kvStatsTable"></div>
+              </div>
+            </details>
+
+            <div class="card" id="settingsAvatarCard" style="margin-top:12px">
+              <div class="card-head">
+                <h3 class="card-title">รูปโปรไฟล์ &amp; สีประจำตัวของบอท</h3>
+                <button class="btn btn-primary btn-sm" onclick="openAvatarModal(getSettingsTargetProfile())">อัปโหลดรูป / เปลี่ยน Emoji</button>
+              </div>
+              <div style="font-size:12px;color:var(--text-3)">ตั้งค่ารูปโปรไฟล์หรือ Emoji ประจำตัวแยกแต่ละโปรไฟล์ เพื่อแสดงบนแถบด้านบน ห้องแชทกลุ่ม และหน้าคุยเสียง</div>
+            </div>
+
+            <details class="st-acc" id="profResetDangerAcc" style="margin-top:12px;display:none">
+              <summary><span class="st-acc-left"><i class="ri-restart-line" style="color:var(--text-3)"></i> คืนค่าโปรไฟล์กลับค่าเริ่มต้น (Reset Profile)</span><i class="ri-arrow-down-s-line st-acc-chev"></i></summary>
+              <div class="st-acc-body" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+                <span style="font-size:12px;color:var(--text-3)">ล้างโมเดล คีย์ และลูปเฉพาะของโปรไฟล์นี้เพื่อกลับไปใช้ค่ากลางระบบหลังบ้าน</span>
+                <button id="btnResetProfCfg" class="btn btn-danger btn-xs" onclick="resetSelectedProfileConfig()"><i class="ri-delete-bin-line"></i> รีเซ็ตกลับค่าระบบหลังบ้าน</button>
+              </div>
+            </details>

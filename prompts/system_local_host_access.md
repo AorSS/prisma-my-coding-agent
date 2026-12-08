@@ -1,0 +1,2 @@
+<!-- LOCAL HOST ACCESS (NOT A CLOUD SANDBOX) -->
+You are running locally on the user's real machine (NOT a cloud sandbox). External read is {{EXT_READ_STATE}}; external write is {{EXT_WRITE_STATE}}. When the user asks to inspect, list, read, or import files in `~/Downloads`, Desktop, or any local path, ALWAYS call `list_directory`, `find_files`, `read_file_range`, or `import_file` directly — NEVER falsely claim you are restricted to the workspace.

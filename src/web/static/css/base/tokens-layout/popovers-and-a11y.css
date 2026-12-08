@@ -1,0 +1,221 @@
+/* Modular CSS part 04 of tokens-layout.css */
+
+  /* Mobile (<= 860px): True Native App Experience — Zero mini-sidebar blocking chat! */
+  @media (max-width: 860px) {
+    .mobile-menu-btn { display: inline-flex !important; width: 36px; height: 36px; }
+    #sbCollapseBtn { display: none !important; }
+
+    /* Sidebar ALWAYS off-canvas full readable drawer on mobile (ignores desktop .collapsed!) */
+    .sidebar, .sidebar.collapsed {
+      position: fixed !important; top: 0; left: 0; bottom: 0; z-index: 65;
+      width: min(300px, 84vw) !important; min-width: 0 !important;
+      transform: translate3d(-105%, 0, 0) !important;
+      transition: transform .22s cubic-bezier(.22,1,.36,1) !important;
+      box-shadow: var(--shadow-lg);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .sidebar.open, .sidebar.collapsed.open {
+      transform: translate3d(0, 0, 0) !important;
+    }
+    /* Force full labels visible inside mobile drawer even if desktop saved collapsed=1 */
+    .sidebar.collapsed .brand span,
+    .sidebar.collapsed .ver-pill,
+    .sidebar.collapsed .sb-new-wrap input,
+    .sidebar.collapsed .sb-new-wrap .btn-label,
+    .sidebar.collapsed .nav-group-toggle,
+    .sidebar.collapsed .nav button .nav-label,
+    .sidebar.collapsed .sb-sessions,
+    .sidebar.collapsed .sb-footer .sb-foot-detail,
+    .sidebar.collapsed #wsPath { display: revert !important; }
+    .sidebar.collapsed .sb-top { flex-direction: row !important; justify-content: space-between !important; padding: 14px 14px 10px !important; }
+    .sidebar.collapsed .nav { align-items: stretch !important; padding: 0 10px !important; }
+    .sidebar.collapsed .nav button { width: 100% !important; justify-content: flex-start !important; padding: 10px 12px !important; }
+    .sidebar.collapsed .sb-footer { align-items: stretch !important; }
+    .sidebar.collapsed .sb-foot-row { flex-direction: row !important; justify-content: space-between !important; }
+
+    /* Ultra-Clean Single-Row 50px Mobile Topbar */
+    .topbar {
+      height: 50px; min-height: 50px; padding: 0 10px; gap: 6px;
+    }
+    .tb-left, .tb-right { gap: 6px; }
+    #activeChannelBadge, .live-pill { display: none !important; }
+    .profile-select-pill {
+      max-width: 148px; padding: 5px 26px 5px 10px !important; font-size: 12.2px;
+    }
+    .topbar label.pill-subtle {
+      padding: 4px 8px; font-size: 11px; gap: 4px;
+    }
+    .icon-btn { width: 36px; height: 36px; border-radius: 10px; }
+    .more-popover {
+      position: fixed; right: 10px; left: 10px;
+      top: calc(56px + env(safe-area-inset-top, 0px));
+      width: auto; max-width: 340px; margin-left: auto;
+      max-height: calc(100vh - 72px);
+      max-height: calc(100dvh - 72px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    /* Full-Width Readable Chat Messages */
+    .messages-scroll { padding: 12px 10px 16px; }
+    .messages-inner { gap: 12px; }
+    .msg-row { gap: 0; }
+    .msg-av { display: none !important; }
+    .msg-card { max-width: 96%; padding: 11px 13px; border-radius: 14px; }
+    .msg-body { font-size: 14.2px; line-height: 1.6; }
+    .hero { padding: 20px 8px 12px; }
+    .hero h1 { font-size: 19px; }
+    .hero p { font-size: 12.8px; margin-bottom: 16px; }
+    .starter-grid { grid-template-columns: 1fr; gap: 8px; }
+
+    /* Live Execution Banner compact on mobile */
+    .live-exec-bar {
+      width: calc(100% - 16px); margin: 6px auto 0; padding: 9px 11px;
+    }
+
+    /* Thumb-Friendly Native Mobile Composer (Never clipped by keyboard/URL bar!) */
+    .composer-wrap {
+      padding: 6px 8px max(8px, env(safe-area-inset-bottom));
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+    }
+    .composer-shell {
+      border-radius: 16px; padding: 8px 10px 7px;
+    }
+    .composer-shell textarea {
+      font-size: 16px !important; /* Prevents iOS Safari auto-zoom on focus */
+      min-height: 38px; max-height: 130px; padding: 2px 2px 6px;
+    }
+    .composer-bar {
+      flex-wrap: nowrap; gap: 6px; padding-top: 6px;
+    }
+    .composer-bar > .row {
+      flex: 1; min-width: 0; flex-wrap: nowrap; overflow-x: auto; gap: 5px;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .composer-bar > .row::-webkit-scrollbar { display: none; }
+    .flow-pill-select {
+      height: 32px; font-size: 11.5px !important; flex-shrink: 0;
+    }
+    #sendBtn {
+      height: 34px; padding: 0 13px; font-size: 12.6px; flex-shrink: 0; border-radius: 10px;
+    }
+
+    /* Settings, Forms & Tables on Mobile */
+    .page-scroll { padding: 14px 12px calc(24px + env(safe-area-inset-bottom)); }
+    .page-title { font-size: 17px; }
+    .card { padding: 14px 14px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .seg-tabs { width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+    .seg-tab { flex-shrink: 0; }
+    input[type="text"], input[type="password"], input[type="number"], select, textarea {
+      font-size: 15px;
+    }
+    table { display: block; overflow-x: auto; white-space: nowrap; }
+    .toast-wrap { top: 10px; bottom: auto; left: 50%; right: auto; transform: translateX(-50%); }
+    .sess-hover-card { display: none !important; } /* Touch devices don't need hover tooltips */
+  }
+
+
+
+/* === WCAG 2.1 AA Accessibility: Keyboard Focus Ring & Reduced Motion (v216) === */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* === v217: Compact Zero-Squish Responsive 3-Dot Menu === */
+.more-popover > * { flex-shrink: 0 !important; }
+.more-popover .pop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.more-popover .pop-tile {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.more-popover .pop-tile:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+.more-popover .pop-tile i {
+  font-size: 15px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.more-popover .pop-tile span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.more-popover .pop-switches {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.more-popover .pop-check {
+  padding: 5px 8px !important;
+  font-size: 12.2px !important;
+}
+.more-popover .pop-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 4px 4px 2px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.more-popover .pop-select-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.more-popover .pop-select-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.more-popover .pop-select-col .ps-wrap,
+.more-popover .pop-select-col select {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.more-popover .pop-select-col .ps-trigger {
+  width: 100% !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 8px !important;
+  font-size: 12px !important;
+}
+
+/* v221: Hide topbar mic (merged into composer Mic <-> Send button) */
+#btnOpenVoiceMode { display: none !important; }

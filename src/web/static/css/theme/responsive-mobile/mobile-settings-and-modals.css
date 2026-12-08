@@ -1,0 +1,251 @@
+/* Modular CSS part 02 of responsive-mobile.css */
+.mp-stat b { color: var(--text-2); font-weight: 600; }
+.mp-stat span { color: var(--accent-2); font-weight: 700; }
+.mp-stat-wide { grid-column: 1 / -1; }
+.mem-sec-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-2);
+  margin: 10px 0 6px;
+}
+.mem-pin-form {
+  margin-bottom: 8px;
+}
+.mem-pin-form input {
+  width: 100%;
+  height: 34px !important;
+  min-height: 34px !important;
+  font-size: 12px !important;
+  padding: 0 10px !important;
+}
+.mp-card {
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  margin-bottom: 7px;
+  font-size: 11.8px;
+}
+.mp-card.mp-anchor { border-left: 3px solid var(--amber); }
+.mp-card.mp-l3 { border-left: 3px solid #a855f7; }
+.mp-card.mp-l2 { border-left: 3px solid #38bdf8; }
+.mp-card.mp-l1 { border-left: 3px solid #6366f1; }
+.mp-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.mp-range { color: var(--text-3); font-family: monospace; font-size: 10.5px; }
+.mp-card-body { color: var(--text); line-height: 1.48; word-break: break-word; }
+.mp-kws {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+.mp-kws span {
+  padding: 1px 6px;
+  border-radius: 99px;
+  font-size: 10px;
+  background: rgba(99, 102, 241, 0.14);
+  color: var(--accent-2);
+}
+
+/* PRISMA v105 — Concept Topic & Decision State Badges */
+.mp-topic-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; flex-wrap: wrap; }
+.mp-topic-lbl { font-size: 11px; font-weight: 600; color: var(--text); }
+.mp-dec { padding: 1px 7px; border-radius: 99px; font-size: 10px; font-weight: 600; }
+.mp-dec-adopted { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
+.mp-dec-rejected { background: rgba(239, 68, 68, 0.16); color: #f87171; }
+.mp-dec-idea_only { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+.mp-dec-active { background: rgba(99, 102, 241, 0.18); color: var(--accent-2); }
+
+/* v145: Zero-Overlap Mobile Topbar & Composer Bar */
+@media (max-width: 900px) {
+  .tb-right {
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0 !important;
+  }
+  .composer-bar {
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+  }
+  .composer-bar > .row {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    gap: 5px !important;
+    scrollbar-width: none !important;
+  }
+  .composer-bar > .row::-webkit-scrollbar {
+    display: none;
+  }
+  .composer-bar .ps-wrap,
+  .composer-bar .psel-wrap {
+    min-width: 0 !important;
+    max-width: 126px !important;
+    flex: 0 1 126px !important;
+  }
+  .composer-bar .ps-trigger {
+    min-width: 0 !important;
+    padding: 0 8px !important;
+    font-size: 11.5px !important;
+  }
+  .composer-bar .flow-seg {
+    flex-shrink: 0 !important;
+  }
+  .composer-bar .flow-seg-btn {
+    white-space: nowrap !important;
+    padding: 4px 8px !important;
+    font-size: 11px !important;
+    flex-shrink: 0 !important;
+  }
+  #btnPolishPrompt,
+  #sendBtn {
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+    border-radius: 11px !important;
+    font-size: 16px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+}
+@media (max-width: 560px) {
+  #runningJobsLbl {
+    display: none !important;
+  }
+  .running-noti-btn {
+    padding: 0 7px !important;
+    gap: 4px !important;
+  }
+}
+
+
+/* ==========================================================================
+   PRISMA v153 — MOBILE SETTINGS FULL-WIDTH EDGE-TO-EDGE FIX
+   ========================================================================== */
+@media (max-width: 900px) {
+  #settingsModalOverlay,
+  .sm-overlay {
+    padding: 0 !important;
+    margin: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+  }
+  .sm-dialog,
+  #settingsModalCard {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+  }
+  .sm-body {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex-direction: column !important;
+  }
+  .sm-nav-label,
+  .sm-group-lbl {
+    display: none !important;
+  }
+  .sm-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 12px 12px calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+    margin: 0 !important;
+  }
+  .sm-pane {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+}
+
+/* v188: Floating Scroll-to-Latest Button & True-Bottom Padding */
+.chat-pane, .chat-col { position: relative; }
+.messages-scroll { padding-bottom: 36px !important; scroll-behavior: smooth; }
+.chat-scroll-down-btn {
+  position: absolute;
+  right: 16px;
+  bottom: 126px;
+  z-index: 45;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elev);
+  color: var(--text);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity .18s ease, transform .18s ease, background .15s ease;
+}
+.chat-scroll-down-btn.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.chat-scroll-down-btn:hover { background: var(--surface-2); }
+@media (max-width: 900px) {
+  .chat-scroll-down-btn { right: 12px; bottom: 118px; }
+}
+
+/* v189: Settings Scope Bar below Menu Tabs & High-Z Avatar Modal */
+.sm-scope-bar-mount {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  width: 100%;
+  box-sizing: border-box;
+}
+.sm-scope-bar-mount:empty { display: none !important; }
+.sm-scope-bar-mount #cfgScopeBar {
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+.sm-scope-bar-mount #cfgScopeBar > .row {
+  width: 100% !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+}
+.sm-scope-bar-mount .ps-wrap,
+.sm-scope-bar-mount .psel-wrap,
+.sm-scope-bar-mount select {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}

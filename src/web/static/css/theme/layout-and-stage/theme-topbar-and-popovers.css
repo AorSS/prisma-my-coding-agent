@@ -1,0 +1,389 @@
+/* Modular CSS part 03 of layout-and-stage.css */
+
+/* 4. Full Mobile & Narrow Tablet Layout (<= 900px) */
+@media (max-width: 900px) {
+  html, body, .app-shell, .main {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+  }
+
+  /* Single-Row Clean Mobile Topbar — Zero Wrap, Zero Overlap! */
+  .topbar {
+    height: 52px !important;
+    min-height: 52px !important;
+    padding: 0 8px !important;
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+  .tb-left {
+    flex: 0 1 auto !important;
+    gap: 5px !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  /* Show only active profile chip on mobile topbar to keep header uncluttered & unclipped */
+  .top-profile-circles {
+    gap: 4px !important;
+    flex-wrap: nowrap !important;
+    overflow: visible !important;
+  }
+  .top-profile-circles .top-prof-av:not(.active),
+  .top-profile-circles .top-prof-btn:not(.active) {
+    display: none !important;
+  }
+  .top-profile-circles .top-prof-av.active,
+  .top-profile-circles .top-prof-btn.active {
+    padding: 0 9px 0 4px !important;
+    font-size: 11.5px !important;
+    max-width: 116px !important;
+    min-width: 0 !important;
+    height: 30px !important;
+  }
+  .top-profile-circles .top-prof-av.active .prof-name-lbl,
+  .top-profile-circles .top-prof-btn.active span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 76px;
+  }
+
+  /* Center Session Pill stretches cleanly in remaining header space (never reordered after tb-right!) */
+  .tb-center {
+    order: 0 !important;
+    width: auto !important;
+    padding-top: 0 !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    justify-content: flex-start !important;
+  }
+  .center-session-pill {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    height: 34px !important;
+    padding: 0 4px 0 8px !important;
+    gap: 4px !important;
+  }
+  .center-session-pill .ps-wrap,
+  .center-session-pill .psel-wrap {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 1 1 0 !important;
+  }
+  .center-session-pill .ps-trigger,
+  .center-session-pill .psel-trigger {
+    min-width: 0 !important;
+    width: 100% !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    padding: 0 6px 0 4px !important;
+    font-size: 12px !important;
+  }
+  /* Hide desktop-only topbar buttons (moved cleanly into Bottom Bar / More Menu) */
+  #btnGroupRooms,
+  #btnToggle3DMap,
+  #btnOpenVoiceMode,
+  .tb-right > button[onclick="toggleDrawer()"] {
+    display: none !important;
+  }
+  .tb-right {
+    gap: 4px !important;
+    flex-shrink: 0 !important;
+  }
+  /* Compact Running Jobs Badge on Mobile Topbar */
+  .running-noti-btn {
+    height: 32px !important;
+    padding: 0 8px !important;
+    font-size: 11px !important;
+  }
+  #runningJobsLbl {
+    max-width: 56px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .running-noti-pop {
+    position: fixed !important;
+    top: 56px !important;
+    right: 8px !important;
+    left: 8px !important;
+    width: auto !important;
+    max-width: 360px !important;
+    margin-left: auto;
+  }
+
+  /* Single-Pane Full-Width Split Workspace (NO squished side-by-side on mobile!) */
+  .body-row {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+  .prisma-split-wrap {
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .prisma-split-resizer {
+    display: none !important;
+  }
+  .prisma-split-wrap.map-closed .prisma-map-pane {
+    display: none !important;
+  }
+  .prisma-split-wrap.map-closed .prisma-chat-pane {
+    display: flex !important;
+    width: 100% !important;
+    flex: 1 1 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+  }
+  .prisma-split-wrap:not(.map-closed) .prisma-map-pane {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: 1 1 100% !important;
+    height: 100% !important;
+    border-right: none !important;
+  }
+  .prisma-split-wrap:not(.map-closed) .prisma-chat-pane {
+    display: none !important;
+  }
+
+  /* Compact Stage Board Header on Mobile — Zero Empty Gap, Zero Vertical Button Stacking */
+  .prisma-map-head {
+    padding: 4px 8px !important;
+    gap: 4px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    overflow: visible !important;
+    min-height: 36px !important;
+  }
+  .prisma-map-head .ps-wrap {
+    min-width: 74px !important;
+    max-width: 102px !important;
+  }
+  .prisma-map-head .ps-trigger {
+    padding: 0 6px !important;
+    font-size: 11.2px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+  }
+  .prisma-map-head > .row {
+    width: 100% !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    gap: 5px !important;
+    align-items: center !important;
+  }
+  .prisma-map-head > .row:last-child {
+    justify-content: flex-end !important;
+  }
+  .prisma-map-head > .row::-webkit-scrollbar {
+    display: none;
+  }
+  .prisma-map-head > .row > * {
+    flex-shrink: 0 !important;
+  }
+  .stage-mode-tabs {
+    flex-shrink: 0;
+  }
+  .stage-mode-tab {
+    padding: 4px 8px !important;
+    font-size: 11.4px !important;
+  }
+  .present-toolbar {
+    padding: 8px 10px !important;
+    gap: 6px !important;
+  }
+  .present-list, .activity-list {
+    padding: 10px 10px 18px !important;
+    gap: 8px !important;
+  }
+  .prisma-map-hint {
+    display: none !important;
+  }
+
+  /* Hide Floating Messenger Dock Rail on Mobile so it never covers Bottom Bar */
+  .prisma-dock-rail {
+    display: none !important;
+  }
+
+  /* Clean Full-Width Chat & Composer above Bottom Bar */
+  .messages-scroll {
+    padding: 10px 10px 14px !important;
+  }
+  .composer-wrap {
+    padding: 4px 8px 6px !important;
+  }
+  .composer-shell {
+    border-radius: 14px !important;
+    padding: 7px 9px 6px !important;
+  }
+  .composer-input-row {
+    display: flex !important;
+    align-items: flex-end !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+  .composer-shell textarea {
+    min-height: 36px !important;
+    height: 36px;
+    max-height: 128px !important;
+    overflow-y: hidden;
+    font-size: 15px !important;
+    line-height: 22px !important;
+    padding: 7px 4px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .composer-hint {
+    display: none !important;
+  }
+  .composer-model-select {
+    max-width: 126px !important;
+    height: 32px !important;
+    font-size: 11.2px !important;
+    padding: 4px 8px !important;
+  }
+  .flow-seg-btn {
+    padding: 4px 7px !important;
+    font-size: 11px !important;
+  }
+  #btnPolishPrompt,
+  #sendBtn {
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+    border-radius: 11px !important;
+    font-size: 16px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+  .toast-wrap {
+    top: calc(10px + env(safe-area-inset-top, 0px)) !important;
+    bottom: auto !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    max-width: calc(100vw - 32px) !important;
+    align-items: center !important;
+    pointer-events: none !important;
+  }
+  .toast {
+    width: fit-content !important;
+  }
+
+  /* Native App Bottom Navigation Bar */
+  .mobile-bottom-nav {
+    display: flex !important;
+    align-items: stretch;
+    justify-content: space-around;
+    flex-shrink: 0;
+    height: calc(56px + env(safe-area-inset-bottom, 0px));
+    padding: 4px 6px env(safe-area-inset-bottom, 0px);
+    background: var(--bg-elev);
+    border-top: 1px solid var(--border);
+    z-index: 45;
+  }
+  .mnav-btn {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border: none;
+    background: transparent;
+    color: var(--text-3);
+    font-size: 10.5px;
+    font-weight: 500;
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 4px 2px;
+    transition: color 150ms ease, background-color 150ms ease, transform 120ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mnav-btn i {
+    font-size: 19px;
+    line-height: 1;
+  }
+  .mnav-btn:active {
+    transform: scale(0.94);
+  }
+  .mnav-btn.active {
+    color: var(--accent-2);
+    background: rgba(99, 102, 241, 0.12);
+    font-weight: 600;
+  }
+
+  /* Full-Screen Responsive Settings Modal on Mobile */
+  .settings-modal-overlay {
+    padding: 0 !important;
+  }
+  .settings-modal-card,
+  #settingsModalCard {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    border: none !important;
+  }
+  .sm-body {
+    flex-direction: column !important;
+  }
+  .sm-sidebar {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding: 8px 10px !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+    scrollbar-width: none;
+  }
+  .sm-sidebar::-webkit-scrollbar {
+    display: none;
+  }
+  .sm-group-lbl {
+    display: none !important;
+  }
+  .sm-nav-btn {
+    flex-shrink: 0 !important;
+    width: auto !important;
+    padding: 7px 12px !important;
+    border-radius: 99px !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+  .sm-content {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+  }
+  .sm-pane {
+    padding: 14px 12px calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .form-grid, .grid2, .grid3, .grid-2 {
+    grid-template-columns: 1fr !important;
+  }
+}

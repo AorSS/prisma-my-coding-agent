@@ -1,0 +1,309 @@
+/* Modular CSS part 01 of palette-and-controls.css */
+/* ============================================================================
+   Prisma v94 — Calm Executive SaaS UI System (Linear / Raycast / Vercel Craft)
+   - Zero double-borders (composer textarea & topbar session pill seamless)
+   - Zero ugly left crescent bar on active menu items (clean understated pill)
+   - Smart Hover Info Tooltips (short 1-line labels + hover guidance)
+   - Balanced 2-column form grids (no cramped 3-col truncation)
+   - Tonal, refined semantic buttons (no flashy AI rainbow gradients)
+   - Zero horizontal scrollbars · Smooth single-container modal wheel scroll
+   ============================================================================ */
+
+:root {
+  --bg: #0c0e13;
+  --bg-elev: #12151d;
+  --surface: #151923;
+  --surface-solid: #151923;
+  --surface-2: #1b202c;
+  --surface-hover: #232938;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --text: #eef2f6;
+  --text-2: #9ba5b7;
+  --text-3: #687387;
+
+  /* Refined, calm accent & muted semantic palette */
+  --accent: #5865f2;
+  --accent-hover: #4a56df;
+  --accent-2: #818cf8;
+  --accent-soft: rgba(88, 101, 242, 0.13);
+  --prism-grad: linear-gradient(180deg, #626ef5 0%, #525ee6 100%);
+
+  --emerald: #10b981;
+  --emerald-soft: rgba(16, 185, 129, 0.10);
+  --amber: #e5a00d;
+  --amber-soft: rgba(229, 160, 13, 0.10);
+  --rose: #e54865;
+  --rose-soft: rgba(229, 72, 101, 0.10);
+  --sky: #38bdf8;
+  --sky-soft: rgba(56, 189, 248, 0.10);
+
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-sans: "Inter", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+[data-theme="light"] {
+  --bg: #f7f8fa;
+  --bg-elev: #ffffff;
+  --surface: #ffffff;
+  --surface-solid: #ffffff;
+  --surface-2: #f1f3f7;
+  --surface-hover: #e7ebf2;
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.14);
+  --text: #0f172a;
+  --text-2: #475569;
+  --text-3: #64748b;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-2: #4f46e5;
+  --accent-soft: rgba(79, 70, 229, 0.09);
+  --prism-grad: linear-gradient(180deg, #564ef0 0%, #463cd9 100%);
+}
+
+/* Subtle atmospheric canvas (calm, never flat) */
+.main {
+  background:
+    radial-gradient(880px 300px at 18% -12%, var(--accent-soft), transparent 65%),
+    radial-gradient(640px 260px at 86% -10%, rgba(56, 189, 248, 0.04), transparent 62%),
+    var(--bg) !important;
+}
+
+/* ============================================================================
+   1. ZERO HORIZONTAL SCROLL + SMOOTH SINGLE-CONTAINER MODAL SCROLL
+   ============================================================================ */
+html, body, .app, .main, .tab {
+  overflow-x: hidden !important;
+  max-width: 100%;
+}
+.sidebar, .sb-sessions, .session-list {
+  overflow-x: hidden !important;
+  max-width: 100%;
+  min-width: 0;
+}
+.sess-item {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box;
+}
+.sess-item > * { min-width: 0; }
+.sess-item .sess-title,
+.sess-item .sess-meta,
+.sess-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-body { min-height: 0 !important; overflow: hidden !important; }
+.sm-content {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px 24px 32px !important;
+}
+#settingsModalOverlay .page-scroll {
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* ============================================================================
+   2. CLEAN ACTIVE NAVIGATION (NO UGLY LEFT CRESCENT BAR!)
+   ============================================================================ */
+.nav button,
+.sm-nav-btn {
+  border-radius: 9px !important;
+  box-shadow: none !important;
+  transition: background-color 130ms var(--ease-snappy), color 130ms var(--ease-snappy), transform 100ms ease;
+}
+.nav button:active,
+.sm-nav-btn:active {
+  transform: scale(0.985);
+}
+.nav button.active,
+.sm-nav-btn.active {
+  background: rgba(255, 255, 255, 0.085) !important;
+  color: var(--text) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+[data-theme="light"] .nav button.active,
+[data-theme="light"] .sm-nav-btn.active {
+  background: rgba(15, 23, 42, 0.065) !important;
+}
+.nav button.active i { color: var(--accent-2) !important; }
+.sm-nav-btn[data-sm-pane="models"].active i    { color: #818cf8 !important; }
+.sm-nav-btn[data-sm-pane="profiles"].active i  { color: #c084fc !important; }
+.sm-nav-btn[data-sm-pane="bots"].active i      { color: #38bdf8 !important; }
+.sm-nav-btn[data-sm-pane="mcp"].active i       { color: #2dd4bf !important; }
+.sm-nav-btn[data-sm-pane="tunnel"].active i    { color: #22d3ee !important; }
+.sm-nav-btn[data-sm-pane="autostart"].active i { color: #f59e0b !important; }
+.sm-nav-btn[data-sm-pane="security"].active i  { color: #10b981 !important; }
+.sm-nav-btn[data-sm-pane="update"].active i    { color: #fb7185 !important; }
+
+/* ============================================================================
+   3. ZERO DOUBLE-BORDERS (Composer Textarea & Topbar Session Pill Seamless!)
+   ============================================================================ */
+.composer-shell textarea {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 8px 4px !important;
+  line-height: 22px !important;
+  min-height: 38px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+.composer-shell textarea:focus {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+.composer-shell {
+  border: 1px solid var(--border-strong) !important;
+  transition: border-color 150ms var(--ease-snappy), box-shadow 150ms var(--ease-snappy) !important;
+}
+.composer-shell:focus-within {
+  border-color: rgba(129, 140, 248, 0.55) !important;
+  box-shadow: 0 0 0 2px rgba(88, 101, 242, 0.12) !important;
+}
+
+/* Seamless Topbar Session Pill — NO box inside pill! */
+.center-session-pill .ps-wrap {
+  min-width: 110px !important;
+  max-width: 220px;
+}
+.center-session-pill .ps-trigger {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 4px !important;
+  font-size: 12.6px !important;
+}
+.center-session-pill .ps-trigger:hover,
+.center-session-pill .ps-trigger.open {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Seamless Composer Model Picker */
+.composer-bar .ps-trigger {
+  height: 32px !important;
+  min-height: 32px !important;
+  border-radius: 999px !important;
+  padding: 0 11px !important;
+  font-size: 12.2px !important;
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+}
+.composer-bar .ps-trigger:hover {
+  border-color: var(--border-strong) !important;
+}
+
+/* ============================================================================
+   4. BALANCED 2-COLUMN FORM GRIDS & UNIFORM 40px CONTROLS
+   ============================================================================ */
+.sm-pane { width: 100%; max-width: 100% !important; min-width: 0 !important; gap: 14px; }
+.sm-pane > *,
+.sm-content .card,
+.sm-content .grid-2 > *,
+.sm-content .form-grid > *,
+.sm-content .field,
+.card .grid-2 > *,
+.card .form-grid > * {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.sm-content .card {
+  padding: 18px 20px !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  box-shadow: none !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+.sm-content .card + .card { margin-top: 12px !important; }
+
+/* Strict 2-column balanced grid on desktop so dropdowns & inputs never feel cramped */
+.sm-content .grid-2,
+.sm-content .form-grid,
+.card .form-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px 16px !important;
+  width: 100% !important;
+  align-items: end;
+}
+
+
+/* === PRISMA MULTI-THEME PRESETS (HIGH-SPECIFICITY OVERRIDE FOR ALL TOKENS) === */
+:root[data-theme][data-theme-preset="paper"] {
+  --bg: #f6f2e9; --bg-elev: #fdfaf3; --surface: #fffdf8; --surface-solid: #fffdf8;
+  --surface-2: #efe9dc; --surface-3: #e5dccb; --surface-hover: #e5dccb;
+  --text: #2c2418; --text-2: #5c4f3d; --text-3: #8a7b66;
+  --accent: #b45309; --accent-hover: #92400e; --accent-2: #d97706; --accent-soft: rgba(180,83,9,0.13);
+  --prism-grad: linear-gradient(180deg, #d97706 0%, #b45309 100%);
+  --border: rgba(44,36,24,0.11); --border-strong: rgba(44,36,24,0.20);
+  --dock-bg: rgba(253,250,243,0.97); --dock-header: #f6f2e9; --tool-bg: #f9f5ec; --diff-bg: #f9f5ec;
+}
+:root[data-theme][data-theme-preset="sky"] {
+  --bg: #eef6ff; --bg-elev: #f7fbff; --surface: #ffffff; --surface-solid: #ffffff;
+  --surface-2: #e2effd; --surface-3: #d2e6fc; --surface-hover: #d2e6fc;
+  --text: #0f2440; --text-2: #37557a; --text-3: #6482a6;
+  --accent: #0284c7; --accent-hover: #0369a1; --accent-2: #0ea5e9; --accent-soft: rgba(2,132,199,0.13);
+  --prism-grad: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+  --border: rgba(15,36,64,0.10); --border-strong: rgba(15,36,64,0.18);
+  --dock-bg: rgba(247,251,255,0.97); --dock-header: #eef6ff; --tool-bg: #f3f9ff; --diff-bg: #f3f9ff;
+}
+:root[data-theme][data-theme-preset="ocean"] {
+  --bg: #071324; --bg-elev: #0b1c34; --surface: #0f2442; --surface-solid: #0f2442;
+  --surface-2: #142d52; --surface-3: #1b3864; --surface-hover: #1b3864;
+  --text: #e6f2ff; --text-2: #9ec0e6; --text-3: #6b91bd;
+  --accent: #38bdf8; --accent-hover: #0ea5e9; --accent-2: #0ea5e9; --accent-soft: rgba(56,189,248,0.16);
+  --prism-grad: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  --border: rgba(148,197,255,0.14); --border-strong: rgba(148,197,255,0.24);
+  --dock-bg: rgba(11,28,52,0.96); --dock-header: #0f2442; --tool-bg: #0c1f3a; --diff-bg: #0c1f3a;
+}
+:root[data-theme][data-theme-preset="emerald"] {
+  --bg: #061512; --bg-elev: #0a201b; --surface: #0e2922; --surface-solid: #0e2922;
+  --surface-2: #14362d; --surface-3: #1b4439; --surface-hover: #1b4439;
+  --text: #e6faf4; --text-2: #9ed6c5; --text-3: #69a896;
+  --accent: #10b981; --accent-hover: #059669; --accent-2: #34d399; --accent-soft: rgba(16,185,129,0.16);
+  --prism-grad: linear-gradient(180deg, #34d399 0%, #059669 100%);
+  --border: rgba(110,231,183,0.14); --border-strong: rgba(110,231,183,0.24);
+  --dock-bg: rgba(10,32,27,0.96); --dock-header: #0e2922; --tool-bg: #0b241e; --diff-bg: #0b241e;
+}
+:root[data-theme][data-theme-preset="rose"] {
+  --bg: #160c15; --bg-elev: #211220; --surface: #2a1729; --surface-solid: #2a1729;
+  --surface-2: #361d34; --surface-3: #452643; --surface-hover: #452643;
+  --text: #fdf2f8; --text-2: #e5b8d2; --text-3: #b07f9c;
+  --accent: #f43f5e; --accent-hover: #e11d48; --accent-2: #fb7185; --accent-soft: rgba(244,63,94,0.17);
+  --prism-grad: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+  --border: rgba(251,113,133,0.15); --border-strong: rgba(251,113,133,0.26);
+  --dock-bg: rgba(33,18,32,0.96); --dock-header: #2a1729; --tool-bg: #241323; --diff-bg: #241323;
+}
+:root[data-theme][data-theme-preset="cyber"] {
+  --bg: #08080f; --bg-elev: #0f0f1c; --surface: #141428; --surface-solid: #141428;
+  --surface-2: #1b1b36; --surface-3: #242446; --surface-hover: #242446;
+  --text: #f3f0ff; --text-2: #b9b0e6; --text-3: #7f75b3;
+  --accent: #a855f7; --accent-hover: #9333ea; --accent-2: #22d3ee; --accent-soft: rgba(168,85,247,0.18);
+  --prism-grad: linear-gradient(180deg, #a855f7 0%, #22d3ee 100%);
+  --border: rgba(168,85,247,0.20); --border-strong: rgba(34,211,238,0.30);
+  --dock-bg: rgba(15,15,28,0.96); --dock-header: #141428; --tool-bg: #111122; --diff-bg: #111122;
+}

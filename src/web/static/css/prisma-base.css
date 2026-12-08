@@ -1,0 +1,5 @@
+/* Prisma Base Stylesheet Manifest (v229 — @import strictly first for 100% browser/WebView compatibility) */
+@import url("./base/tokens-layout.css");
+@import url("./base/chat-and-theme.css");
+@import url("./base/voice-and-stage.css");
+@import url("./base/mobile-and-modals.css");

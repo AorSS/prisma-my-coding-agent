@@ -1,0 +1,23 @@
+{
+  "name": "prisma-desktop",
+  "version": "2.9.5",
+  "description": "Prisma Cross-Platform Desktop Wrapper (Windows / macOS / Linux)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux"
+  },
+  "build": {
+    "appId": "ai.prisma.desktop",
+    "productName": "Prisma",
+    "win": { "target": ["nsis"] },
+    "mac": { "target": ["dmg"] },
+    "linux": { "target": ["AppImage"] }
+  },
+  "devDependencies": {
+    "electron": "^32.0.0",
+    "electron-builder": "^25.1.8"
+  }
+}

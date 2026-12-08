@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="description" content="Prisma AI Workspace — Multi-profile coding, voice, and 3D assistant platform" />
+<title>Prisma · Ready</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=241" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=241" />
+<link rel="shortcut icon" type="image/png" href="/icon-192.png?v=241" />
+<link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png?v=241" />
+<link rel="manifest" href="/manifest.json?v=241" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0d14" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Prisma" />
+<!-- Modern Font Icons (RemixIcon v4.5.0) + Syntax Highlighting + Mermaid.js (v168) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script>window.tailwind = { config: { corePlugins: { preflight: false } } };</script>
+<script src="https://cdn.tailwindcss.com" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" />
+<!-- Syntax Highlighting (Highlight.js + Atom One Dark) & Mermaid.js Diagram Rendering (v168) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/atom-one-dark.min.css" />
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+<link rel="stylesheet" href="/static/css/prisma-base.css" />
+<link rel="stylesheet" href="/static/css/prisma-theme.css" />
+</head>
+<body>
+<div class="app">
+  <div id="mobileBackdrop" class="mobile-backdrop" onclick="closeAllOverlays()"></div>
+
+<!-- @include partials/sidebar.html -->
+<!-- @include partials/topbar.html -->
+<!-- @include partials/tab-chat-stage.html -->
+<!-- @include partials/tab-plan-logs.html -->
+<!-- @include partials/tab-profiles-skills.html -->
+<!-- @include partials/tab-mcp-bots.html -->
+<!-- @include partials/tab-settings.html -->
+<!-- @include partials/drawer-and-dialogs.html -->
+<!-- @include partials/modals-and-voice.html -->
+
+<!-- @include partials/scripts.html -->
+
+<!-- @include partials/overlays-tail.html -->
+</body>
+</html>

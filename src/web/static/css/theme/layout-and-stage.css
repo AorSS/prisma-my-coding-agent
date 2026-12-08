@@ -1,0 +1,5 @@
+/* Modular stylesheet hub for layout-and-stage.css */
+@import "./layout-and-stage/theme-surfaces-and-sidebar.css";
+@import "./layout-and-stage/theme-chat-and-cards.css";
+@import "./layout-and-stage/theme-topbar-and-popovers.css";
+@import "./layout-and-stage/theme-stage-and-dock.css";

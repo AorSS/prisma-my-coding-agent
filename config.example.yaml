@@ -1,0 +1,40 @@
+# Prisma (prisma-my-coding-agent-opensource) Example Configuration
+# Copy this file to config.yaml and fill in your API keys / endpoints.
+# NEVER commit your real config.yaml to Git.
+
+providers:
+  gemini:
+    api_key: "YOUR_GEMINI_API_KEY"
+    base_url: "https://generativelanguage.googleapis.com/v1beta"
+    default_model: "gemini-3.5-flash-lite"
+  openai:
+    api_key: "YOUR_OPENAI_API_KEY"
+    base_url: "https://api.openai.com/v1"
+    default_model: "gpt-4o"
+  anthropic:
+    api_key: "YOUR_ANTHROPIC_API_KEY"
+    base_url: "https://api.anthropic.com/v1"
+    default_model: "claude-sonnet-4-5"
+  local_proxy:
+    api_key: "dummy"
+    base_url: "http://127.0.0.1:8080/v1"
+    default_model: "gemini-3.5-flash-lite"
+
+active:
+  provider: "gemini"
+  model: "gemini-3.5-flash-lite"
+
+limits:
+  max_request_tokens: 120000
+  max_context_tokens: 200000
+  threshold_pct: 80
+  keep_recent_turns: 8
+  self_evolution_mode: "prompt"
+
+security:
+  shell_auto_approve: false
+  allow_external_paths: false
+
+web:
+  host: "127.0.0.1"
+  port: 8765

@@ -1,0 +1,160 @@
+  <!-- MAIN WORKSPACE -->
+  <div class="main">
+    <!-- ULTRA-CLEAN TOPBAR -->
+    <header class="topbar">
+      <div class="tb-left">
+        <button class="icon-btn mobile-menu-btn" onclick="toggleSidebarMobile()" title="เมนู">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <span id="hdrDot" class="status-dot" title="สถานะระบบ"></span>
+        <div id="topProfileCircles" class="top-profile-circles" title="คลิกเพื่อสลับโปรไฟล์บอท"></div>
+        <select id="activeProfilePicker" class="profile-select-pill" style="display:none" onchange="activateProfile(this.value)"></select>
+        <span id="activeProfileBadge" style="display:none">@prisma</span>
+        <span id="activeChannelBadge" style="display:none">web</span>
+      </div>
+
+      <div class="tb-center">
+        <div class="center-session-pill" title="สลับห้องแชท (Session)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <select id="topSessionPicker" onchange="switchTopSession(this.value)"></select>
+          <button class="icon-btn-xs" onclick="createSession()" title="สร้าง Session ใหม่" style="width:22px;height:22px">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </div>
+        <div id="topGlobalSearchWrap" class="tb-global-search">
+          <button id="topGlobalSearchToggle" type="button" class="tb-gs-trigger" onclick="expandTopGlobalSearch()" title="ค้นหา (เลือกหมวดได้)" aria-label="Search">
+            <i class="ri-search-line"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="tb-right">
+        <div id="runningJobsWrap" class="running-noti-wrap">
+          <button id="runningJobsBtn" type="button" class="running-noti-btn" onclick="toggleRunningJobsPop(event)" title="ห้องแชทที่บอทกำลังประมวลผลอยู่">
+            <span class="sess-eq"><i></i><i></i><i></i><i></i></span>
+            <span id="runningJobsLbl">กำลังทำงาน 1 ห้อง</span>
+          </button>
+          <div id="runningJobsPop" class="running-noti-pop"></div>
+        </div>
+        <button id="mobileQuickNewChatBtn" type="button" onclick="createSession()" title="สร้างห้องแชทใหม่" aria-label="สร้างห้องแชทใหม่"><i class="ri-add-line"></i></button>
+        <div id="prismaNotifyWrap" class="prisma-noti-wrap">
+          <button id="btnPrismaNotify" type="button" class="prisma-noti-btn" onclick="togglePrismaNotifyPop(event)" title="การแจ้งเตือนเมื่องานเสร็จ (คลิกเพื่อตั้งค่าหรือเปิดห้องงานที่เสร็จแล้ว)">
+            <i class="ri-notification-3-line"></i>
+            <span id="prismaNotifyDot" class="prisma-noti-dot"></span>
+          </button>
+          <div id="prismaNotifyPop" class="prisma-noti-pop">
+            <div class="row" style="justify-content:space-between;align-items:center;gap:6px">
+              <strong style="font-size:12.5px;display:inline-flex;align-items:center;gap:5px"><i class="ri-notification-3-line" style="color:var(--accent)"></i> ประวัติการแจ้งเตือน</strong>
+              <div class="row" style="gap:4px;align-items:center">
+                <button type="button" class="icon-btn-xs" onclick="togglePrismaNotifyPop(null,false);openSettingsModal('notifications')" title="ตั้งค่าการแจ้งเตือน"><i class="ri-settings-3-line"></i></button>
+                <button type="button" class="btn btn-ghost btn-xs" onclick="clearPrismaNotifications()">ล้าง</button>
+              </div>
+            </div>
+            <div id="prismaNotiList" class="prisma-noti-list">
+              <div style="font-size:11.5px;color:var(--text-3);text-align:center;padding:18px 6px">ยังไม่มีประวัติการแจ้งเตือน — เมื่อ AI ทำงานเสร็จจะบันทึกและแจ้งเตือนที่นี่ทันที</div>
+            </div>
+          </div>
+        </div>
+        <button id="btnToggle3DMap" class="tb-pill-btn" onclick="togglePrisma3DMap()" title="เปิด/พับบอร์ดงานฝั่งซ้าย (3D Map · พรีเซนต์ · 3D Model · กิจกรรม)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span>บอร์ดงาน</span>
+        </button>
+        <button id="btnOpenVoiceMode" class="tb-pill-btn" onclick="openPrismaVoiceMode()" title="เปิดโหมดคุยเสียง Prisma Voice" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          <span>เสียง</span>
+        </button>
+        <button class="icon-btn" onclick="toggleDrawer()" title="แผงคิวและ Checkpoints">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+        </button>
+        <button id="moreMenuBtn" class="icon-btn" onclick="toggleMoreMenu(event)" title="ตัวเลือกเพิ่มเติม" aria-label="More options" aria-haspopup="menu" aria-controls="moreMenuPop">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </button>
+
+        <div id="moreMenuPop" class="more-popover" role="menu" aria-label="More options">
+          <div class="pop-grid">
+            <button class="pop-tile" role="menuitem" onclick="createSession(); toggleMoreMenu()"><i class="ri-add-circle-line"></i><span>สร้างห้องแชทใหม่</span></button>
+            <button class="pop-tile" role="menuitem" onclick="openSettingsModal(); toggleMoreMenu()"><i class="ri-settings-3-line"></i><span>ตั้งค่าระบบ Prisma</span></button>
+            <button class="pop-tile" role="menuitem" onclick="copyWholeChat(); toggleMoreMenu()"><i class="ri-file-copy-line"></i><span>คัดลอกแชททั้งหมด</span></button>
+            <button class="pop-tile" role="menuitem" onclick="exportActiveSession(); toggleMoreMenu()"><i class="ri-download-2-line"></i><span>Export Markdown</span></button>
+            <button class="pop-tile" role="menuitem" onclick="refreshMap(); toggleMoreMenu()"><i class="ri-mind-map"></i><span>รีเฟรช Mind-Map</span></button>
+            <button class="pop-tile" role="menuitem" onclick="openMemoryInspector(); toggleMoreMenu()"><i class="ri-brain-line"></i><span>พีระมิดความจำ</span></button>
+            <button class="pop-tile" role="menuitem" onclick="compactContext(); toggleMoreMenu()"><i class="ri-contract-left-right-line"></i><span>บีบอัด Token</span></button>
+            <button class="pop-tile" role="menuitem" onclick="openGroupRoomsModal(); toggleMoreMenu()"><i class="ri-group-line"></i><span>ห้องแชทกลุ่ม</span></button>
+            <button class="pop-tile" role="menuitem" onclick="openChatWallpaperModal(); toggleMoreMenu()"><i class="ri-image-2-line"></i><span>พื้นหลังห้องแชท</span></button>
+          </div>
+          <div class="pop-sep"></div>
+          <div class="pop-switches">
+            <label class="pop-check"><span>แสดงการ์ดเครื่องมือในแชท</span><input type="checkbox" id="showToolCards" checked onchange="toggleToolCards(this.checked)" /></label>
+            <label class="pop-check"><span>อนุมัติคำสั่ง Shell อัตโนมัติ</span><input type="checkbox" id="autoApproveShell" onchange="toggleAutoApproveShell(this.checked)" /></label>
+            <label class="pop-check"><span>แสดง Raw Tool JSON</span><input type="checkbox" id="showRawTools" onchange="refreshState()" /></label>
+            <label class="pop-check"><span>อ่านออกเสียงอัตโนมัติ (TTS)</span><input type="checkbox" id="autoSpeak" /></label>
+          </div>
+          <div class="pop-sep"></div>
+          <div class="pop-footer-grid">
+            <div class="pop-select-col">
+              <span class="pop-select-lbl"><i class="ri-global-line"></i><span data-i18n="common.language">ภาษา</span></span>
+              <select id="moreMenuLangSelect" aria-label="Language" onchange="window.PrismaI18n && window.PrismaI18n.setLocale(this.value, true)">
+                <option value="en" selected>English</option>
+                <option value="th">ไทย (Thai)</option>
+                <option value="ja">日本語 (Japanese)</option>
+                <option value="zh">中文 (Chinese)</option>
+                <option value="ko">한국어 (Korean)</option>
+                <option value="es">Español (Spanish)</option>
+                <option value="fr">Français (French)</option>
+                <option value="de">Deutsch (German)</option>
+                <option value="vi">Tiếng Việt</option>
+                <option value="ar">العربية (Arabic)</option>
+              </select>
+            </div>
+            <div class="pop-select-col">
+              <span class="pop-select-lbl"><i class="ri-volume-up-line"></i><span>เสียงอ่าน (TTS)</span></span>
+              <select id="ttsLang" aria-label="TTS Voice">
+                <option value="en-US" selected>English (en-US)</option>
+                <option value="th-TH">เสียงไทย (th-TH)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div id="staleServerBanner" class="stale-banner">
+      <span id="staleServerText"><strong>ตรวจพบเซิร์ฟเวอร์เวอร์ชันไม่ตรงกับหน้าเว็บ:</strong> กรุณาปิดเซิร์ฟเวอร์เดิมที่ค้างอยู่แล้วรันใหม่ (<code>./start_mac_linux.sh</code> หรือ <code>start_windows.bat</code>)</span>
+      <div class="row" style="gap:6px"><button class="btn btn-primary btn-xs" onclick="restartPrismaServer()"><i class="ri-refresh-line"></i> รีสตาร์ทเซิร์ฟเวอร์ทันที</button><button class="btn btn-danger btn-xs" onclick="location.reload()">ลองเช็กใหม่</button></div>
+    </div>
+
+
+    <!-- Prisma Global Collapsible Top Live Bar (visible across ALL tabs!) -->
+    <div id="liveExecBar" class="live-exec-bar collapsed">
+      <div class="live-exec-row">
+        <div class="live-exec-left">
+          <span class="prisma-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <strong id="execTitle" style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">กำลังคิด...</strong>
+          <span id="execStepBadge" class="badge running">ทำงาน</span>
+          <div id="execActiveRooms" class="exec-active-rooms"></div>
+        </div>
+        <div class="live-exec-right">
+          <button class="btn btn-ghost exec-icon-btn" id="execGoChatBtn" style="display:none" onclick="switchTab('chat', document.getElementById('navBtnChat'))" title="ไปที่แชท"><i class="ri-chat-3-line"></i></button>
+          <button class="btn btn-ghost exec-icon-btn" id="execToggleExpandBtn" onclick="toggleExecBarExpand()" title="ขยาย/ย่อรายละเอียด"><i class="ri-arrow-down-s-line"></i></button>
+          <button class="btn btn-secondary exec-icon-btn" id="execPauseBtn" onclick="toggleExecPause()" title="พัก / ทำต่อ"><i class="ri-pause-line"></i></button>
+          <button class="btn btn-danger exec-icon-btn" id="execStopBtn" onclick="stopExecution()" title="หยุดการทำงาน"><i class="ri-stop-fill"></i></button>
+        </div>
+      </div>
+      <div id="execExpandBody">
+        <div id="execDetail" style="font-size:11.8px;color:var(--text-2)">กำลังวิเคราะห์...</div>
+        <div id="execApprovalBox" style="display:none;padding:8px 12px;border-radius:10px;background:var(--amber-soft);border:1px solid rgba(245,158,11,0.45);align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <div style="font-size:12px">
+            <strong id="execApprovalLabel" style="color:var(--amber)">Prisma ขออนุมัติสิทธิ์:</strong>
+            <code id="execApprovalCmd" style="margin-left:6px;color:var(--text)"></code>
+          </div>
+          <div class="row">
+            <button class="btn btn-success btn-xs" onclick="resolveShellApproval(true, false)">อนุญาตครั้งเดียว</button>
+            <button class="btn btn-primary btn-xs" onclick="resolveShellApproval(true, true)">อนุญาตตลอด</button>
+            <button class="btn btn-danger btn-xs" onclick="resolveShellApproval(false, false)">ปฏิเสธ</button>
+          </div>
+        </div>
+        <div id="execSteerPills" class="row"></div>
+        <div id="execTimeline" class="exec-timeline"></div>
+      </div>
+    </div>
+
+    <div class="body-row">

@@ -1,0 +1,24 @@
+/* Modular CSS part 04 of responsive-mobile.css */
+.msg-head-av-user {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  font-size: 12.5px;
+}
+.msg-head-av-tool {
+  background: var(--surface-2);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  box-shadow: none;
+  font-size: 12px;
+}
+
+/* v195: Always-visible non-shrinking message timestamp */
+.msg-head .msg-time {
+  flex-shrink: 0 !important;
+  font-size: 11px !important;
+  color: var(--text-3) !important;
+  opacity: 0.92 !important;
+  white-space: nowrap !important;
+}
+
+/* v221: Hide topbar mic (merged into composer Mic <-> Send button) */
+#btnOpenVoiceMode { display: none !important; }

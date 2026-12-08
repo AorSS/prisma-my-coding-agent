@@ -1,0 +1,153 @@
+      <!-- TAB 4: PROFILES -->
+      <section id="tab-profiles" class="tab">
+        <div class="page-scroll">
+          <h2 class="page-title">โปรไฟล์ AI แยกบริบท (Isolated Profiles)</h2>
+          <p class="page-sub">แต่ละโปรไฟล์มี System Prompt และความจำแยกขาดจากกัน ปรับแก้แล้วมีผลทันที</p>
+          <div class="grid-2">
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:10px">แก้ไขโปรไฟล์ที่มีอยู่</h3>
+              <div class="prof-picker-stack">
+                <select id="profileSelect" style="width:100%" onchange="loadSelectedProfile()"></select>
+                <div class="prof-action-row">
+                  <button class="btn btn-primary btn-sm" onclick="activateProfile(document.getElementById('profileSelect').value)"><i class="ri-check-line"></i> ใช้งาน</button>
+                  <button class="btn btn-secondary btn-sm" onclick="renameSelectedProfile()"><i class="ri-edit-line"></i> เปลี่ยนชื่อ</button>
+                  <button class="btn btn-danger btn-sm" onclick="deleteSelectedProfile()"><i class="ri-delete-bin-line"></i> ลบ</button>
+                </div>
+              </div>
+              <div id="profileIsolationMeta" style="font-size:11.5px;color:var(--text-3);margin-bottom:8px;padding:7px 10px;border-radius:8px;background:var(--surface-solid);border:1px solid var(--border)">โฟลเดอร์แยกอิสระ: -</div>
+              <textarea id="profileEditor" class="code-ed" rows="12" style="width:100%"></textarea>
+              <div class="row" style="margin-top:10px;justify-content:flex-end">
+                <button class="btn btn-success btn-sm" onclick="saveProfile()">บันทึกโปรไฟล์</button>
+              </div>
+            </div>
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:10px">สร้างโปรไฟล์ใหม่</h3>
+              <div class="field"><label>ชื่อโปรไฟล์ (ภาษาอังกฤษ เช่น frontend_dev)</label><input id="newProfName" type="text" placeholder="เช่น ux_designer" /></div>
+              <div class="field"><label>คำสั่งบทบาท (Markdown Prompt)</label><textarea id="newProfDesc" rows="10" placeholder="# Profile: ..."></textarea></div>
+              <button class="btn btn-primary" onclick="createProfile()">สร้างโปรไฟล์ใหม่</button>
+            </div>
+          </div>
+          <div class="card" style="margin-top:14px">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">ตั้งเวลาปลุกสมอง AI ประจำโปรไฟล์ (AI Cron Jobs)</h3>
+                <p style="font-size:12px;color:var(--text-3);margin:2px 0 0">เมื่อถึงเวลา ระบบจะปลุก AI ของโปรไฟล์ที่เลือกพร้อมหน่วยความจำและเครื่องมือทั้งหมดมาทำงานจริง และส่งผลเข้า Telegram ได้ด้วย</p>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="loadProfileCron()">รีเฟรช Cron</button>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>ชื่องาน Cron</label><input id="cronJobName" type="text" placeholder="เช่น สรุปข่าว AI ประจำเช้า" /></div>
+              <div class="field"><label>รูปแบบเวลา</label>
+                <select id="cronSchedType">
+                  <option value="daily">รายวัน (HH:MM เช่น 08:00)</option>
+                  <option value="interval">ทุกๆ กี่นาที (เช่น 30, 60)</option>
+                  <option value="cron">Cron 5 ช่อง (เช่น 0 8 * * 1-5)</option>
+                </select>
+              </div>
+              <div class="field"><label>ค่าเวลา</label><input id="cronSchedVal" type="text" value="08:00" placeholder="08:00 หรือ 30 หรือ 0 8 * * 1-5" /></div>
+              <div class="field"><label>เฉพาะวัน (ไม่บังคับ สำหรับรายวัน)</label><input id="cronWeekdays" type="text" placeholder="เช่น mon,tue,wed,thu,fri (เว้นว่าง = ทุกวัน)" /></div>
+              <div class="field"><label>ส่งผลเข้า Telegram Channel (ไม่บังคับ)</label><input id="cronNotifyChan" type="text" placeholder="เช่น telegram" /></div>
+              <div class="field"><label>Telegram Chat ID (ไม่บังคับ)</label><input id="cronNotifyChat" type="text" placeholder="เช่น 123456789" /></div>
+            </div>
+            <div class="field"><label>คำสั่ง (Prompt) ที่ให้สมอง AI ของโปรไฟล์นี้ลงมือทำ</label><textarea id="cronPrompt" rows="3" placeholder="เช่น ค้นหาข่าว AI ล่าสุดวันนี้ สรุป 5 ข้อสั้นๆ แล้วส่งรายงาน"></textarea></div>
+            <button class="btn btn-primary btn-sm" onclick="createProfileCron()">เพิ่ม AI Cron Job ให้โปรไฟล์นี้</button>
+            <div id="profileCronList" style="margin-top:12px"></div>
+            <div id="profileCronRuns" style="margin-top:10px"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TAB 5: SKILLS (PRISMA v54 BALANCED SYMMETRICAL STUDIO) -->
+      <section id="tab-skills" class="tab">
+        <div class="page-scroll">
+          <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+            <div>
+              <h2 class="page-title" style="margin-bottom:2px">Skills Studio (สกิลแยกตามโปรไฟล์)</h2>
+              <p class="page-sub" style="margin-bottom:0">เลือกดูและแก้ไขสกิลได้เต็มตาแบบ 2 ฝั่งสมมาตร — รองรับทั้งสกิลพื้นฐาน (Base) และสกิลส่วนตัวของแต่ละบอท</p>
+            </div>
+            <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+              <label style="font-size:12px;color:var(--text-2);font-weight:600">โปรไฟล์:</label>
+              <select id="skillProfileSelect" onchange="loadSkills()" style="min-width:165px"><option value="orchestrator">@orchestrator</option></select>
+              <button class="btn btn-primary btn-sm" onclick="toggleSkillQuickPanel('create')">+ สร้างสกิลใหม่</button>
+              <button class="btn btn-info btn-sm" onclick="toggleSkillQuickPanel('import')">นำเข้า (Claude Code / GitHub)</button>
+              <button class="btn btn-secondary btn-sm" onclick="toggleSkillQuickPanel('copy')">คัดลอกข้ามโปรไฟล์</button>
+            </div>
+          </div>
+
+          <!-- Collapsible Quick Create / Copy Drawers -->
+          <div id="skillCreateDrawer" class="card" style="display:none;margin-bottom:12px">
+            <h3 class="card-title" style="margin-bottom:10px">สร้างสกิลส่วนตัวใหม่</h3>
+            <div class="grid-2">
+              <div class="field"><label>ชื่อสกิล (ภาษาอังกฤษ ไม่มีเว้นวรรค)</label><input id="newSkillName" type="text" placeholder="เช่น api-tester" /></div>
+              <div class="field"><label>คำอธิบายสั้นๆ ว่าสกิลนี้ช่วยทำอะไร</label><input id="newSkillDesc" type="text" placeholder="วิธีทดสอบ REST API..." /></div>
+            </div>
+            <div class="row" style="gap:8px">
+              <button class="btn btn-primary btn-sm" onclick="createSkill()">สร้างและเปิดแก้ไขเลย</button>
+              <button class="btn btn-secondary btn-sm" onclick="toggleSkillQuickPanel('none')">ยกเลิก</button>
+            </div>
+          </div>
+
+          <div id="skillImportDrawer" class="card" style="display:none;margin-bottom:12px">
+            <h3 class="card-title" style="margin-bottom:8px">นำเข้าและแปลงสกิลอัตโนมัติ (Claude Code / OpenCode / GitHub / โฟลเดอร์)</h3>
+            <div class="grid-2">
+              <div class="field"><label>ลิงก์ GitHub / URL / Path โฟลเดอร์ในเครื่อง หรือวางเนื้อหา SKILL.md</label><input id="importSkillSource" type="text" placeholder="เช่น https://github.com/.../SKILL.md หรือ ~/Downloads/my-skill" /></div>
+              <div class="field"><label>ชื่อสกิล (ว่างไว้จะดึงจากไฟล์ให้อัตโนมัติ)</label><input id="importSkillName" type="text" placeholder="เช่น code-reviewer" /></div>
+            </div>
+            <div class="row" style="gap:10px;align-items:center;flex-wrap:wrap">
+              <label class="row" style="gap:6px;font-size:12px;color:var(--text-2);cursor:pointer"><input id="importSkillAdapt" type="checkbox" checked /> แปลงชื่อเครื่องมือ Claude Code (Read/Edit/Bash) ให้ตรงกับ Prisma อัตโนมัติ</label>
+              <select id="importSkillScope" style="min-width:170px">
+                <option value="profile">เก็บเฉพาะโปรไฟล์นี้</option>
+                <option value="base">เก็บเป็น Base (ใช้ร่วมกันทุกบอท)</option>
+              </select>
+              <button class="btn btn-primary btn-sm" onclick="importExternalSkill()">นำเข้าและแปลงสกิลเลย</button>
+              <button class="btn btn-secondary btn-sm" onclick="toggleSkillQuickPanel('none')">ยกเลิก</button>
+            </div>
+          </div>
+
+          <div id="skillCopyDrawer" class="card" style="display:none;margin-bottom:12px">
+            <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+              <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">
+                <span style="font-size:12.5px;font-weight:600;color:var(--accent-2)">คัดลอกสกิลจากโปรไฟล์อื่น:</span>
+                <select id="copySkillSrcProfile" onchange="loadCopySkillOptions()" style="min-width:150px"></select>
+                <select id="copySkillNameSelect" style="min-width:180px"></select>
+                <button class="btn btn-primary btn-sm" onclick="copySkillFromOtherProfile()">คัดลอกมาเป็นสกิลส่วนตัว</button>
+              </div>
+              <button class="btn btn-secondary btn-xs" onclick="toggleSkillQuickPanel('none')">ปิด</button>
+            </div>
+          </div>
+
+          <!-- Balanced 2-Column Skills Studio -->
+          <div class="skills-studio-grid">
+            <div class="skills-list-pane">
+              <div class="skills-list-head">
+                <input id="skillSearchInput" type="text" placeholder="ค้นหาชื่อสกิล..." oninput="renderSkillsStudio()" />
+                <div class="row" style="gap:4px">
+                  <button class="btn btn-secondary btn-xs" id="skFilterAll" onclick="setSkillFilter('all')">ทั้งหมด</button>
+                  <button class="btn btn-secondary btn-xs" id="skFilterBase" onclick="setSkillFilter('base')"><i class="ri-global-line"></i> Base</button>
+                  <button class="btn btn-secondary btn-xs" id="skFilterPriv" onclick="setSkillFilter('private')"><i class="ri-robot-2-line"></i> ส่วนตัว</button>
+                </div>
+              </div>
+              <div id="skillsContainer" class="skills-list-scroll"></div>
+            </div>
+
+            <div class="skills-editor-pane" id="skillEditorPane">
+              <div class="skills-editor-head">
+                <div>
+                  <div id="skEditTitle" style="font-weight:700;font-size:14.5px;color:var(--text)">เลือกสกิลทางซ้ายเพื่อดูหรือแก้ไข</div>
+                  <div id="skEditDesc" style="font-size:11.8px;color:var(--text-3);margin-top:2px">พื้นที่แก้ไขกว้างเต็มตา พิมพ์พรอมต์และกติกาของสกิลได้สะดวก</div>
+                </div>
+                <div id="skEditActions" class="row" style="gap:6px;display:none">
+                  <button id="skBtnToggle" class="btn btn-secondary btn-sm" onclick="toggleSelectedSkill()">ปิดใช้งาน</button>
+                  <button id="skBtnUse" class="btn btn-secondary btn-sm" onclick="useSelectedSkill()">ใช้ใน Session</button>
+                  <button id="skBtnSave" class="btn btn-primary btn-sm" onclick="saveSelectedSkill()">บันทึกการแก้ไข</button>
+                </div>
+              </div>
+              <div class="skills-editor-body">
+                <textarea id="skillEditorTextarea" class="skills-editor-textarea" placeholder="เลือกสกิลจากรายการด้านซ้ายเพื่อเปิดเนื้อหา SKILL.md..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+

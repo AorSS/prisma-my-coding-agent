@@ -1,0 +1,297 @@
+            <div class="card" style="margin-top:12px" id="voiceSettingsCard">
+              <div class="card-head">
+                <h3 class="card-title"><i class="ri-mic-line"></i> ตั้งค่าโหมดคุยเสียง (Voice Settings — แยกตามโปรไฟล์)</h3>
+                <button class="btn btn-secondary btn-xs" onclick="openPrismaVoiceMode()">ลองเปิดหน้าคุยเสียง</button>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label>เลือกระบบคุยเสียงของโปรไฟล์นี้</label>
+                  <select id="voiceCfgMode" onchange="onVoiceModeSelectChange()">
+                    <option value="hybrid">แบบที่ 1: Universal Real-Time (Hybrid — ใช้ได้ทุกโมเดล + แก้ไฟล์ได้ครบ)</option>
+                    <option value="native_realtime">แบบที่ 2: Native Realtime Audio (Gemini Live / OpenAI Realtime + Tool Calling)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>ภาษาหลัก (Voice Language)</label>
+                  <select id="voiceCfgLang">
+                    <option value="en-US" selected>English (en-US)</option>
+                    <option value="th-TH">ภาษาไทย (th-TH)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>ชื่อเสียงพูด (Voice Name)</label>
+                  <input id="voiceCfgName" type="text" list="voiceNamePresetList" placeholder="เช่น Aoede (หญิง), Puck (ชาย), Kore (หญิง), Charon (ชาย)" />
+                  <datalist id="voiceNamePresetList">
+                    <option value="default">Default (ค่าเริ่มต้นของโมเดล)</option>
+        <option value="Aoede">Aoede (หญิง · นุ่มนวล)</option>
+                    <option value="Kore">Kore (หญิง · ชัดเจน)</option>
+                    <option value="Zephyr">Zephyr (หญิง · โปร่งสบาย)</option>
+                    <option value="Leda">Leda (หญิง · ละมุน)</option>
+                    <option value="Puck">Puck (ชาย · สดใส)</option>
+                    <option value="Charon">Charon (ชาย · ทุ้มสุขุม)</option>
+                    <option value="Fenrir">Fenrir (ชาย · หนักแน่น)</option>
+                    <option value="Orus">Orus (ชาย · นุ่มลึก)</option>
+                  </datalist>
+                </div>
+              </div>
+              <div class="voice-asr-dedicated-box" id="voiceAsrDedicatedBox" style="margin-top:12px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2, rgba(255,255,255,0.03))">
+                <div style="font-size:12.5px;color:var(--text-2);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                  <span><i class="ri-stack-line" style="color:var(--accent)"></i> โมเดลและ API Key ของ <strong>เสียงสด</strong> และ <strong>ถอดเสียง</strong> จะดึงจาก <strong>คลังโมเดล (AI Models &amp; API)</strong> ตามแท็กบทบาทโดยอัตโนมัติ</span>
+                  <button type="button" class="btn btn-ghost btn-xs" onclick="if(typeof switchSettingsTab==='function')switchSettingsTab('models')"><i class="ri-arrow-right-up-line"></i> จัดการในคลังโมเดล</button>
+                </div>
+                <div class="grid-2">
+                  <div class="field">
+                    <label>โหมดถอดเสียงเบื้องหลัง (Shadow ASR)</label>
+                    <select id="voiceCfgAsrMode">
+                      <option value="always">ถอดเสียงทุกครั้ง (แนะนำ)</option>
+                      <option value="auto">เฉพาะตอนคำเพี้ยน / ขาดภาษาไทย</option>
+                      <option value="off">ปิด (ใช้จาก Live API อย่างเดียว)</option>
+                    </select>
+                  </div>
+                </div>
+                <details class="st-acc" style="margin-top:8px">
+                  <summary><span><i class="ri-sliders-2-line" style="color:var(--text-3)"></i> กำหนดโมเดล / Endpoint / API Key เสียงเอง (ขั้นสูง)</span></summary>
+                  <div class="st-acc-body grid-2" style="padding-top:8px">
+                <div class="field voice-native-field">
+                  <label>ค่าย Realtime Voice (สำหรับแบบที่ 2)</label>
+                  <select id="voiceCfgProvider">
+                    <option value="gemini_live">Google Gemini Live API</option>
+                    <option value="openai_realtime">OpenAI Realtime API</option>
+                    <option value="xai_grok_voice">xAI Grok Voice (Realtime)</option>
+                    <option value="qwen_omni_realtime">Alibaba Qwen Omni Realtime</option>
+                  </select>
+                </div>
+                <div class="field voice-native-field">
+                  <label>โมเดลเสียง (Voice Model)</label>
+                  <input id="voiceCfgModel" type="text" list="voiceModelCatalogList" placeholder="เช่น gemini-3.8-live หรือ gemini-3.1-flash-live-preview" />
+                  <datalist id="voiceModelCatalogList">
+                    <option value="gemini-4-live">Gemini 4 Live (รุ่นใหม่ล่าสุด — เสียงไว 3x + 2,000+ เสียง)</option>
+                    <option value="gemini-4-live-translate">Gemini 4 Live Translate (แปลภาษาสด 70+ ภาษา)</option>
+                    <option value="gemini-3.8-live">Gemini 3.8 Live (แนะนำ — คุยเสียง Real-time + Tools)</option>
+                    <option value="gemini-3.8-live-extended-thinking">Gemini 3.8 Live Extended Thinking (คิดลึก + เสียง)</option>
+                    <option value="gemini-3.1-flash-live-preview">Gemini 3 Flash Live (เร็วพิเศษ)</option>
+                    <option value="gemini-3.5-transcribe-live">Gemini 3.5 Transcribe Live (ถอดเสียงสด STT)</option>
+                    <option value="gemini-3.5-live-translate">Gemini 3.5 Live Translate (แปลภาษาสด)</option>
+                    <option value="gemini-live-flash-native-audio">Gemini Live Flash Native Audio (โควตาประหยัด)</option>
+                    <option value="gpt-realtime-2.1">OpenAI GPT Realtime 2.1 (รุ่นเรือธงเสียงสด)</option>
+                    <option value="gpt-realtime-2.1-mini">OpenAI GPT Realtime 2.1 Mini (เร็ว + ประหยัด)</option>
+                    <option value="gpt-realtime">OpenAI GPT Realtime (Production Speech-to-Speech)</option>
+                    <option value="gpt-4o-realtime-preview">OpenAI GPT-4o Realtime Preview</option>
+                    <option value="grok-voice-3.0">xAI Grok Voice 3.0 (Full-Duplex 20+ ภาษา)</option>
+                    <option value="grok-voice-latest">xAI Grok Voice Latest (อัปเดตอัตโนมัติ)</option>
+                    <option value="qwen-3.5-omni-realtime">Qwen 3.5 Omni Realtime (เสียงสด 256K Context)</option>
+                  </datalist>
+                </div>
+                <div class="field voice-native-field">
+                  <label>API Key สำหรับเสียง (เว้นว่างถ้าใช้คีย์หลักของโปรไฟล์)</label>
+                  <input id="voiceCfgApiKey" type="password" placeholder="ใส่ API Key สำหรับโมเดลเสียง..." />
+                </div>
+                    <div class="field">
+                      <label>โมเดล AI ถอดเสียง (ASR Model)</label>
+                      <input id="voiceCfgAsrModel" type="text" list="asrModelCatalogList" placeholder="from_library หรือ gemini-3.5-flash-lite" />
+                      <datalist id="asrModelCatalogList">
+                        <option value="from_library">from_library (ดึงจากคลังโมเดลป้าย ASR + วนคีย์แยกสายงาน)</option>
+                        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (ค่าเริ่มต้น · เร็ว/แม่นไทย)</option>
+                        <option value="gemini-3.5-flash">gemini-3.5-flash (แม่นยำสูง)</option>
+                        <option value="follow_main">follow_main (ตามโมเดลหลักของโปรไฟล์)</option>
+                        <option value="follow_voice">follow_voice (ตามโมเดลเสียง Live)</option>
+                      </datalist>
+                    </div>
+                    <div class="field">
+                      <label>Endpoint ถอดเสียง (ASR Endpoint URL)</label>
+                      <input id="voiceCfgAsrEndpoint" type="text" list="asrEndpointPresetList" placeholder="https://generativelanguage.googleapis.com/v1beta" />
+                      <datalist id="asrEndpointPresetList">
+                        <option value="https://generativelanguage.googleapis.com/v1beta">Google Cloud โดยตรง (แนะนำ)</option>
+                        <option value="follow_main">follow_main (ตาม Endpoint โมเดลหลัก)</option>
+                        <option value="http://127.0.0.1:8080/v1">Universal Gemini Proxy (127.0.0.1:8080/v1)</option>
+                      </datalist>
+                    </div>
+                    <div class="field">
+                      <label>API Key เฉพาะถอดเสียง (ไม่บังคับ)</label>
+                      <input id="voiceCfgAsrApiKey" type="password" placeholder="เว้นว่างเพื่อใช้ Gemini Key / คีย์เสียงอัตโนมัติ" />
+                    </div>
+                  </div>
+                </details>
+              </div>
+              <details class="st-acc" id="kvVoiceAcc" style="margin-top:10px" ontoggle="if(this.open)loadKeyVaultUI()">
+                <summary><span><i class="ri-key-2-line" style="color:var(--accent)"></i> คีย์วนลูป &amp; โมเดลสำรองเฉพาะโหมดคุยเสียง (แยกจากโหมดแชท)</span></summary>
+                <div class="st-acc-body" style="display:flex;flex-direction:column;gap:10px">
+                  <div style="font-size:12px;color:var(--text-3)">เลือกคีย์จากคลังกลางเพื่อใช้วนลูปเฉพาะโหมดคุยเสียง (หากไม่ได้เลือก ระบบจะใช้ API Key เสียงด้านบนตามปกติ)</div>
+                  <div id="kvVoiceKeysList" style="display:flex;flex-direction:column;gap:6px"></div>
+                  <div class="row" style="gap:8px;flex-wrap:wrap">
+                    <button type="button" class="btn btn-primary btn-xs" onclick="saveKeyRoutingSettings()"><i class="ri-save-3-line"></i> บันทึกคีย์โหมดเสียง</button>
+                  </div>
+                </div>
+              </details>
+              <div class="voice-viz-settings-box" id="voiceVizSettingsBox">
+                <div class="row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                  <label style="font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px"><i class="ri-sparkling-2-line" style="color:var(--accent)"></i> สไตล์ภาพเสียง Prisma (Voice Visualizer — เลือกได้ 6 แบบ)</label>
+                  <input type="hidden" id="voiceCfgVizStyle" value="liquid_orb" />
+                </div>
+                <div class="voice-viz-preview-wrap">
+                  <div class="voice-viz-preview-stage">
+                    <canvas id="voiceCfgVizPreview" width="256" height="124"></canvas>
+                    <div class="voice-viz-preview-modes">
+                      <button type="button" class="voice-viz-mode-btn" data-vpm="listening" onclick="setVoiceVizPreviewMode('listening')">ฟัง</button>
+                      <button type="button" class="voice-viz-mode-btn active" data-vpm="speaking" onclick="setVoiceVizPreviewMode('speaking')">พูด</button>
+                      <button type="button" class="voice-viz-mode-btn" data-vpm="thinking" onclick="setVoiceVizPreviewMode('thinking')">คิด</button>
+                    </div>
+                  </div>
+                  <div class="voice-viz-picker" id="voiceVizStylePicker">
+                    <button type="button" class="voice-viz-pill" data-viz="liquid_orb" onclick="setPrismaVoiceVizStyle('liquid_orb')">
+                      <strong><i class="ri-blur-off-line"></i> Liquid Aurora Orb</strong>
+                      <span>ลูกแก้ว 3 มิติ + วงแสงรุ้ง 7 สีโคจรหน้า-หลัง</span>
+                    </button>
+                    <button type="button" class="voice-viz-pill" data-viz="prism_beam" onclick="setPrismaVoiceVizStyle('prism_beam')">
+                      <strong><i class="ri-triangle-line"></i> Optical Liquid Prism</strong>
+                      <span>ปริซึมแก้ว 3 มิติ + แถบไหมรุ้ง 7 เส้นหักเหแสง</span>
+                    </button>
+                    <button type="button" class="voice-viz-pill" data-viz="crystal_core" onclick="setPrismaVoiceVizStyle('crystal_core')">
+                      <strong><i class="ri-vip-diamond-line"></i> Holo-Crystal Lattice</strong>
+                      <span>ผลึก 3 มิติแสงเงาจริง + วงโคจรรุ้ง 7 สี</span>
+                    </button>
+                    <button type="button" class="voice-viz-pill" data-viz="hybrid_prism_wave" onclick="setPrismaVoiceVizStyle('hybrid_prism_wave')">
+                      <strong><i class="ri-pulse-line"></i> Acoustic Silk Mesh</strong>
+                      <span>คลื่นไหมรุ้ง 7 เส้นบิดเกลียว 3 มิติ + เพชรกลาง</span>
+                    </button>
+                    <button type="button" class="voice-viz-pill" data-viz="cosmic_halo" onclick="setPrismaVoiceVizStyle('cosmic_halo')">
+                      <strong><i class="ri-donut-chart-line"></i> Cosmic Prism Halo</strong>
+                      <span>วงแหวนรุ้ง 7 สี 3 มิติเอียงหมุน 360°</span>
+                    </button>
+                    <button type="button" class="voice-viz-pill" data-viz="classic_wave" onclick="setPrismaVoiceVizStyle('classic_wave')">
+                      <strong><i class="ri-sound-module-line"></i> Classic Wave</strong>
+                      <span>คลื่นรุ้ง 7 เส้นนุ่มละมุนสไตล์คลาสสิก</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:6px">
+                <div class="row" style="gap:14px">
+                  <label style="font-size:12px;display:inline-flex;align-items:center;gap:5px;cursor:pointer"><input id="voiceCfgAutoSpeak" type="checkbox" checked /> อ่านออกเสียงตอบกลับอัตโนมัติ</label>
+                  <label style="font-size:12px;display:inline-flex;align-items:center;gap:5px;cursor:pointer"><input id="voiceCfgBargeIn" type="checkbox" checked /> พูดแทรกเพื่อหยุดเสียงบอทได้ (Barge-in)</label>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="saveProfileVoiceSettings()">บันทึกตั้งค่าเสียงของโปรไฟล์นี้</button>
+              </div>
+            </div>
+            <div id="savedModelsCard" class="card" style="margin-top:12px">
+              <div class="card-head">
+                <h3 class="card-title">คลังโมเดลที่บันทึกไว้ของโปรไฟล์นี้ (จำ Config แยกทีละโมเดล)</h3>
+                <span style="font-size:11.5px;color:var(--text-3)">สลับได้จากหน้าแชททันที</span>
+              </div>
+              <div id="savedModelsList" style="font-size:12px;color:var(--text-3)">กำลังโหลด...</div>
+              <div id="savedModelsCloneRow" style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+                <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+                  <span style="font-size:12px;font-weight:600;color:var(--accent-2)"><i class="ri-download-2-line"></i> ดูดคลังโมเดลจากโปรไฟล์อื่น:</span>
+                  <select id="savedModelsCloneSrc" style="min-width:140px"></select>
+                  <span id="savedModelsCloneTargetLbl" style="font-size:11.5px;color:var(--text-3)">→ เข้าสู่ @prisma</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-xs" onclick="cloneModelsOnlyFromProfile()"><i class="ri-file-copy-2-line"></i> ดูดโมเดลเข้าคลังนี้</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-tab 2: Token & Auto-Compression -->
+          <div id="cfg-sub-tokens" class="cfg-panel">
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:12px">จำกัด Token ต่อ Request & บีบอัดอัตโนมัติ (Auto-Compression)</h3>
+              <div class="grid-2">
+                <div class="field"><label>Max Request Tokens (เพดานต่อ 1 API call)</label><input id="cfgMaxReqTokens" type="number" min="1000" step="1000" value="24000" /></div>
+                <div class="field"><label>Max Context Tokens (หน้าต่างบริบทรวม)</label><input id="cfgMaxCtxTokens" type="number" min="2000" step="1000" value="32000" /></div>
+                <div class="field">
+                  <label>เริ่มบีบอัดอัตโนมัติเมื่อถึง: <strong id="cfgCompressPctLbl" style="color:var(--accent-2)">70%</strong></label>
+                  <input id="cfgCompressPct" type="range" min="30" max="95" value="70" oninput="document.getElementById('cfgCompressPctLbl').textContent = this.value + '%'" />
+                </div>
+                <div class="field"><label>จำนวนรอบล่าสุดที่คงไว้ไม่บีบอัด (Keep Recent Turns)</label><input id="cfgKeepTurns" type="number" min="1" max="20" value="4" /></div>
+              </div>
+              <button class="btn btn-primary" onclick="saveTokenSettings()">บันทึกโควตา Token ทันที</button>
+            </div>
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:12px">เวลารอตอบกลับ API (Request Timeout)</h3>
+              <div class="grid-2">
+                <div class="field">
+                  <label>เวลารอตอบกลับ API สูงสุดต่อ 1 รอบ (20 - 300 วินาที)</label>
+                  <input id="cfgFlowTimeout" type="number" min="20" max="300" step="10" value="90" />
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="saveFlowSettings()">บันทึก Timeout ทันที</button>
+            </div>
+          </div>
+
+          <!-- Sub-tab 3: Security & Permissions -->
+          <div id="cfg-sub-security" class="cfg-panel">
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:12px">ความปลอดภัยและการขออนุญาต (Live Security Policy)</h3>
+              <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px">
+                <label class="row" style="justify-content:space-between;padding:10px 12px;border-radius:10px;background:var(--surface-2);cursor:pointer">
+                  <div>
+                    <strong style="display:block;font-size:13px">อนุญาตให้ค้นหาและอ่านไฟล์/โฟลเดอร์นอก Workspace</strong>
+                    <span style="font-size:11.6px;color:var(--text-3)">เปิดไว้เพื่อให้ AI ช่วยหาไฟล์บนเครื่องได้ทันทีโดยไม่อ้างความปลอดภัยปฏิเสธ</span>
+                  </div>
+                  <input id="secExtRead" type="checkbox" checked style="width:18px;height:18px;accent-color:var(--accent)" />
+                </label>
+                <label class="row" style="justify-content:space-between;padding:10px 12px;border-radius:10px;background:var(--surface-2);cursor:pointer">
+                  <div>
+                    <strong style="display:block;font-size:13px">อนุญาตให้แก้ไข/สร้างไฟล์นอก Workspace อัตโนมัติ</strong>
+                    <span style="font-size:11.6px;color:var(--text-3)">หากปิดไว้ (แนะนำ) ระบบจะเด้งหน้าต่างถาม Allow / Deny ทุกครั้งก่อนเขียนไฟล์นอกโปรเจกต์</span>
+                  </div>
+                  <input id="secExtWrite" type="checkbox" style="width:18px;height:18px;accent-color:var(--accent)" />
+                </label>
+                <label class="row" style="justify-content:space-between;padding:10px 12px;border-radius:10px;background:var(--surface-2);cursor:pointer">
+                  <div>
+                    <strong style="display:block;font-size:13px">อนุมัติคำสั่ง Shell อัตโนมัติ (Auto-Approve Shell)</strong>
+                    <span style="font-size:11.6px;color:var(--text-3)">หากปิดไว้ คำสั่งที่อยู่นอก Read-Only Whitelist จะเด้งปุ่ม Allow Once / Allow Always / Deny</span>
+                  </div>
+                  <input id="secAutoShell" type="checkbox" style="width:18px;height:18px;accent-color:var(--accent)" />
+                </label>
+              </div>
+              <button class="btn btn-primary" onclick="saveSecuritySettings()">บันทึกสิทธิ์ความปลอดภัยทันที</button>
+            </div>
+          </div>
+
+          <!-- Sub-tab 4: YAML & Translators -->
+          <div id="cfg-sub-yaml" class="cfg-panel">
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">แก้ไข config.yaml โดยตรง</h3>
+                <button class="btn btn-success btn-sm" onclick="saveConfigYaml()">บันทึก & Hot-Reload</button>
+              </div>
+              <textarea id="configEditor" class="code-ed" rows="16" style="width:100%"></textarea>
+            </div>
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:10px">ตัวแปลงฟอร์แมตทั้งหมด (14 Translators)</h3>
+              <div id="translatorsTable" style="overflow-x:auto"></div>
+            </div>
+          </div>
+        
+          <!-- Sub-tab 5: Safe Smart Self-Updater (Code-Only Import ZIP/Folder) -->
+          <div id="cfg-sub-update" class="cfg-panel">
+            <div class="card">
+              <div class="card-head" style="justify-content:flex-start;gap:6px">
+                <h3 class="card-title">อัปเดตแบบปลอดภัย (Smart Updater)</h3>
+                <button type="button" class="prisma-info-btn" data-prisma-tip="อัปเดตเฉพาะไฟล์โค้ด (src/, tests/, run.py) และสำรองของเก่าอัตโนมัติ โดยเก็บ config.yaml, workspace_memory/, profiles/, skills/ และ ngrok/tunnel เดิมไว้ครบ 100%" aria-label="Info">i</button>
+              </div>
+              <p style="font-size:12px;color:var(--text-3);margin:0 0 10px">เลือกไฟล์ <b>.zip</b> หรือวางพาธโฟลเดอร์เวอร์ชันใหม่</p>
+              <div class="grid-2">
+                <div class="field">
+                  <label>เลือกไฟล์ ZIP เวอร์ชันใหม่ (เช่น prisma-my-coding-agent-opensource.zip)</label>
+                  <div class="prisma-file-picker"><input id="updateZipFile" type="file" accept=".zip" style="display:none" onchange="(function(el){var l=document.getElementById('updateZipFileName');if(l)l.textContent=(el.files&&el.files[0])?el.files[0].name:(window.PrismaI18n?window.PrismaI18n.translateText('ยังไม่ได้เลือกไฟล์'):'ยังไม่ได้เลือกไฟล์');})(this)" /><button type="button" class="btn btn-secondary btn-xs" onclick="document.getElementById('updateZipFile').click()">เลือกไฟล์</button><span id="updateZipFileName" class="prisma-file-name">ยังไม่ได้เลือกไฟล์</span></div>
+                </div>
+                <div class="field">
+                  <label>หรือระบุพาธโฟลเดอร์ / ไฟล์ .zip ในเครื่อง</label>
+                  <input id="updateSourcePath" type="text" placeholder="เช่น /home/user/Downloads/prisma-my-coding-agent-opensource.zip" />
+                </div>
+              </div>
+              <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">
+                <button class="btn btn-secondary btn-sm" onclick="runSmartUpdate(true)">ตรวจสอบไฟล์ที่จะเปลี่ยน (Dry-Run)</button>
+                <button class="btn btn-primary btn-sm" onclick="runSmartUpdate(false)">นำเข้าและอัปเดตโค้ดทันที</button>
+              </div>
+              <div id="smartUpdateProgressWrap" class="prisma-upd-progress">
+                <div class="prisma-upd-progress-head"><span id="smartUpdateProgressLbl">กำลังตรวจสอบไฟล์...</span><span id="smartUpdateProgressPct">0%</span></div>
+                <div class="prisma-upd-progress-track"><div id="smartUpdateProgressFill" class="prisma-upd-progress-fill"></div></div>
+              </div>
+              <pre id="updateResultBox" style="margin-top:12px;padding:10px;border-radius:10px;background:var(--surface-solid);border:1px solid var(--border);font-size:11.5px;max-height:220px;overflow:auto;display:none"></pre>
+            </div>
+          </div>
+</div>
+      </section>
+

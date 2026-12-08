@@ -1,0 +1,276 @@
+/* Modular CSS part 01 of chat-and-theme.css */
+  /* === PRISMA SIGNATURE IDENTITY & LIVE THINKING ANIMATIONS (v53) === */
+  :root {
+    --prism-grad: linear-gradient(135deg, #6366f1 0%, #38bdf8 52%, #a855f7 100%);
+    --prism-glow: 0 0 22px rgba(99, 102, 241, 0.22), 0 0 8px rgba(56, 189, 248, 0.16);
+  }
+  .brand-mark {
+    background: var(--prism-grad) !important;
+    box-shadow: var(--prism-glow);
+  }
+  .btn-primary {
+    background: var(--prism-grad) !important;
+    border: none !important;
+    box-shadow: 0 2px 10px rgba(99, 102, 241, 0.28);
+  }
+  .btn-primary:hover { filter: brightness(1.08); transform: translateY(-0.5px); }
+
+  /* Replace harsh blinking orange dot with smooth prismatic breathing aura */
+  .status-dot.busy {
+    background: #38bdf8 !important;
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65);
+    animation: prismaAuraPulse 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+  }
+  @keyframes prismaAuraPulse {
+    0%   { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65), 0 0 8px rgba(168, 85, 247, 0.5); }
+    65%  { transform: scale(1.12); box-shadow: 0 0 0 7px rgba(56, 189, 248, 0), 0 0 12px rgba(99, 102, 241, 0.6); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+  }
+
+  /* Sleek Global Collapsible Top Live Bar (follows across ALL tabs!) */
+  .live-exec-bar {
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-top: none !important;
+    border-bottom: 1px solid rgba(99, 102, 241, 0.28) !important;
+    background: linear-gradient(90deg, rgba(99,102,241,0.09), rgba(56,189,248,0.07), rgba(168,85,247,0.08)) !important;
+    padding: 6px 16px !important;
+    gap: 6px !important;
+  }
+  .live-exec-bar.collapsed #execExpandBody { display: none !important; }
+  #execExpandBody {
+    display: flex; flex-direction: column; gap: 6px;
+    padding-top: 6px; border-top: 1px dashed var(--border);
+  }
+
+  /* 3D Spinning & Bouncing Crystal Prism Loader */
+  .prisma-eq {
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px; flex-shrink: 0;
+    perspective: 90px;
+  }
+  .prisma-eq span {
+    display: none;
+  }
+  .prisma-eq::before {
+    content: "";
+    position: absolute;
+    width: 15px; height: 18px;
+    clip-path: polygon(50% 0%, 96% 40%, 50% 100%, 4% 40%);
+    background: linear-gradient(135deg, #38bdf8 0%, #818cf8 42%, #c084fc 74%, #f472b6 100%);
+    background-size: 200% 200%;
+    filter: drop-shadow(0 2px 6px rgba(129, 140, 248, 0.55));
+    animation: prismaPrismSpinBounce 1.45s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+    will-change: transform, filter;
+  }
+  .prisma-eq::after {
+    content: "";
+    position: absolute;
+    width: 9px; height: 10px;
+    clip-path: polygon(50% 8%, 88% 42%, 50% 66%, 12% 42%);
+    background: rgba(255, 255, 255, 0.72);
+    animation: prismaPrismFacetShine 1.45s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+    will-change: transform, opacity;
+    pointer-events: none;
+  }
+  @keyframes prismaPrismSpinBounce {
+    0%   { transform: translateY(1.5px) rotateY(0deg) rotateZ(-6deg) scale(0.92); background-position: 0% 50%; }
+    35%  { transform: translateY(-4px) rotateY(150deg) rotateZ(8deg) scale(1.1); background-position: 100% 50%; }
+    65%  { transform: translateY(1px) rotateY(280deg) rotateZ(-4deg) scale(0.96); background-position: 50% 100%; }
+    100% { transform: translateY(1.5px) rotateY(360deg) rotateZ(-6deg) scale(0.92); background-position: 0% 50%; }
+  }
+  @keyframes prismaPrismFacetShine {
+    0%   { transform: translateY(0px) rotateY(0deg) scale(0.88); opacity: 0.45; }
+    35%  { transform: translateY(-4.5px) rotateY(150deg) scale(1.08); opacity: 0.92; }
+    65%  { transform: translateY(0.5px) rotateY(280deg) scale(0.92); opacity: 0.55; }
+    100% { transform: translateY(0px) rotateY(360deg) scale(0.88); opacity: 0.45; }
+  }
+
+  /* Shimmer Live Status Headline */
+  .prisma-shimmer {
+    font-weight: 600; font-size: 13.2px;
+    background: linear-gradient(90deg, var(--text) 0%, #38bdf8 35%, #a855f7 55%, var(--text) 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: prismaShimmer 2.4s linear infinite;
+  }
+  @keyframes prismaShimmer {
+    0%   { background-position: 120% 0; }
+    100% { background-position: -120% 0; }
+  }
+
+  /* Rich Left-Side Bot Thinking Card */
+  .prisma-think-card {
+    position: relative; overflow: hidden;
+    border-color: rgba(99, 102, 241, 0.36) !important;
+    box-shadow: var(--prism-glow);
+  }
+  .prisma-think-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--prism-grad);
+    background-size: 200% 100%;
+    animation: prismaShimmer 2s linear infinite;
+  }
+  .prisma-think-head {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .prisma-think-feed {
+    margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--border);
+    display: flex; flex-direction: column; gap: 5px; font-size: 12px;
+  }
+  .prisma-step-item {
+    display: flex; align-items: center; gap: 7px; color: var(--text-2);
+    animation: fadeSlideIn .22s ease;
+  }
+  .prisma-step-item.active { color: var(--text); font-weight: 500; }
+  .prisma-step-dot {
+    width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+    background: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.75);
+    animation: prismaAuraPulse 1.4s infinite;
+  }
+  .prisma-step-ok { color: #34d399; font-weight: 700; font-size: 11px; flex-shrink: 0; }
+  .prisma-step-err { color: #fb7185; font-weight: 700; font-size: 11px; flex-shrink: 0; }
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(3px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .msg-row.assistant .msg-av {
+    background: var(--prism-grad); color: #fff; font-weight: 700;
+  }
+
+
+  /* === PRISMA v54: 100% TRUE LIGHT/DARK THEME + SMART UI + MESSENGER DOCK === */
+  :root {
+    --surface-solid: #151923;
+    --code-bg: #0d1117;
+    --code-head-bg: #161b26;
+    --code-text: #e2e8f0;
+    --tool-bg: rgba(15, 23, 42, 0.55);
+    --diff-bg: rgba(0, 0, 0, 0.34);
+    --diff-add-bg: rgba(16, 185, 129, 0.14);
+    --diff-add-fg: #34d399;
+    --diff-del-bg: rgba(244, 63, 94, 0.16);
+    --diff-del-fg: #fb7185;
+    --diff-ctx-fg: #94a3b8;
+    --dock-bg: rgba(17, 20, 29, 0.94);
+    --dock-header: rgba(24, 29, 42, 0.96);
+    --dock-shadow: 0 18px 46px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(129, 140, 248, 0.18);
+  }
+  [data-theme="light"] {
+    --bg: #f4f6fb;
+    --bg-elev: #ffffff;
+    --surface: #ffffff;
+    --surface-solid: #ffffff;
+    --surface-2: #eef2f8;
+    --surface-hover: #e4eaf4;
+    --border: rgba(15, 23, 42, 0.09);
+    --border-strong: rgba(15, 23, 42, 0.18);
+    --text: #0f172a;
+    --text-2: #334155;
+    --text-3: #64748b;
+    --accent: #4f46e5;
+    --accent-2: #4338ca;
+    --accent-soft: rgba(79, 70, 229, 0.10);
+    --code-bg: #f1f5f9;
+    --code-head-bg: #e2e8f0;
+    --code-text: #1e293b;
+    --tool-bg: #f8fafc;
+    --diff-bg: #f8fafc;
+    --diff-add-bg: rgba(16, 185, 129, 0.13);
+    --diff-add-fg: #047857;
+    --diff-del-bg: rgba(239, 68, 68, 0.12);
+    --diff-del-fg: #b91c1c;
+    --diff-ctx-fg: #64748b;
+    --dock-bg: rgba(255, 255, 255, 0.97);
+    --dock-header: #f8fafc;
+    --dock-shadow: 0 16px 42px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(79, 70, 229, 0.14);
+    --prism-glow: 0 6px 24px rgba(79, 70, 229, 0.12), 0 2px 8px rgba(14, 165, 233, 0.10);
+  }
+
+  /* Fix every previously hardcoded dark color in Light Mode */
+  [data-theme="light"] .sb-footer { background: var(--surface-2); border-top: 1px solid var(--border); }
+  [data-theme="light"] .tool-card,
+  [data-theme="light"] .tool-args { background: var(--tool-bg); color: var(--text-2); border-color: var(--border); }
+  [data-theme="light"] .code-block { background: #1e222a; border: 1px solid rgba(15,23,42,0.16); }
+  [data-theme="light"] .code-block .code-bar,
+  [data-theme="light"] .code-block .code-head { background: #262b36; color: #cbd5e1; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  [data-theme="light"] .code-block .code-bar .btn-ghost { color: #cbd5e1; }
+  [data-theme="light"] .code-block pre,
+  [data-theme="light"] .code-block pre code { color: #abb2bf; background: transparent !important; }
+  [data-theme="light"] .diff-box { background: var(--diff-bg); border: 1px solid var(--border); }
+  [data-theme="light"] .diff-add { background: var(--diff-add-bg); color: var(--diff-add-fg); }
+  [data-theme="light"] .diff-del { background: var(--diff-del-bg); color: var(--diff-del-fg); }
+  [data-theme="light"] .diff-ctx { color: var(--diff-ctx-fg); }
+  [data-theme="light"] .stale-banner { background: #fef2f2; color: #991b1b; border-bottom-color: #fecaca; }
+  [data-theme="light"] .live-exec-bar {
+    background: linear-gradient(90deg, rgba(79,70,229,0.07), rgba(14,165,233,0.06), rgba(147,51,234,0.06)) !important;
+    border-bottom-color: rgba(79,70,229,0.18) !important;
+    color: var(--text);
+  }
+  [data-theme="light"] .prisma-shimmer {
+    background: linear-gradient(90deg, #0f172a 0%, #4f46e5 38%, #0284c7 62%, #0f172a 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  [data-theme="light"] .prisma-step-ok { color: #059669; }
+  [data-theme="light"] .prisma-step-err { color: #dc2626; }
+  [data-theme="light"] select,
+  [data-theme="light"] input[type="text"],
+  [data-theme="light"] input[type="password"],
+  [data-theme="light"] input[type="number"],
+  [data-theme="light"] textarea {
+    background: #ffffff; color: #0f172a; border-color: rgba(15,23,42,0.16);
+  }
+  [data-theme="light"] .composer-box,
+  [data-theme="light"] .card,
+  [data-theme="light"] .bento-card,
+  [data-theme="light"] .modal-box {
+    background: #ffffff; color: #0f172a; border-color: rgba(15,23,42,0.10);
+  }
+  [data-theme="light"] .msg-row.assistant .msg-bubble {
+    background: #ffffff; color: #0f172a; border: 1px solid rgba(15,23,42,0.09);
+  }
+  [data-theme="light"] .msg-row.user .msg-bubble {
+    background: linear-gradient(135deg, #4f46e5, #6366f1); color: #ffffff;
+  }
+  [data-theme="light"] .btn-secondary {
+    background: #f1f5f9; color: #1e293b; border-color: rgba(15,23,42,0.12);
+  }
+  [data-theme="light"] .btn-secondary:hover { background: #e2e8f0; }
+  [data-theme="light"] .seg-tabs { background: #e8edf6; }
+  [data-theme="light"] .seg-tab { color: #475569; }
+  [data-theme="light"] .seg-tab.active { background: #ffffff; color: #0f172a; box-shadow: 0 1px 4px rgba(15,23,42,0.08); }
+  [data-theme="light"] .badge.enabled { background: rgba(16,185,129,0.14); color: #047857; }
+  [data-theme="light"] .badge.disabled { background: rgba(100,116,139,0.14); color: #475569; }
+  [data-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(15,23,42,0.18); }
+
+  /* === EASY-FIRST SETTINGS STUDIO === */
+  .cfg-mode-bar {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    padding: 12px 16px; border-radius: var(--radius); margin-bottom: 14px;
+    background: var(--surface); border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-sm);
+  }
+  .cfg-mode-pills {
+    display: inline-flex; background: var(--surface-2); padding: 3px; border-radius: 10px; gap: 3px;
+  }
+  .cfg-mode-pill {
+    border: none; background: transparent; color: var(--text-2); font-size: 12.2px; font-weight: 600;
+    padding: 6px 14px; border-radius: 8px; cursor: pointer; transition: all .15s;
+  }
+  .cfg-mode-pill.active {
+    background: var(--prism-grad); color: #fff; box-shadow: 0 2px 10px rgba(99,102,241,0.28);
+  }
+  .provider-cards-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px;
+    margin: 12px 0 16px;
+  }
+  .provider-card {
+    position: relative; text-align: left; padding: 13px 14px; border-radius: 12px;
+    background: var(--surface-2); border: 1.5px solid var(--border); color: var(--text);
+    cursor: pointer; transition: all .16s ease; display: flex; flex-direction: column; gap: 4px;
+  }

@@ -1,0 +1,49 @@
+<!-- PRISMA v56 GROUP ROOMS MANAGER MODAL -->
+<div id="prismaRoomsModal" class="prisma-modal-backdrop" onclick="if(event.target===this) closeGroupRoomsModal()">
+  <div class="prisma-modal-card">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <h3 style="margin:0;font-size:15.5px"><i class="ri-group-line"></i> ห้องแชทกลุ่ม (Shared Group Rooms — สร้างได้ไม่จำกัด)</h3>
+      <button class="btn btn-ghost btn-xs" onclick="closeGroupRoomsModal()">×</button>
+    </div>
+    <div class="card" style="margin-bottom:12px;padding:12px">
+      <div class="field" style="margin-bottom:8px">
+        <label>ชื่อห้องประชุม / ห้องกลุ่มใหม่</label>
+        <input id="newGroupRoomTitle" type="text" placeholder="เช่น ห้อง Dev ทีมโค้ด, ห้องพรีเซนต์งาน..." />
+      </div>
+      <div class="field" style="margin-bottom:10px">
+        <label>เลือกโปรไฟล์ที่จะเชิญเข้าห้อง (เชิญเพิ่มหรือเตะออกทีหลังได้)</label>
+        <div id="newGroupRoomMembersCheck" class="row" style="gap:8px;flex-wrap:wrap"></div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="createNewGroupRoom()">+ สร้างและเข้าห้องกลุ่มเลย</button>
+    </div>
+    <div id="groupRoomsList" style="display:flex;flex-direction:column;gap:8px"></div>
+  </div>
+</div>
+
+<!-- PRISMA v56 PROFILE AVATAR EDITOR MODAL -->
+<div id="prismaAvatarModal" class="prisma-modal-backdrop" onclick="if(event.target===this) closeAvatarModal()">
+  <div class="prisma-modal-card">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <h3 id="avatarModalTitle" style="margin:0;font-size:15.5px"><i class="ri-image-edit-line"></i> ตั้งค่ารูปโปรไฟล์บอท</h3>
+      <button class="btn btn-ghost btn-xs" onclick="closeAvatarModal()">×</button>
+    </div>
+    <div class="row" style="gap:16px;align-items:center;margin-bottom:14px">
+      <div id="avatarPreviewCircle" style="width:68px;height:68px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#fff;background:var(--prism-grad);flex-shrink:0;border:2px solid var(--border-strong)">◈</div>
+      <div style="flex:1">
+        <div class="field" style="margin-bottom:8px">
+          <label>อัปโหลดรูปภาพ (.png / .jpg / .webp)</label>
+          <div class="prisma-file-picker"><input id="avatarFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none" onchange="onAvatarFilePicked(this);(function(el){var l=document.getElementById('avatarFileName');if(l)l.textContent=(el.files&&el.files[0])?el.files[0].name:(window.PrismaI18n?window.PrismaI18n.translateText('ยังไม่ได้เลือกไฟล์'):'ยังไม่ได้เลือกไฟล์');})(this)" /><button type="button" class="btn btn-secondary btn-xs" onclick="document.getElementById('avatarFileInput').click()">เลือกไฟล์</button><span id="avatarFileName" class="prisma-file-name">ยังไม่ได้เลือกไฟล์</span></div>
+        </div>
+        <button class="btn btn-secondary btn-xs" onclick="clearAvatarUploadedImage()">ลบรูปภาพ (กลับไปใช้ Emoji/ตัวอักษร)</button>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-bottom:12px">
+      <div class="field"><label>Emoji ประจำตัว (ถ้าไม่ได้อัปโหลดรูป)</label><input id="avatarEmojiInput" type="text" placeholder="เช่น ◈, 🤖, ⚡, 🦊" oninput="refreshAvatarModalPreview()" /></div>
+      <div class="field"><label>สีพื้นหลังประจำตัว</label><input id="avatarColorInput" type="color" value="#6366f1" onchange="refreshAvatarModalPreview()" style="height:36px;padding:2px" /></div>
+    </div>
+    <div class="row" style="justify-content:flex-end;gap:8px">
+      <button class="btn btn-secondary btn-sm" onclick="closeAvatarModal()">ยกเลิก</button>
+      <button class="btn btn-primary btn-sm" onclick="saveProfileAvatarModal()">บันทึกรูปโปรไฟล์</button>
+    </div>
+  </div>
+</div>

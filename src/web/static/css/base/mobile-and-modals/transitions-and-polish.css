@@ -1,0 +1,709 @@
+/* Modular CSS part 04 of mobile-and-modals.css */
+
+/* === PRISMA v168: GLOBAL SMOOTH UI TRANSITIONS & MICRO-ANIMATIONS === */
+:root {
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes prismaFadeSlideUp {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes prismaPopIn {
+  from { opacity: 0; transform: translateY(6px) scale(0.945); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes prismaMenuSpring {
+  from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes prismaStageSwitch {
+  from { opacity: 0; transform: translateY(8px) scale(0.992); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes prismaCardReveal {
+  from { opacity: 0; transform: translateY(10px) scale(0.975); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Interactive controls: smooth color, elevation, and tactile spring press */
+.btn, .icon-btn, .icon-btn-xs, .nav-item, .session-item, .pill-subtle,
+.voice-stage-tab, .voice-present-pill, .voice-job-chip, .artifact-card,
+.activity-row, .card, .top-prof-av, .mbn-btn, .sm-nav-btn, .dock-pill, .dock-head-btn,
+.chip-btn, .msg-action-btn, .stage-tab, .theme-preset-card, .saved-model-card, .loop-card, .cfg-card {
+  transition: background-color 190ms var(--ease-silk),
+              border-color 190ms var(--ease-silk),
+              color 180ms ease,
+              transform 180ms var(--ease-spring),
+              box-shadow 220ms var(--ease-silk),
+              opacity 190ms ease !important;
+}
+
+.btn:active, .icon-btn:active, .icon-btn-xs:active, .voice-ctrl-btn:active,
+.voice-stage-tab:active, .voice-present-pill:active, .mbn-btn:active,
+.chip-btn:active, .msg-action-btn:active, .stage-tab:active, #sendBtn:active, #btnPolishPrompt:active {
+  transform: scale(0.94) !important;
+}
+
+/* Subtle hover lift for cards & action chips */
+.chip-btn:hover, .msg-action-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(99, 102, 241, 0.14);
+}
+.theme-preset-card:hover, .saved-model-card:hover, .loop-card:hover, .artifact-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+}
+
+/* Sidebar items gentle glide on hover */
+.session-item:hover, .nav-item:hover, .sm-nav-btn:hover {
+  transform: translateX(3px);
+}
+.session-item:active, .nav-item:active, .sm-nav-btn:active {
+  transform: translateX(1px) scale(0.985) !important;
+}
+
+/* Panes, chat messages, stage tabs & present cards */
+.voice-visual-panel.open {
+  animation: prismaFadeSlideUp 240ms var(--ease-silk);
+}
+.drawer-pane.active, .sm-pane.active, .stage-pane.active {
+  animation: prismaStageSwitch 240ms var(--ease-silk);
+}
+.msg, .dock-msg, .dock-win.open {
+  animation: prismaFadeSlideUp 220ms var(--ease-silk);
+}
+.present-card {
+  animation: prismaCardReveal 260ms var(--ease-silk);
+  transition: transform 220ms var(--ease-silk), box-shadow 220ms var(--ease-silk), border-color 200ms ease;
+}
+
+/* Popovers & dropdown menus */
+.prisma-modal-backdrop, .cmd-palette-overlay, .more-menu-pop, .sm-overlay {
+  transition: opacity 220ms var(--ease-silk), transform 220ms var(--ease-silk), visibility 220ms, backdrop-filter 220ms ease;
+}
+.prisma-modal-backdrop.open .prisma-modal-card,
+.cmd-palette-overlay.open .cmd-palette-box,
+.more-menu-pop.open {
+  animation: prismaPopIn 220ms var(--ease-spring);
+}
+.noti-popover.open, .running-noti-pop.open, .top-prof-menu.open,
+.voice-new-menu.open, .sm-search-results.open {
+  animation: prismaMenuSpring 210ms var(--ease-spring);
+}
+
+/* Composer buttons & floating scroll-down button */
+#sendBtn, #btnPolishPrompt, #btnChatScrollDown {
+  transition: transform 180ms var(--ease-spring), opacity 180ms ease, color 180ms ease, filter 180ms ease !important;
+}
+#sendBtn:hover, #btnPolishPrompt:hover {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 6px rgba(99, 102, 241, 0.35));
+}
+
+/* Smooth spring switch knobs */
+.prisma-switch-knob, .sm-toggle-slider::before, .switch-knob {
+  transition: transform 220ms var(--ease-spring), background-color 180ms ease !important;
+}
+
+/* Layout panels */
+.sidebar, .left-stage-pane, .prisma-chat-pane, .inspector-drawer {
+  transition: width 260ms var(--ease-silk),
+              transform 260ms var(--ease-silk),
+              opacity 220ms ease;
+}
+
+/* Accessibility: respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* === PRISMA v168: CLEAN NATURAL COLOR ACCENTS & LIGHT-MODE CONTRAST POLISH === */
+.btn-primary {
+  background: var(--accent) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.20) !important;
+}
+.btn-primary:hover {
+  filter: brightness(1.07);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.26) !important;
+}
+.composer-shell:focus-within {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.14) !important;
+}
+.nav-item.active, .sm-nav-btn.active {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border-color: rgba(99, 102, 241, 0.20) !important;
+}
+.nav-item.active i, .sm-nav-btn.active i, .mbn-btn.active i {
+  color: var(--accent);
+}
+[data-theme="light"] .map3d-fab-controls .icon-btn-xs,
+[data-theme="light"] #map3dTopHud .btn-ghost {
+  color: #0f172a !important;
+}
+[data-theme="light"] .prisma-map-hint {
+  background: rgba(255, 255, 255, 0.90) !important;
+  color: #475569 !important;
+  border-color: rgba(15, 23, 42, 0.10) !important;
+}
+[data-theme="light"] .voice-job-chip.running { color: #0369a1 !important; background: rgba(224, 242, 254, 0.85) !important; }
+[data-theme="light"] .voice-job-chip.awaiting_approval { color: #b45309 !important; background: rgba(254, 243, 199, 0.85) !important; }
+[data-theme="light"] .voice-job-chip.error { color: #dc2626 !important; background: rgba(254, 226, 226, 0.85) !important; }
+[data-theme="light"] .msg.user .msg-card {
+  background: rgba(79, 70, 229, 0.06) !important;
+  border-color: rgba(79, 70, 229, 0.14) !important;
+}
+
+/* === PRISMA v1.0.0-alpha: FULL-APP TRANSITION & MICRO-ANIMATION COVERAGE === */
+@keyframes prismaToastIn {
+  from { opacity: 0; transform: translateY(-10px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes prismaVoiceOpen {
+  from { opacity: 0; transform: scale(0.965); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Custom PrismaSelect arrow rotation & option hover glide */
+.ps-arrow, .ps-btn i.ri-arrow-down-s-line {
+  transition: transform 200ms var(--ease-spring) !important;
+}
+.ps-wrap.open .ps-arrow, .ps-wrap.open .ps-btn i.ri-arrow-down-s-line {
+  transform: rotate(180deg);
+}
+.ps-opt {
+  transition: background-color 150ms ease, color 150ms ease, padding-left 160ms var(--ease-silk) !important;
+}
+.ps-opt:hover {
+  padding-left: 14px;
+}
+
+/* Smooth focus transitions on all inputs, textareas, and accordions */
+input, textarea, select, .ps-btn {
+  transition: border-color 180ms var(--ease-silk), box-shadow 200ms var(--ease-silk), background-color 180ms ease !important;
+}
+details[open] > *:not(summary) {
+  animation: prismaFadeSlideUp 200ms var(--ease-silk);
+}
+details > summary {
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+/* Cards, Skills, Cron, Bots, Attachments, Images & Code Blocks */
+.cfg-card, .bot-card, .cron-card, .skill-card, .att-chip, .msg-thumb, .live-exec-bar.show {
+  transition: transform 200ms var(--ease-spring), box-shadow 220ms var(--ease-silk), border-color 200ms ease, background-color 180ms ease !important;
+}
+.cfg-card:hover, .bot-card:hover, .cron-card:hover, .skill-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+}
+.msg-thumb:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+}
+.att-chip, .voice-job-chip, .sess-kebab-menu.open {
+  animation: prismaPopIn 180ms var(--ease-spring);
+}
+
+/* Voice Overlay, Toasts, Live Exec Bar & Modals */
+.voice-overlay.open, #voiceOverlay.open {
+  animation: prismaVoiceOpen 240ms var(--ease-silk);
+}
+.live-exec-bar.show {
+  animation: prismaFadeSlideUp 220ms var(--ease-silk);
+}
+.toast, .toast-pill {
+  animation: prismaToastIn 220ms var(--ease-spring);
+}
+#globalSearchModalOverlay.open .prisma-modal-card,
+#themeModalOverlay.open .prisma-modal-card,
+#polishModalOverlay.open .prisma-modal-card,
+#roomPromptModalOverlay.open .prisma-modal-card {
+  animation: prismaPopIn 220ms var(--ease-spring);
+}
+
+/* Sidebar Kebab button smooth fade-in */
+.session-item .sess-kebab-btn {
+  transition: opacity 160ms ease, transform 160ms var(--ease-spring), background-color 160ms ease !important;
+}
+.session-item:hover .sess-kebab-btn {
+  opacity: 1;
+}
+/* === PRISMA v1.0.0-alpha: 10 PURE-SVG WIREFRAME PRISM LOADERS === */
+.prisma-eq.is-svg, .sess-eq.is-svg {
+  width: 22px;
+  height: 22px;
+  perspective: 110px;
+}
+.sess-eq.is-svg {
+  width: 15px;
+  height: 15px;
+}
+.prisma-eq.is-svg::before, .prisma-eq.is-svg::after,
+.sess-eq.is-svg::before, .sess-eq.is-svg::after {
+  display: none !important;
+  content: none !important;
+}
+.prisma-svg-loader {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 1px 5px rgba(99, 102, 241, 0.35));
+}
+
+/* Loader Picker Grid inside Theme Modal */
+.prisma-loader-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 8px;
+}
+.prisma-loader-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-2, rgba(255,255,255,0.03));
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 190ms var(--ease-spring), border-color 180ms ease, box-shadow 200ms ease, background-color 180ms ease !important;
+}
+.prisma-loader-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.16);
+}
+.prisma-loader-card.active {
+  border-color: var(--accent);
+  background: var(--accent-soft, rgba(99, 102, 241, 0.12));
+  box-shadow: 0 0 0 2px var(--accent-soft, rgba(99, 102, 241, 0.22));
+}
+.prisma-loader-preview {
+  width: 100%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.35);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+[data-theme="light"] .prisma-loader-preview {
+  background: rgba(241, 245, 249, 0.9);
+}
+
+/* SVG Prism Keyframes (10 Styles) */
+@keyframes plFloatY {
+  0%, 100% { transform: translateY(1.6px); }
+  50% { transform: translateY(-2px); }
+}
+@keyframes plDashFlow {
+  to { stroke-dashoffset: -68; }
+}
+@keyframes plDashFlowRev {
+  to { stroke-dashoffset: 45; }
+}
+@keyframes plSpinBounce3D {
+  0%   { transform: translateY(1.8px) rotateY(0deg) rotateZ(-4deg) scale(0.92); }
+  38%  { transform: translateY(-2.8px) rotateY(155deg) rotateZ(6deg) scale(1.08); }
+  70%  { transform: translateY(0.8px) rotateY(285deg) rotateZ(-3deg) scale(0.96); }
+  100% { transform: translateY(1.8px) rotateY(360deg) rotateZ(-4deg) scale(0.92); }
+}
+@keyframes plRingSpin {
+  to { transform: rotate(360deg); }
+}
+@keyframes plCoreSpin {
+  0%   { transform: rotateY(0deg) scale(0.94); }
+  50%  { transform: rotateY(180deg) scale(1.05); }
+  100% { transform: rotateY(360deg) scale(0.94); }
+}
+@keyframes plShatterWrap {
+  0%, 100% { transform: translateY(1.5px); }
+  45%      { transform: translateY(-2.2px); }
+}
+@keyframes plShardTop {
+  0%, 18%, 82%, 100% { transform: translate(0, 0); }
+  48% { transform: translate(0, -2.5px) scale(1.04); }
+}
+@keyframes plShardLeft {
+  0%, 18%, 82%, 100% { transform: translate(0, 0); }
+  48% { transform: translate(-2.3px, 1.4px) rotate(-5deg); }
+}
+@keyframes plShardRight {
+  0%, 18%, 82%, 100% { transform: translate(0, 0); }
+  48% { transform: translate(2.3px, 1.4px) rotate(5deg); }
+}
+@keyframes plLaserDraw {
+  0%   { stroke-dashoffset: 90; }
+  100% { stroke-dashoffset: -90; }
+}
+@keyframes plOrbitCW {
+  to { transform: rotate(360deg); }
+}
+@keyframes plOrbitCCW {
+  0%   { transform: rotate(0deg) scale(0.92); }
+  50%  { transform: rotate(-180deg) scale(1.08); }
+  100% { transform: rotate(-360deg) scale(0.92); }
+}
+@keyframes plRayPulse {
+  0%, 100% { opacity: 0.35; stroke-dasharray: 4 10; stroke-dashoffset: 0; }
+  50%      { opacity: 1; stroke-dasharray: 9 4; stroke-dashoffset: -10; }
+}
+@keyframes plGyroA {
+  0%   { transform: rotate(28deg) rotateX(62deg) rotateZ(0deg); }
+  100% { transform: rotate(28deg) rotateX(62deg) rotateZ(360deg); }
+}
+@keyframes plGyroB {
+  0%   { transform: rotate(-32deg) rotateY(58deg) rotateZ(360deg); }
+  100% { transform: rotate(-32deg) rotateY(58deg) rotateZ(0deg); }
+}
+@keyframes plGlitchC {
+  0%, 72%, 100% { transform: translate(0, 0); opacity: 0.35; }
+  76% { transform: translate(-1.8px, -0.8px); opacity: 0.9; }
+  84% { transform: translate(1.4px, 0.6px); opacity: 0.85; }
+}
+@keyframes plGlitchM {
+  0%, 72%, 100% { transform: translate(0, 0); opacity: 0.35; }
+  78% { transform: translate(1.8px, 0.8px); opacity: 0.9; }
+  86% { transform: translate(-1.4px, -0.6px); opacity: 0.85; }
+}
+@keyframes plHoloRing {
+  0%   { transform: scale(0.75); opacity: 0.85; }
+  70%  { transform: scale(1.18); opacity: 0.15; }
+  100% { transform: scale(0.75); opacity: 0.85; }
+}
+@keyframes plHoloBody {
+  0%, 100% { transform: translateY(1px) rotateY(0deg); }
+  50%      { transform: translateY(-2.4px) rotateY(180deg); }
+}
+
+.prisma-svg-loader .pl-float          { transform-origin: 12px 12px; animation: plFloatY 1.5s var(--ease-silk) infinite; }
+.prisma-svg-loader .pl-dash-flow      { animation: plDashFlow 1.55s linear infinite; }
+.prisma-svg-loader .pl-dash-flow-rev  { animation: plDashFlowRev 1.25s linear infinite; }
+.prisma-svg-loader .pl-spin-bounce    { transform-origin: 12px 12px; animation: plSpinBounce3D 1.5s var(--ease-spring) infinite; }
+.prisma-svg-loader .pl-ring-spin      { transform-origin: 12px 12px; animation: plRingSpin 1.6s linear infinite; }
+.prisma-svg-loader .pl-core-spin      { transform-origin: 12px 12px; animation: plCoreSpin 1.8s var(--ease-silk) infinite; }
+.prisma-svg-loader .pl-shatter-wrap   { transform-origin: 12px 12px; animation: plShatterWrap 1.65s var(--ease-silk) infinite; }
+.prisma-svg-loader .pl-shard-top      { transform-origin: 12px 7px; animation: plShardTop 1.65s var(--ease-spring) infinite; }
+.prisma-svg-loader .pl-shard-left     { transform-origin: 8px 14px; animation: plShardLeft 1.65s var(--ease-spring) infinite; }
+.prisma-svg-loader .pl-shard-right    { transform-origin: 16px 14px; animation: plShardRight 1.65s var(--ease-spring) infinite; }
+.prisma-svg-loader .pl-laser-path     { animation: plLaserDraw 1.5s linear infinite; }
+.prisma-svg-loader .pl-orbit-cw       { transform-origin: 12px 12px; animation: plOrbitCW 2.4s linear infinite; }
+.prisma-svg-loader .pl-orbit-ccw      { transform-origin: 12px 12px; animation: plOrbitCCW 1.8s linear infinite; }
+.prisma-svg-loader .pl-beam-in        { animation: plRayPulse 1.3s linear infinite; }
+.prisma-svg-loader .pl-ray-1          { animation: plRayPulse 1.3s linear infinite 0.1s; }
+.prisma-svg-loader .pl-ray-2          { animation: plRayPulse 1.3s linear infinite 0.25s; }
+.prisma-svg-loader .pl-ray-3          { animation: plRayPulse 1.3s linear infinite 0.4s; }
+.prisma-svg-loader .pl-gyro-a         { transform-origin: 12px 12px; animation: plGyroA 1.7s linear infinite; }
+.prisma-svg-loader .pl-gyro-b         { transform-origin: 12px 12px; animation: plGyroB 1.7s linear infinite; }
+.prisma-svg-loader .pl-glitch-c       { transform-origin: 12px 12px; animation: plGlitchC 1.4s steps(2, end) infinite; }
+.prisma-svg-loader .pl-glitch-m       { transform-origin: 12px 12px; animation: plGlitchM 1.4s steps(2, end) infinite; }
+.prisma-svg-loader .pl-holo-ring      { transform-origin: 12px 19.5px; animation: plHoloRing 1.6s var(--ease-silk) infinite; }
+.prisma-svg-loader .pl-holo-body      { transform-origin: 12px 10px; animation: plHoloBody 1.6s var(--ease-silk) infinite; }
+
+/* === PRISMA v1.0.0-alpha: BOT TOOL CALLS, COLLAPSE/EXPAND & DEEP UI TRANSITIONS === */
+@keyframes prismaStepSlideIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes prismaStepDotPulse {
+  0%, 100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55); }
+  50%      { transform: scale(1.15); box-shadow: 0 0 0 5px rgba(56, 189, 248, 0); }
+}
+@keyframes prismaCheckPop {
+  0%   { transform: scale(0.4); opacity: 0; }
+  70%  { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes prismaRunningGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(129, 140, 248, 0.25); }
+  50%      { box-shadow: 0 0 12px 2px rgba(129, 140, 248, 0.35); }
+}
+
+/* Bot Thinking & Live Tool-Call Feed */
+.prisma-think-card {
+  animation: prismaCardReveal 240ms var(--ease-silk);
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms var(--ease-silk);
+}
+.prisma-step-item {
+  animation: prismaStepSlideIn 200ms var(--ease-silk) both;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease-silk);
+}
+.prisma-step-dot {
+  animation: prismaStepDotPulse 1.3s linear infinite;
+}
+.prisma-step-ok {
+  animation: prismaCheckPop 260ms var(--ease-spring);
+}
+
+/* Live Execution Bar & Approval Card Expand / Collapse */
+.live-exec-bar {
+  transition: max-height 260ms var(--ease-silk), opacity 220ms ease, transform 220ms var(--ease-silk), border-color 200ms ease, box-shadow 220ms ease !important;
+}
+#execExpandBody {
+  animation: prismaFadeSlideUp 200ms var(--ease-silk);
+  transform-origin: top center;
+}
+#execApprovalBox, .prisma-approval-card {
+  animation: prismaPopIn 240ms var(--ease-spring);
+}
+.running-noti-wrap.has-jobs .running-noti-btn {
+  animation: prismaRunningGlow 2.2s linear infinite;
+}
+
+/* Sidebar, Stage & File Inspector Collapse / Expand Smoothness */
+.sidebar, .sidebar .sb-brand-text, .sidebar .sb-footer, .sidebar .nav-item span,
+.left-stage-pane, .stage-pane, #stagePanel, .present-panel, .prisma-file-inspector {
+  transition: width 260ms var(--ease-silk),
+              min-width 260ms var(--ease-silk),
+              max-width 260ms var(--ease-silk),
+              flex-basis 260ms var(--ease-silk),
+              padding 240ms var(--ease-silk),
+              transform 260ms var(--ease-silk),
+              opacity 210ms ease !important;
+}
+.prisma-file-inspector.open {
+  animation: prismaFadeSlideUp 220ms var(--ease-silk);
+}
+
+/* Chat Messages, Action Bars, Quick Chips & Code Blocks */
+.msg-row {
+  animation: prismaFadeSlideUp 210ms var(--ease-silk);
+}
+.msg-card .msg-actions, .msg-bubble .msg-actions {
+  transition: opacity 180ms ease, transform 180ms var(--ease-silk) !important;
+}
+.msg-row:hover .msg-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+.suggest-chip, .quick-reply-btn, .msg-chip {
+  animation: prismaPopIn 200ms var(--ease-spring) backwards;
+  transition: transform 180ms var(--ease-spring), border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease !important;
+}
+.suggest-chip:hover, .quick-reply-btn:hover, .msg-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.16);
+}
+.code-block-wrap, pre, .md-table-wrap {
+  animation: prismaFadeSlideUp 220ms var(--ease-silk);
+}
+
+/* Floating Scroll-Down Button Pop-In / Hover */
+#btnChatScrollDown.chat-scroll-down-btn {
+  transition: opacity 200ms var(--ease-silk), transform 220ms var(--ease-spring), visibility 200ms, box-shadow 200ms ease, background-color 180ms ease !important;
+}
+#btnChatScrollDown.chat-scroll-down-btn:hover {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.28);
+}
+
+/* Composer & Attachments Bar */
+.composer-shell, .att-bar {
+  transition: border-color 190ms var(--ease-silk), box-shadow 200ms var(--ease-silk), padding 200ms var(--ease-silk), min-height 200ms var(--ease-silk) !important;
+}
+/* === PRISMA v1.0.0-alpha: UNIVERSAL WINDOW, INSPECTOR DRAWER & CONTROL TRANSITIONS === */
+@keyframes prismaWindowSwitch {
+  from { opacity: 0; transform: translateY(8px) scale(0.992); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes prismaDrawerPaneIn {
+  from { opacity: 0; transform: translateX(10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes prismaStageReveal {
+  from { opacity: 0; transform: translateX(-14px) scale(0.988); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* Main window/tab switching (.tab.active covers #tab-chat, #tab-skills, etc.) */
+.tab.active {
+  animation: prismaWindowSwitch 240ms var(--ease-silk) both;
+}
+
+/* Right Inspector Drawer (Queue, Checkpoints, Memory, Diff & Events) */
+.right-drawer {
+  transition: width 260ms var(--ease-silk),
+              min-width 260ms var(--ease-silk),
+              opacity 220ms ease,
+              transform 260ms var(--ease-silk),
+              border-left-width 220ms ease !important;
+}
+.right-drawer:not(.open) {
+  opacity: 0;
+  transform: translateX(16px);
+  pointer-events: none;
+}
+.right-drawer.open {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+.drawer-tab {
+  transition: background-color 180ms var(--ease-silk),
+              color 180ms ease,
+              transform 160ms var(--ease-spring),
+              box-shadow 180ms ease !important;
+}
+.drawer-tab:hover {
+  transform: translateY(-1px);
+}
+.drawer-tab:active {
+  transform: scale(0.95) !important;
+}
+.drawer-body.active {
+  animation: prismaDrawerPaneIn 220ms var(--ease-silk) both;
+}
+
+/* Stage / 3D Map / Present Split Panel */
+.prisma-split-wrap:not(.map-closed) .prisma-map-pane {
+  animation: prismaStageReveal 260ms var(--ease-silk) both;
+}
+.prisma-chat-pane {
+  transition: flex 260ms var(--ease-silk), width 260ms var(--ease-silk), opacity 220ms ease !important;
+}
+
+/* Topbar, Notify Popover, More Menu Tiles & Nav Work Collapse */
+.tb-pill-btn, .pop-tile, .prisma-noti-btn, .prisma-noti-item, .running-noti-btn, .top-prof-btn {
+  transition: background-color 180ms var(--ease-silk),
+              border-color 180ms var(--ease-silk),
+              color 180ms ease,
+              transform 170ms var(--ease-spring),
+              box-shadow 200ms var(--ease-silk) !important;
+}
+.tb-pill-btn:active, .pop-tile:active, .prisma-noti-btn:active, .running-noti-btn:active, .top-prof-btn:active {
+  transform: scale(0.95) !important;
+}
+.pop-tile:hover, .prisma-noti-item:hover {
+  transform: translateY(-1px);
+}
+.prisma-noti-pop.open {
+  animation: prismaMenuSpring 210ms var(--ease-spring) both;
+}
+.nav-work-toggle i {
+  transition: transform 220ms var(--ease-spring) !important;
+}
+.nav:not(.nav-work-collapsed) .nav-work-extra {
+  animation: prismaFadeSlideUp 200ms var(--ease-silk);
+}
+
+/* Modal & Dialog Backdrops (Theme Modal, Command Palette, Confirm/Alert, Lightbox) */
+.cmd-palette-overlay.open,
+.prisma-dlg-overlay.open,
+.prisma-modal-backdrop.open,
+.modal.open {
+  animation: smFadeIn 190ms var(--ease-silk) both;
+}
+.prisma-dlg-overlay.open .prisma-dlg-card,
+.modal.open .modal-content {
+  animation: prismaPopIn 220ms var(--ease-spring) both;
+}
+
+/* Checkboxes, Queue/Checkpoint items & Badges */
+input[type="checkbox"], input[type="radio"] {
+  transition: transform 160ms var(--ease-spring), filter 160ms ease !important;
+}
+input[type="checkbox"]:active, input[type="radio"]:active {
+  transform: scale(0.88);
+}
+.queue-item, .ckpt-item, .ckpt-card, .diff-card, .mem-tier {
+  animation: prismaFadeSlideUp 200ms var(--ease-silk) both;
+  transition: transform 180ms var(--ease-spring), border-color 180ms ease, background-color 180ms ease !important;
+}
+.queue-item:hover, .ckpt-item:hover, .ckpt-card:hover {
+  transform: translateY(-1px);
+}
+/* === PRISMA v1.0.0-alpha: AUTO-MARQUEE OVERFLOW TEXT & CENTERED MODALS === */
+#prismaThemeModal {
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 16px !important;
+}
+#prismaThemeModal .cmd-palette-box {
+  margin: auto !important;
+}
+
+@keyframes prismaMarqueeGlide {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.prisma-mq-overflow {
+  overflow: hidden !important;
+  text-overflow: clip !important;
+}
+.prisma-mq-track {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+}
+.prisma-mq-sep {
+  opacity: 0.48;
+  font-size: 0.85em;
+}
+
+.ps-opt.prisma-mq-overflow:hover .prisma-mq-track,
+.ps-opt:hover .prisma-mq-overflow .prisma-mq-track,
+.ps-opt.selected .prisma-mq-overflow .prisma-mq-track,
+.ps-btn:hover .prisma-mq-overflow .prisma-mq-track,
+.session-item:hover .prisma-mq-overflow .prisma-mq-track,
+.session-item.active .prisma-mq-overflow .prisma-mq-track,
+.topbar-sess-pill .prisma-mq-overflow .prisma-mq-track,
+.pt-tooltip.prisma-mq-overflow .prisma-mq-track,
+button:hover .prisma-mq-overflow .prisma-mq-track,
+button:hover.prisma-mq-overflow .prisma-mq-track,
+a:hover .prisma-mq-overflow .prisma-mq-track,
+.drawer-tab:hover .prisma-mq-track,
+.stage-tab:hover .prisma-mq-track,
+.nav-item:hover .prisma-mq-overflow .prisma-mq-track,
+.pop-tile:hover .prisma-mq-overflow .prisma-mq-track {
+  animation: prismaMarqueeGlide var(--mq-dur, 4s) linear infinite;
+}
+/* === PRISMA v1.0.0-alpha: CONTINUOUS MARQUEE LOOP, PIN FONT ICON & AI ROOM TAGS === */
+.session-title-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  display: inline-block;
+}
+.room-pin-ico {
+  color: var(--amber, #f59e0b);
+  font-size: 12.5px;
+  flex-shrink: 0;
+}
+.mini-tag.ai-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: rgba(168, 85, 247, 0.14);
+  color: #c084fc;
+  border: 1px solid rgba(168, 85, 247, 0.28);
+  font-weight: 600;
+}
+[data-theme="light"] .mini-tag.ai-tag {
+  background: rgba(147, 51, 234, 0.10);
+  color: #7e22ce;
+  border-color: rgba(147, 51, 234, 0.24);
+}
+
+/* Continuous infinite loop for truncated titles, dropdowns, pills & tooltips */
+.session-title-text.prisma-mq-overflow .prisma-mq-track,
+.ps-opt.prisma-mq-overflow .prisma-mq-track,
+.ps-btn .prisma-mq-overflow .prisma-mq-track,
+.topbar-sess-pill .prisma-mq-overflow .prisma-mq-track,
+.pt-tooltip.prisma-mq-overflow .prisma-mq-track {
+  animation: prismaMarqueeGlide var(--mq-dur, 4.8s) linear infinite !important;
+}

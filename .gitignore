@@ -1,0 +1,32 @@
+# Prisma (my-coding-agent) standard .gitignore
+# Secrets, user memory & runtime state
+config.yaml
+.env
+.env.*
+workspace_memory/
+profiles/*
+!profiles/prisma.md
+!profiles/_internal/
+
+# Python artifacts & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Frontend / Node / IDE / OS
+node_modules/
+frontend/dist/
+.DS_Store
+Thumbs.db
+*.log
+*.sqlite
+*.sqlite3
+*.db
+_user_snapshot/

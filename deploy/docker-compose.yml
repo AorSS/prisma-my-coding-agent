@@ -1,0 +1,22 @@
+services:
+  prisma:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: prisma-agent
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    env_file:
+      - ../.env
+    volumes:
+      - ../config.yaml:/app/config.yaml
+      - ../workspace_memory:/app/workspace_memory
+      - ../profiles:/app/profiles
+      - ../skills:/app/skills
+      - ../plugins:/app/plugins
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

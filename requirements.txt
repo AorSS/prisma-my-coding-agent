@@ -1,0 +1,6 @@
+# Prisma (prisma-my-coding-agent-opensource) Core Dependencies
+# Pure-Python / universal-wheel packages: installs out of the box on Windows, macOS, and Linux without Rust or C++ compilers.
+httpx>=0.27.0
+pyyaml>=6.0.1
+rich>=13.7.0
+textual>=0.70.0

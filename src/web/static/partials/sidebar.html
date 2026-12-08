@@ -1,0 +1,110 @@
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-top">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 19 2 19"/><line x1="12" y1="2" x2="12" y2="19"/><line x1="12" y1="11" x2="22" y2="19"/><line x1="12" y1="11" x2="2" y2="19"/></svg>
+        </div>
+        <span>Prisma</span>
+      </div>
+      <div class="row" style="gap:4px;flex-wrap:nowrap">
+        <span class="ver-pill">v1.0.0-alpha</span>
+        <button class="icon-btn-xs" id="sbCollapseBtn" onclick="toggleSidebarCollapse()" title="ย่อ/ขยายแถบเมนูด้านซ้าย">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="sb-new-wrap">
+      <input id="newSessTitle" type="text" placeholder="ชื่อแชทใหม่ (ไม่บังคับ)..." />
+      <button class="btn btn-primary btn-sm" onclick="createSession()" title="สร้างแชทใหม่">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span class="btn-label">ใหม่</span>
+      </button>
+    </div>
+
+    <nav id="navWork" class="nav" style="margin-top:4px">
+      <div class="nav-chat-row">
+        <button id="navBtnChat" class="active" title="แชท AI" onclick="switchTab('chat', this)">
+          <i class="ri-chat-3-line"></i>
+          <span class="nav-label">แชท AI</span>
+        </button>
+        <button id="navWorkToggleBtn" type="button" class="nav-work-toggle" title="ย่อ/ขยายเมนูย่อย (แผนงาน & สกิล)" onclick="toggleNavWorkCollapse(event)">
+          <i class="ri-arrow-down-s-line"></i>
+        </button>
+      </div>
+      <div id="navWorkExtra" class="nav-work-extra">
+        <button title="แผนงาน & Todo" onclick="switchTab('plan', this)">
+          <i class="ri-task-line"></i>
+          <span class="nav-label">แผนงาน & Todo</span>
+        </button>
+        <button title="สกิล (Skills)" onclick="switchTab('skills', this)">
+          <i class="ri-sparkling-line"></i>
+          <span class="nav-label">สกิล (Skills)</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Sessions List -->
+    <div class="sb-sessions">
+      <div id="sbSessHead" class="sb-sess-head">
+        <span class="sb-sess-title-lbl">ประวัติแชท (<span id="sessCount">0</span>)</span>
+        <div class="sb-inline-search">
+          <input id="sessSearch" type="search" placeholder="ค้นหาแชท (พิมพ์ผิดได้)..." oninput="filterSessions()" onkeydown="if(event.key==='Escape') toggleSessSearch(false)" />
+          <button type="button" class="icon-btn-xs" title="ปิดค้นหา" onclick="toggleSessSearch(false)" style="width:26px;height:26px;flex-shrink:0"><i class="ri-close-line"></i></button>
+        </div>
+        <div class="row" style="gap:4px;flex-shrink:0">
+          <button id="btnSessSearchToggle" class="icon-btn-xs" title="ค้นหาประวัติแชท" onclick="toggleSessSearch(true)">
+            <i class="ri-search-line" style="font-size:13.5px"></i>
+          </button>
+          <button class="icon-btn-xs" title="ตัวกรอง" onclick="toggleSessFilters(event)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="sessFiltersBox" class="sess-filters-box">
+        <select id="sessFilterProfile" onchange="filterSessions()"><option value="">ทุกโปรไฟล์</option></select>
+        <select id="sessFilterChannel" onchange="filterSessions()">
+          <option value="">ทุกช่องทาง</option>
+          <option value="web">Web</option>
+          <option value="web_voice">Web Voice</option>
+          <option value="mobile">Mobile</option>
+          <option value="mobile_voice">Mobile Voice</option>
+          <option value="background">AI / Background</option>
+          <option value="cron">Cron / Auto</option>
+          <option value="telegram">Telegram</option>
+          <option value="line">LINE</option>
+          <option value="facebook">Facebook</option>
+          <option value="tui">TUI</option>
+        </select>
+      </div>
+      <div id="sessionList" class="session-list"></div>
+    </div>
+
+    <!-- Compact Footer: Pinned Settings Gear + Resource Meter -->
+    <div class="sb-footer">
+      <button id="btnOpenSettingsModal" class="sb-settings-btn" onclick="openSettingsModal()" title="ตั้งค่าระบบทั้งหมด">
+        <i class="ri-settings-3-line"></i>
+        <span class="nav-label">ตั้งค่า</span>
+      </button>
+      <div class="sb-foot-row">
+        <span id="wsPath" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500">workspace</span>
+        <div class="row" style="gap:4px">
+          <button id="btnSbCleanupRam" class="icon-btn-xs" title="บีบอัด Token & ล้าง RAM" onclick="cleanupRam()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          </button>
+          <button class="icon-btn-xs" title="คำสั่งด่วน (Ctrl+K / Cmd+K)" onclick="openCmdPalette()" style="width:auto;padding:0 8px;font-size:11px;font-weight:600;gap:4px">⌘K</button>
+          <button id="btnSbThemePicker" class="icon-btn-xs" title="เลือกธีมสี (Themes)" onclick="openThemeModal()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="sb-foot-detail"><div class="token-bar"><div id="tokenFill" class="token-fill"></div></div>
+      <div class="sb-foot-row" style="font-size:10.6px;color:var(--text-3)">
+        <span id="tokenText">0k / 24k</span>
+        <span id="ramText">RAM 0 MB</span>
+      </div>
+      <div id="compressStatsBadge" style="font-size:10.4px;color:var(--text-3)">Auto-Compress @ 70%</div></div>
+    </div>
+  </aside>
+

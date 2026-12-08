@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Start Prisma AI
+Comment=1-Click Smart Launcher & Auto-Installer for Prisma AI Control Center
+Exec=bash -c 'cd "$(dirname "%k")" && ./start_mac_linux.sh; echo ""; read -r -p "Press Enter to close..."'
+Icon=utilities-terminal
+Terminal=true
+Categories=Development;Utility;

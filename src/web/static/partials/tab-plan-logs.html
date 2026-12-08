@@ -1,0 +1,57 @@
+      <!-- TAB 2: PLAN & TODO -->
+      <section id="tab-plan" class="tab">
+        <div class="page-scroll">
+          <h2 class="page-title">แผนงาน & Todo Loop</h2>
+          <p class="page-sub">วางแผนโปรเจกต์เป็นขั้นเป็นตอนและสั่งรัน Auto-Loop แบบลำดับหรือแบบขนาน (Parallel DAG)</p>
+          <div class="card">
+            <div class="row">
+              <input id="planGoal" type="text" style="flex:1" placeholder="ระบุเป้าหมายโปรเจกต์ที่ต้องการวางแผน..." />
+              <button class="btn btn-primary" onclick="runPlan()">สร้างแผนงาน</button>
+              <button class="btn btn-success" onclick="runTodoLoop(false)">รัน Auto-Loop</button>
+              <button class="btn btn-secondary" onclick="runTodoLoop(true)">รันแบบขนาน</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">รายการงาน (Todo)</h3>
+              <span id="todoProgress" class="badge">0/0</span>
+            </div>
+            <div id="todoTable"></div>
+          </div>
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:10px">Roadmap</h3>
+            <pre id="roadmapPre" class="log-box"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SYSTEM LOGS -->
+      <section id="tab-logs" class="tab">
+        <div class="page-scroll">
+          <div class="row" style="justify-content:space-between;margin-bottom:14px">
+            <div>
+              <h2 class="page-title">บันทึกการทำงานของโปรแกรม (System Logs)</h2>
+              <p class="page-sub" style="margin-bottom:0">แยก Log การเรียกเครื่องมือ, Shell Execution และ QA ออกจากแชทหลักอย่างสะอาด</p>
+            </div>
+            <div class="row">
+              <input id="logSearchInput" type="text" placeholder="ค้นหาใน Log..." oninput="renderAuditTable()" style="width:200px" />
+              <button class="btn btn-secondary btn-sm" onclick="loadSystemLogs()">รีเฟรช Log</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:10px">Audit & Tool Events</h3>
+            <div id="sysAuditTable" style="max-height:280px;overflow:auto"></div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:10px">Execution Log (Shell)</h3>
+              <pre id="sysExecLogPre" class="log-box"></pre>
+            </div>
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:10px">Verification Log (QA)</h3>
+              <pre id="sysVerifyLogPre" class="log-box"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+

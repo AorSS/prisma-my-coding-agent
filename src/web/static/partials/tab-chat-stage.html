@@ -1,0 +1,198 @@
+      <!-- TAB 1: CHAT (PRISMA v55 DUAL-PANE 3D FILE MAP + CHAT) -->
+      <section id="tab-chat" class="tab active">
+        <div id="prismaSplitWrap" class="prisma-split-wrap map-closed">
+          <!-- LEFT PANE: INTERACTIVE 3D SPATIAL FILE MAP (hidden by default!) -->
+          <div id="prismaMapPane" class="prisma-map-pane">
+            <div class="prisma-map-head">
+              <div class="stage-head-left">
+                <button id="mobileStageBackBtn" type="button" onclick="togglePrisma3DMap(false)" title="กลับไปหน้าแชท" aria-label="กลับไปหน้าแชท"><i class="ri-arrow-left-s-line"></i></button>
+                <select id="stageModeSelect" class="stage-prof-filter" onchange="setLeftStageMode(this.value)" title="เลือกมุมมองบอร์ดงาน">
+                  <option value="map">3D Map</option>
+                  <option value="present">พรีเซนต์</option>
+                  <option value="model3d">3D Model</option>
+                  <option value="activity">กิจกรรม</option>
+                </select>
+                <select id="stageProfileFilter" class="stage-prof-filter" onchange="onStageProfileFilterChange(this.value)" title="กรองงานฝั่งซ้ายตามโปรไฟล์">
+                  <option value="">ทุกโปรไฟล์</option>
+                </select>
+                <label class="stage-auto-lbl" title="Auto: ตามงานใหม่ล่าสุดของ AI อัตโนมัติ">
+                  <input type="checkbox" id="stageAutoFollow" checked onchange="onStageAutoFollowChange(this.checked)" />
+                  <span>Auto</span>
+                </label>
+              </div>
+              <div class="stage-head-right">
+                <span id="prismaMapStats" class="badge enabled" style="font-size:10.5px">0 โฟลเดอร์</span>
+                <button class="icon-btn-xs" onclick="loadPrisma3DMapData(true)" title="รีเฟรช" style="width:28px;height:28px"><i class="ri-refresh-line"></i></button>
+                <button class="icon-btn-xs" onclick="togglePrisma3DMap(false)" title="พับเก็บบอร์ดงาน" style="width:28px;height:28px"><i class="ri-close-line"></i></button>
+              </div>
+            </div>
+            <div class="prisma-map-stage">
+              <canvas id="prisma3DCanvas"></canvas>
+              <!-- v168: Unified Non-Overlapping 3D Map Top HUD -->
+              <div id="map3dTopHud" style="position:absolute;top:8px;left:10px;right:10px;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;pointer-events:none">
+                <div style="display:flex;align-items:center;gap:5px;flex-wrap:nowrap;min-width:0;flex:1 1 auto;overflow-x:auto;scrollbar-width:none;pointer-events:auto">
+                  <div id="prismaMapBreadcrumb" style="display:none;align-items:center;gap:6px;padding:3px 8px;border-radius:99px;background:var(--bg-elev);border:1px solid var(--accent);box-shadow:var(--shadow-sm);flex-shrink:0">
+                    <button class="btn btn-primary btn-xs" onclick="exitPrismaFolderDrilldown()">←</button>
+                    <strong id="prismaMapCrumbLbl" style="font-size:11.5px;color:var(--text);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></strong>
+                  </div>
+                  <div id="map3DQuickFilters" style="display:flex;align-items:center;gap:5px;flex-wrap:nowrap">
+                    <button type="button" id="btn3DFilterAll" class="btn btn-primary btn-xs" onclick="setPrisma3DFilter('all')" style="height:28px;border-radius:99px;font-size:11px;white-space:nowrap">ทั้งหมด</button>
+                    <button type="button" id="btn3DFilterHot" class="btn btn-secondary btn-xs" onclick="setPrisma3DFilter('hot')" style="height:28px;border-radius:99px;font-size:11px;white-space:nowrap"><i class="ri-flashlight-line"></i> AI แตะ</button>
+                    <div id="map3DFolderChips" style="display:flex;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none"></div>
+                  </div>
+                </div>
+                <div id="map3dSearchWrap" class="map3d-search-wrap" style="pointer-events:auto">
+                  <button type="button" id="btnMap3DSearchToggle" class="map3d-search-toggle" onclick="toggleMap3DSearch(true)" title="ค้นหาไฟล์ / โฟลเดอร์"><i class="ri-search-line"></i></button>
+                  <div class="map3d-search-box">
+                    <input id="prisma3DSearchInput" type="search" placeholder="ค้นหาไฟล์..." oninput="onPrisma3DSearch(this.value)" onkeydown="if(event.key==='Escape') toggleMap3DSearch(false)" style="width:100%;height:30px!important;min-height:30px!important;border-radius:99px!important;padding:0 10px!important;font-size:12px!important;background:var(--bg-elev)!important;color:var(--text)!important;backdrop-filter:blur(12px);border:1px solid var(--border-strong)!important;box-shadow:0 4px 14px rgba(15,23,42,0.08)" />
+                    <button type="button" class="icon-btn-xs" onclick="toggleMap3DSearch(false)" title="ปิดค้นหา" style="width:26px;height:26px;flex-shrink:0"><i class="ri-close-line"></i></button>
+                  </div>
+                  <div id="prisma3DSearchResults" style="display:none;position:absolute;top:calc(100% + 4px);right:0;width:min(250px,80vw);max-height:190px;overflow-y:auto;border-radius:12px;background:var(--bg-elev);border:1px solid var(--border-strong);box-shadow:0 12px 30px rgba(0,0,0,0.35);padding:4px;z-index:20"></div>
+                </div>
+              </div>
+              <!-- v168: Floating Zoom / Auto-Spin / Reset Controls -->
+              <div class="map3d-fab-controls" style="position:absolute;right:12px;bottom:12px;z-index:4;display:flex;gap:5px;padding:4px;border-radius:99px;background:var(--bg-elev);color:var(--text);backdrop-filter:blur(12px);border:1px solid var(--border-strong);box-shadow:0 6px 20px rgba(15,23,42,0.12)">
+                <button class="icon-btn-xs" onclick="zoomPrisma3D(1.18)" title="ซูมเข้า (+)" style="width:28px;height:28px"><i class="ri-add-line"></i></button>
+                <button class="icon-btn-xs" onclick="zoomPrisma3D(0.84)" title="ซูมออก (-)" style="width:28px;height:28px"><i class="ri-subtract-line"></i></button>
+                <button id="btn3DSpinToggle" class="icon-btn-xs" onclick="togglePrisma3DSpin()" title="หยุด/เล่น การหมุนอัตโนมัติ" style="width:28px;height:28px"><i class="ri-pause-line"></i></button>
+                <button class="icon-btn-xs" onclick="resetPrisma3DView()" title="รีเซ็ตมุมกล้อง" style="width:28px;height:28px"><i class="ri-home-4-line"></i></button>
+              </div>
+              <div class="prisma-map-hint">1 นิ้ว/ลาก: หมุน 3D · 2 นิ้ว/ลูกกลิ้ง: ซูม · แตะโหนด: ดูโค้ด &amp; ถาม AI</div>
+              <!-- CLICK-TO-EXPAND FILE / LIVE DIFF INSPECTOR -->
+              <div id="prismaFileInspector" class="prisma-file-inspector">
+                <div class="prisma-insp-head">
+                  <div class="row" style="gap:8px;min-width:0">
+                    <button class="btn btn-secondary btn-xs prisma-icon-back-btn" onclick="closePrismaFileInspector()" title="กลับไป 3D Map" aria-label="กลับไป 3D Map"><i class="ri-arrow-left-s-line"></i></button>
+                    <strong id="prismaInspTitle" style="font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">file.py</strong>
+                    <span id="prismaInspBadge" class="badge running" style="display:none"></span>
+                  </div>
+                  <div class="row" style="gap:5px;flex-shrink:0">
+                    <button class="btn btn-primary btn-xs" onclick="askPrismaAboutInspectedFile()" title="ส่งไฟล์นี้ไปถาม AI ในแชท">ถาม AI</button>
+                    <button class="btn btn-secondary btn-xs" onclick="copyInspectedFilePath()" title="คัดลอก Path ไฟล์">คัดลอก</button>
+                  </div>
+                </div>
+                <div id="prismaInspBody" class="prisma-insp-body">กำลังโหลดไฟล์...</div>
+              </div>
+              <!-- STAGE MODE 2: PRESENTATION / ARTIFACTS BOARD -->
+              <div id="prismaPresentPane" class="stage-view-pane">
+                <div class="present-toolbar">
+                  <strong style="font-size:12.5px;display:inline-flex;align-items:center;gap:6px"><i class="ri-slideshow-3-line" style="color:var(--accent-2)"></i> บอร์ดพรีเซนต์ &amp; ข้อมูลสำคัญ</strong>
+                  <div class="row" style="gap:6px">
+                    <button class="btn btn-primary btn-xs" onclick="pinLatestReplyToStage()"><i class="ri-pushpin-line"></i> ส่งข้อความล่าสุดขึ้นบอร์ด</button>
+                    <button class="btn btn-secondary btn-xs" onclick="addCustomStageNote()">+ เพิ่มโน้ตพรีเซนต์</button>
+                  </div>
+                </div>
+                <div id="prismaPresentList" class="present-list"></div>
+              </div>
+              
+              <!-- STAGE MODE 3: INTERACTIVE 3D MODEL SHOWCASE (AI-CONTROLLABLE) -->
+              <div id="prismaModel3DPane" class="stage-view-pane">
+                <div class="present-toolbar model3d-toolbar-compact model3d-bar-single" style="padding:3px 8px!important;min-height:34px!important">
+                  <div class="row" style="gap:6px;align-items:center;min-width:0;flex:1 1 auto;flex-wrap:nowrap;overflow:hidden">
+                    <select id="model3dPresetSel" class="stage-prof-filter" style="height:26px!important;min-height:26px!important;font-size:11.5px!important;max-width:155px;min-width:0;flex:0 1 155px" onchange="setStage3DPreset(this.value)" title="เลือกโมเดลตัวอย่าง">
+                      <option value="kitchen">เคาน์เตอร์ครัว</option>
+                      <option value="room">ห้องทำงาน</option>
+                      <option value="house">บ้านโมเดิร์น</option>
+                      <option value="prism">Prism Crystal</option>
+                      <option value="cube">Cube</option>
+                    </select>
+                    <strong id="model3dTitle" style="display:none">Prisma Crystal</strong>
+                    <span id="model3dProfBadge" style="display:none">@prisma</span>
+                    <select id="model3dStyleSel" style="display:none" onchange="setStage3DStyle(this.value)">
+                      <option value="shaded">SketchUp Shaded</option>
+                      <option value="xray">X-Ray โปร่งแสง</option>
+                      <option value="wireframe">Wireframe เส้นโครง</option>
+                    </select>
+                  </div>
+                  <div class="model3d-more-wrap">
+                    <input type="file" id="model3dImportInput" accept=".json,application/json" style="display:none" onchange="importStage3DScene(this.files); this.value=''" />
+                    <button type="button" class="icon-btn-xs" onclick="resetModel3DView()" title="รีเซ็ตมุมกล้อง" style="width:28px;height:28px"><i class="ri-home-4-line"></i></button>
+                    <button type="button" id="btnModel3DMore" class="icon-btn-xs" onclick="toggleModel3DMoreMenu(event)" title="ตัวเลือกส่งออก / บันทึกโมเดล" style="width:28px;height:28px"><i class="ri-more-2-fill"></i></button>
+                    <div id="model3dMorePop" class="model3d-more-pop">
+                      <button type="button" class="btn btn-ghost btn-xs" onclick="toggleModel3DMoreMenu(null,false);exportStage3DScene()"><i class="ri-code-s-slash-line"></i> ดาวน์โหลด JSON</button>
+                      <button type="button" class="btn btn-ghost btn-xs" onclick="toggleModel3DMoreMenu(null,false);exportStage3DSnapshot()"><i class="ri-image-line"></i> บันทึกรูป PNG</button>
+                      <button type="button" class="btn btn-ghost btn-xs" onclick="toggleModel3DMoreMenu(null,false);saveStage3DToWorkspace()"><i class="ri-save-3-line"></i> บันทึกฉาก 3D</button>
+                      <button type="button" class="btn btn-ghost btn-xs" onclick="toggleModel3DMoreMenu(null,false);document.getElementById('model3dImportInput').click()"><i class="ri-upload-2-line"></i> นำเข้า JSON</button>
+                    </div>
+                  </div>
+                </div>
+                <div style="position:relative;flex:1;min-height:0;background:var(--bg);display:flex;flex-direction:column">
+                  <canvas id="prismaModel3DCanvas" style="display:none"></canvas>
+                  <iframe id="prismaModel3DStudioFrame" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms allow-modals" style="width:100%;height:100%;flex:1 1 0;min-height:0;border:none;display:block;background:transparent"></iframe>
+                  <div id="model3dNotes" class="prisma-map-hint" style="display:none">ลากหมุนโมเดล 3 มิติได้อิสระ · AI สามารถสร้าง/อัปเดตโมเดลผ่าน edit_3d_scene</div>
+                </div>
+              </div>
+              <!-- STAGE MODE 4: LIVE ACTIVITY FEED -->
+              <div id="prismaActivityPane" class="stage-view-pane">
+                <div class="present-toolbar">
+                  <strong style="font-size:12.5px"><i class="ri-flashlight-line"></i> แถบความเคลื่อนไหวสดของบอท</strong>
+                  <button class="btn btn-secondary btn-xs" onclick="renderLeftActivityFeed()">รีเฟรช</button>
+                </div>
+                <div id="prismaActivityList" class="activity-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CENTER DRAG RESIZER -->
+          <div id="prismaSplitResizer" class="prisma-split-resizer" title="ลากเพื่อปรับขนาดฝั่งซ้าย-ขวา"></div>
+
+          <!-- RIGHT PANE: CHAT -->
+          <div class="prisma-chat-pane">
+            <div id="groupRoomBanner" class="group-room-banner">
+              <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">
+                <strong id="groupRoomTitle" style="font-size:13px;color:var(--accent-2)"><i class="ri-group-line"></i> ห้องกลุ่ม</strong>
+                <div id="groupRoomMembers" class="row" style="gap:5px;flex-wrap:wrap"></div>
+              </div>
+              <div class="row" style="gap:6px;flex-wrap:wrap">
+                <select id="groupInviteSelect" style="padding:3px 8px;font-size:11.5px;min-width:120px"></select>
+                <button class="btn btn-primary btn-xs" onclick="inviteToActiveGroupRoom()">+ เชิญเข้าห้อง</button>
+                <button class="btn btn-secondary btn-xs" onclick="exitGroupRoomMode()">← กลับแชทเดี่ยว</button>
+              </div>
+            </div>
+            <div id="chatDropArea" class="chat-drop-area">
+          <div id="dropOverlay" class="drop-overlay">วางไฟล์หรือรูปภาพที่นี่เพื่อแนบส่งให้ AI</div>
+
+          <div id="messagesScroll" class="messages-scroll">
+            <div id="messages" role="log" aria-live="polite" class="messages-inner"></div>
+          </div>
+
+          <!-- Floating Pill Composer -->
+          <button id="btnChatScrollDown" type="button" class="chat-scroll-down-btn" onclick="scrollChatToBottom(true)" title="เลื่อนลงข้อความล่าสุด"><i class="ri-arrow-down-line"></i></button>
+          <div class="composer-wrap">
+            <div id="composerShell" class="composer-shell">
+              <div id="attBar" class="att-bar"></div>
+              <div class="composer-input-row" style="display:flex;align-items:flex-end;gap:8px;width:100%">
+                <button id="mobileComposerPlusBtn" type="button" onclick="window.PrismaMobileUX && window.PrismaMobileUX.openMobileComposerSheet()" title="แนบไฟล์ เปลี่ยนโมเดล หรือโหมด" aria-label="เครื่องมือช่องพิมพ์"><i class="ri-add-line"></i></button>
+                <textarea id="chatInput" rows="1" style="flex:1;min-width:0" placeholder="พิมพ์คำสั่ง..."></textarea>
+                <button id="btnPolishPrompt" type="button" class="btn btn-secondary" onclick="openPrismaPolishModal()" title="ปรับไวยากรณ์ / เรียบเรียง / แปลงเป็น Prompt ด้วย AI" style="width:38px;height:38px;min-width:38px;padding:0;border-radius:11px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;font-size:16px">
+                  <i class="ri-sparkling-2-line"></i>
+                </button>
+                                <button id="sendBtn" class="btn btn-primary" onclick="handleComposerAction()" data-mode="voice" title="เปิดโหมดคุยเสียง Prisma Voice" aria-label="Voice or Send" style="width:38px;height:38px;min-width:38px;padding:0;border-radius:11px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;font-size:16px">
+                  <i class="ri-mic-line"></i>
+                </button>
+              </div>
+              <div class="composer-bar">
+                <div class="row">
+                  <input type="file" id="fileInput" multiple style="display:none" onchange="handleFiles(this.files); this.value=''" />
+                  <button class="icon-btn" onclick="document.getElementById('fileInput').click()" title="แนบไฟล์หรือรูปภาพ">
+                    <i class="ri-attachment-2"></i>
+                  </button>
+                  <button id="btnRoomPrompt" class="icon-btn" onclick="openRoomPromptModal()" data-i18n-title="room.project_prompt" title="Project Prompt (.md)" aria-label="Project Prompt (.md)">
+                    <i class="ri-file-edit-line"></i>
+                  </button>
+                  <select id="chatModelSwitcher" class="composer-model-select" onchange="switchChatSavedModel(this.value)" title="สลับโมเดลของโปรไฟล์นี้ทันที"></select>
+                  <select id="flowModeSelect" class="composer-model-select" onchange="setFlowMode(this.value)" title="เลือกโหมดการทำงานของ AI">
+                    <option value="chat">คุยทั่วไป</option>
+                    <option value="coding">เขียนโค้ด</option>
+                    <option value="plan">วิเคราะห์ &amp; วางแผน</option>
+                  </select>
+                  <span class="composer-hint">Ctrl+V วางรูปได้ · พิมพ์ต่อระหว่างบอทคิดได้ทันที</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+      </section>
+
