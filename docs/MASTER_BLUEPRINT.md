@@ -1,7 +1,7 @@
 # MASTER BLUEPRINT — Prisma (`prisma-my-coding-agent-opensource` `v1.0.0-alpha`)
 
 > **Zero Black-Box, Local-First, Multi-Agent AI Operating System**
-> Author: **Siripongs Suksumran** (Independent Open-Source Developer — [GitHub](https://github.com/oaonlinegame) | [Facebook](https://www.facebook.com/oa.zazajung))
+> Author: **Siripongs Suksumran** (Independent Open-Source Developer — [GitHub](https://github.com/AorSS) | [Facebook](https://www.facebook.com/oa.zazajung))
 > License: **MIT License** | Release: **`v1.0.0-alpha`**
 > Codebase Scale: **216 Python Modules** | **63 Chat Tools** | **18 Voice Live Tools** | **17 Route Modules (108+ API Endpoints)** | **14 Universal LLM Translators** | **56 Runtime JS Modules** | **35 Modular CSS Files** | **17 HTML Partials** | **10 i18n Locales (148 Keys Each + `phrases-en.json`)** | **5 `prompts/*.md` Templates** | **17 Built-in Skills** | **78 Test Suites (459+ Automated Tests)**
 

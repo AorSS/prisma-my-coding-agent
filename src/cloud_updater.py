@@ -19,7 +19,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Callable
 from src.updater import apply_safe_update
-DEFAULT_GDRIVE_FOLDER_ID = "1so45BF_3DovBf_hiXDW6E2IHZePbotlQ"
+DEFAULT_GDRIVE_FOLDER_ID = ""
 
 from src.cloud_updater_parts.models import parse_version_num, extract_gdrive_folder_id, normalize_github_repo
 from src.cloud_updater_parts.gdrive_and_config import CloudAutoUpdaterMixin01

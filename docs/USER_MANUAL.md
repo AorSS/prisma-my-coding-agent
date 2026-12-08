@@ -1,6 +1,6 @@
 # Complete User Manual — Prisma (`prisma-my-coding-agent-opensource` `v1.0.0-alpha`)
 
-Welcome to **Prisma (`prisma-my-coding-agent-opensource` `v1.0.0-alpha`)** — an independent, local-first, zero-black-box multi-agent AI coding, voice, 3D CAD, and automation platform created by **Siripongs Suksumran** ([GitHub](https://github.com/oaonlinegame) | [Facebook](https://www.facebook.com/oa.zazajung)) under the **MIT License**.
+Welcome to **Prisma (`prisma-my-coding-agent-opensource` `v1.0.0-alpha`)** — an independent, local-first, zero-black-box multi-agent AI coding, voice, 3D CAD, and automation platform created by **Siripongs Suksumran** ([GitHub](https://github.com/AorSS) | [Facebook](https://www.facebook.com/oa.zazajung)) under the **MIT License**.
 
 This handbook walks you through installation, daily workflows, voice and 3D studios, multi-profile isolation, bot integrations, safe updates, backups, and troubleshooting.
 

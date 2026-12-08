@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.urls]
-GitHub = "https://github.com/oaonlinegame"
+GitHub = "https://github.com/AorSS"
 Facebook = "https://www.facebook.com/oa.zazajung"
 
 [project.optional-dependencies]

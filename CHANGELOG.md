@@ -465,7 +465,7 @@
 
 ## v297 (`2.9.7`) — Pure English Documentation & Open-Source Attribution
 - **100% Pure English Documentation Suite**: Translated `README.md`, `CHANGELOG.md`, `docs/MASTER_BLUEPRINT.md`, `docs/USER_MANUAL.md`, `docs/TOOLS_REFERENCE.md`, and `docs/PROJECT_INDEX.md` into clean, international English with zero Thai characters remaining.
-- **MIT License & Author Attribution**: Updated `LICENSE`, `README.md`, and `pyproject.toml` with independent author attribution for **Siripongs Suksumran** (`https://www.facebook.com/oa.zazajung`, `https://github.com/oaonlinegame`) and open-source community sharing mission.
+- **MIT License & Author Attribution**: Updated `LICENSE`, `README.md`, and `pyproject.toml` with independent author attribution for **Siripongs Suksumran** (`https://www.facebook.com/oa.zazajung`, `https://github.com/AorSS`) and open-source community sharing mission.
 - **Documentation Hygiene Test (`tests/test_v297_english_docs_and_license.py`)**: Enforces zero Thai characters across all documentation and package metadata files in CI.
 
 ## v296 (`2.9.6`) — Manifest-Based Safe Sync & Migration Smart Updater

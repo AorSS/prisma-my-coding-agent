@@ -1,6 +1,6 @@
 # Prisma (`prisma-my-coding-agent-opensource`) Architecture Guide (`v1.0.0-alpha`)
 
-This guide documents the modular full-stack software architecture of **Prisma (`prisma-my-coding-agent-opensource` `v1.0.0-alpha`)**, built and maintained as an independent open-source project by **Siripongs Suksumran** ([GitHub](https://github.com/oaonlinegame) | [Facebook](https://www.facebook.com/oa.zazajung)).
+This guide documents the modular full-stack software architecture of **Prisma (`prisma-my-coding-agent-opensource` `v1.0.0-alpha`)**, built and maintained as an independent open-source project by **Siripongs Suksumran** ([GitHub](https://github.com/AorSS) | [Facebook](https://www.facebook.com/oa.zazajung)).
 
 At `v1.0.0-alpha`, Prisma comprises **216 Python modules**, **63 Chat Tools**, **18 Voice Live Tools**, **17 domain route modules (108+ API endpoints)**, **14 Universal LLM Translators**, **56 runtime JS modules**, **35 modular CSS files**, **17 HTML partials**, **10 i18n locales (148 keys each + `phrases-en.json`)**, **5 centralized `prompts/*.md` templates**, **17 built-in skills**, and **78 automated test suites (459+ tests)**.
 
